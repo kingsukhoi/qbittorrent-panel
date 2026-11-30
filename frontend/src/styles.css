@@ -12,6 +12,12 @@
     --qbt-accent-hover: #50b8f0;
     --qbt-selected: #2a5a7a;
     --qbt-selected-hover: #2f6a8f;
+    --qbt-scrollbar-thumb: #7a7a7a;
+    --qbt-scrollbar-thumb-hover: #919191;
+
+    /* Dark-only UI: theme native controls, scrollbars and canvas to match */
+    color-scheme: dark;
+    accent-color: var(--qbt-accent);
 }
 
 * {
@@ -35,23 +41,53 @@ code {
     monospace;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+/* Custom scrollbar: standard properties first, WebKit fallback only where unsupported */
+* {
+    scrollbar-color: var(--qbt-scrollbar-thumb) var(--qbt-bg-secondary);
 }
 
-::-webkit-scrollbar-track {
-    background: var(--qbt-bg-secondary);
+@supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--qbt-bg-secondary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--qbt-scrollbar-thumb);
+        border-radius: 2px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--qbt-scrollbar-thumb-hover);
+    }
 }
 
-::-webkit-scrollbar-thumb {
+/* Native <progress>, fully custom-styled. Vendor pseudo-elements must stay in separate rules. */
+.qbt-progress {
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: none;
+    border-radius: 9999px;
+    overflow: clip;
     background: var(--qbt-bg-tertiary);
-    border-radius: 2px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background: #4a4a4a;
+.qbt-progress::-webkit-progress-bar {
+    background: var(--qbt-bg-tertiary);
+}
+
+.qbt-progress::-webkit-progress-value {
+    background: var(--qbt-accent);
+}
+
+.qbt-progress::-moz-progress-bar {
+    background: var(--qbt-accent);
 }
 
 @keyframes slide-up {
@@ -64,12 +100,7 @@ code {
 }
 
 .animate-slide-up {
-    animation: slide-up 250ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-@media (max-width: 767px) {
-    ::-webkit-scrollbar {
-        width: 4px;
-        height: 4px;
+    @media (prefers-reduced-motion: no-preference) {
+        animation: slide-up 250ms cubic-bezier(0.32, 0.72, 0, 1);
     }
 }

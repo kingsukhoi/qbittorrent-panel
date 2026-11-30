@@ -75,6 +75,71 @@ type ResumeTorrentsResults struct {
 	Success bool `json:"Success"`
 }
 
+type RssArticle struct {
+	ID          string `json:"Id"`
+	Title       string `json:"Title"`
+	Link        string `json:"Link"`
+	TorrentURL  string `json:"TorrentUrl"`
+	Date        string `json:"Date"`
+	Description string `json:"Description"`
+	IsRead      bool   `json:"IsRead"`
+}
+
+type RssFeed struct {
+	Server        string       `json:"Server"`
+	Path          string       `json:"Path"`
+	UID           string       `json:"Uid"`
+	URL           string       `json:"Url"`
+	Title         string       `json:"Title"`
+	LastBuildDate string       `json:"LastBuildDate"`
+	IsLoading     bool         `json:"IsLoading"`
+	HasError      bool         `json:"HasError"`
+	Articles      []RssArticle `json:"Articles"`
+}
+
+type RssMatch struct {
+	Feed   string   `json:"Feed"`
+	Titles []string `json:"Titles"`
+}
+
+type RssRule struct {
+	Server           string   `json:"Server"`
+	Name             string   `json:"Name"`
+	Enabled          bool     `json:"Enabled"`
+	MustContain      string   `json:"MustContain"`
+	MustNotContain   string   `json:"MustNotContain"`
+	UseRegex         bool     `json:"UseRegex"`
+	EpisodeFilter    string   `json:"EpisodeFilter"`
+	SmartFilter      bool     `json:"SmartFilter"`
+	AffectedFeeds    []string `json:"AffectedFeeds"`
+	AssignedCategory string   `json:"AssignedCategory"`
+	SavePath         string   `json:"SavePath"`
+	AddPaused        *bool    `json:"AddPaused,omitempty"`
+	IgnoreDays       int      `json:"IgnoreDays"`
+	LastMatch        string   `json:"LastMatch"`
+}
+
+type RssRuleInput struct {
+	Enabled          bool     `json:"Enabled"`
+	MustContain      string   `json:"MustContain"`
+	MustNotContain   string   `json:"MustNotContain"`
+	UseRegex         bool     `json:"UseRegex"`
+	EpisodeFilter    string   `json:"EpisodeFilter"`
+	SmartFilter      bool     `json:"SmartFilter"`
+	AffectedFeeds    []string `json:"AffectedFeeds"`
+	AssignedCategory string   `json:"AssignedCategory"`
+	SavePath         string   `json:"SavePath"`
+	AddPaused        *bool    `json:"AddPaused,omitempty"`
+	IgnoreDays       int      `json:"IgnoreDays"`
+}
+
+type RssSettings struct {
+	Server                 string `json:"Server"`
+	ProcessingEnabled      bool   `json:"ProcessingEnabled"`
+	AutoDownloadingEnabled bool   `json:"AutoDownloadingEnabled"`
+	RefreshIntervalMinutes int    `json:"RefreshIntervalMinutes"`
+}
+
 type SyncAPIResults struct {
 	Categories []Category `json:"Categories,omitempty"`
 	Torrents   []Torrent  `json:"Torrents,omitempty"`

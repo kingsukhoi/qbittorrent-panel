@@ -1,0 +1,81 @@
+type RssArticle {
+    Id: String!
+    Title: String!
+    Link: String!
+    TorrentUrl: String!
+    Date: String!
+    Description: String!
+    IsRead: Boolean!
+}
+
+type RssFeed {
+    Server: String!
+    Path: String!
+    Uid: String!
+    Url: String!
+    Title: String!
+    LastBuildDate: String!
+    IsLoading: Boolean!
+    HasError: Boolean!
+    Articles: [RssArticle!]!
+}
+
+type RssRule {
+    Server: String!
+    Name: String!
+    Enabled: Boolean!
+    MustContain: String!
+    MustNotContain: String!
+    UseRegex: Boolean!
+    EpisodeFilter: String!
+    SmartFilter: Boolean!
+    AffectedFeeds: [String!]!
+    AssignedCategory: String!
+    SavePath: String!
+    AddPaused: Boolean
+    IgnoreDays: Int!
+    LastMatch: String!
+}
+
+type RssSettings {
+    Server: String!
+    ProcessingEnabled: Boolean!
+    AutoDownloadingEnabled: Boolean!
+    RefreshIntervalMinutes: Int!
+}
+
+type RssMatch {
+    Feed: String!
+    Titles: [String!]!
+}
+
+input RssRuleInput {
+    Enabled: Boolean!
+    MustContain: String!
+    MustNotContain: String!
+    UseRegex: Boolean!
+    EpisodeFilter: String!
+    SmartFilter: Boolean!
+    AffectedFeeds: [String!]!
+    AssignedCategory: String!
+    SavePath: String!
+    AddPaused: Boolean
+    IgnoreDays: Int!
+}
+
+extend type Query {
+    RssFeeds(servers: [String!]): [RssFeed!]!
+    RssRules(servers: [String!]): [RssRule!]!
+    RssMatchingArticles(server: String!, ruleName: String!): [RssMatch!]!
+    RssSettings(servers: [String!]): [RssSettings!]!
+}
+
+extend type Mutation {
+    addRssFeed(server: String!, url: String!, path: String): Boolean!
+    removeRssFeed(server: String!, path: String!): Boolean!
+    refreshRssFeed(server: String!, path: String!): Boolean!
+    markRssRead(server: String!, path: String!, articleId: String): Boolean!
+    setRssRule(server: String!, name: String!, rule: RssRuleInput!): Boolean!
+    removeRssRule(server: String!, name: String!): Boolean!
+    setRssSettings(server: String!, processingEnabled: Boolean, autoDownloadingEnabled: Boolean, refreshIntervalMinutes: Int): Boolean!
+}

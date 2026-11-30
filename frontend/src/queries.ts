@@ -91,3 +91,120 @@ export const DELETE_TORRENTS = `
         }
     }
 `;
+
+export const GET_RSS_FEEDS = `
+    query GetRssFeeds($servers: [String!]) {
+        RssFeeds(servers: $servers) {
+            Server
+            Path
+            Uid
+            Url
+            Title
+            LastBuildDate
+            IsLoading
+            HasError
+            Articles {
+                Id
+                Title
+                Link
+                TorrentUrl
+                Date
+                Description
+                IsRead
+            }
+        }
+    }
+`;
+
+export const GET_RSS_RULES = `
+    query GetRssRules($servers: [String!]) {
+        RssRules(servers: $servers) {
+            Server
+            Name
+            Enabled
+            MustContain
+            MustNotContain
+            UseRegex
+            EpisodeFilter
+            SmartFilter
+            AffectedFeeds
+            AssignedCategory
+            SavePath
+            AddPaused
+            IgnoreDays
+            LastMatch
+        }
+    }
+`;
+
+export const GET_RSS_SETTINGS = `
+    query GetRssSettings {
+        RssSettings {
+            Server
+            ProcessingEnabled
+            AutoDownloadingEnabled
+            RefreshIntervalMinutes
+        }
+    }
+`;
+
+export const GET_RSS_MATCHING_ARTICLES = `
+    query GetRssMatchingArticles($server: String!, $ruleName: String!) {
+        RssMatchingArticles(server: $server, ruleName: $ruleName) {
+            Feed
+            Titles
+        }
+    }
+`;
+
+export const ADD_RSS_FEED = `
+    mutation AddRssFeed($server: String!, $url: String!, $path: String) {
+        addRssFeed(server: $server, url: $url, path: $path)
+    }
+`;
+
+export const REMOVE_RSS_FEED = `
+    mutation RemoveRssFeed($server: String!, $path: String!) {
+        removeRssFeed(server: $server, path: $path)
+    }
+`;
+
+export const REFRESH_RSS_FEED = `
+    mutation RefreshRssFeed($server: String!, $path: String!) {
+        refreshRssFeed(server: $server, path: $path)
+    }
+`;
+
+export const MARK_RSS_READ = `
+    mutation MarkRssRead($server: String!, $path: String!, $articleId: String) {
+        markRssRead(server: $server, path: $path, articleId: $articleId)
+    }
+`;
+
+export const SET_RSS_RULE = `
+    mutation SetRssRule($server: String!, $name: String!, $rule: RssRuleInput!) {
+        setRssRule(server: $server, name: $name, rule: $rule)
+    }
+`;
+
+export const REMOVE_RSS_RULE = `
+    mutation RemoveRssRule($server: String!, $name: String!) {
+        removeRssRule(server: $server, name: $name)
+    }
+`;
+
+export const SET_RSS_SETTINGS = `
+    mutation SetRssSettings(
+        $server: String!
+        $processingEnabled: Boolean
+        $autoDownloadingEnabled: Boolean
+        $refreshIntervalMinutes: Int
+    ) {
+        setRssSettings(
+            server: $server
+            processingEnabled: $processingEnabled
+            autoDownloadingEnabled: $autoDownloadingEnabled
+            refreshIntervalMinutes: $refreshIntervalMinutes
+        )
+    }
+`;

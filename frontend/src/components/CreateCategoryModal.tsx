@@ -1,6 +1,15 @@
-import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import { ChevronDown, Search, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import {
+	Combobox,
+	ComboboxButton,
+	ComboboxInput,
+	ComboboxOption,
+	ComboboxOptions,
+	Dialog,
+	DialogPanel,
+	DialogTitle,
+} from "@headlessui/react";
+import { Check, ChevronDown, X } from "lucide-react";
+import { useState } from "react";
 import { useCreateCategory } from "../hooks/useTorrentMutations";
 import { useTorrents } from "../hooks/useTorrents";
 
@@ -17,10 +26,7 @@ export default function CreateCategoryModal({
 	const [path, setPath] = useState("");
 	const [server, setServer] = useState("");
 	const [error, setError] = useState<string | null>(null);
-	const [isServerDropdownOpen, setIsServerDropdownOpen] = useState(false);
 	const [serverSearch, setServerSearch] = useState("");
-	const serverDropdownRef = useRef<HTMLDivElement>(null);
-	const serverSearchRef = useRef<HTMLInputElement>(null);
 
 	const { data: torrentsData } = useTorrents();
 	const { mutateAsync: createCategory, isPending } = useCreateCategory();
@@ -34,25 +40,6 @@ export default function CreateCategoryModal({
 	const servers = [...serverCounts.keys()]
 		.sort()
 		.filter((s) => s.toLowerCase().includes(serverSearch.toLowerCase()));
-
-	useEffect(() => {
-		if (!isServerDropdownOpen) return;
-		const handler = (e: MouseEvent) => {
-			if (
-				serverDropdownRef.current &&
-				!serverDropdownRef.current.contains(e.target as Node)
-			) {
-				setIsServerDropdownOpen(false);
-				setServerSearch("");
-			}
-		};
-		document.addEventListener("mousedown", handler);
-		return () => document.removeEventListener("mousedown", handler);
-	}, [isServerDropdownOpen]);
-
-	useEffect(() => {
-		if (isServerDropdownOpen) serverSearchRef.current?.focus();
-	}, [isServerDropdownOpen]);
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
@@ -132,73 +119,60 @@ export default function CreateCategoryModal({
 							>
 								Server <span className="text-red-400">*</span>
 							</label>
-							<div ref={serverDropdownRef} className="relative">
-								<button
-									id="category-server"
-									type="button"
-									onClick={() => setIsServerDropdownOpen((v) => !v)}
-									className="w-full px-3 py-2 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] focus:outline-none focus:border-[var(--qbt-accent)] transition-colors flex items-center justify-between"
-								>
-									<span
-										className={server ? "" : "text-[var(--qbt-text-secondary)]"}
-									>
-										{server
-											? `${server} (${serverCounts.get(server) ?? 0})`
-											: "Select server"}
-									</span>
-									<ChevronDown
-										size={20}
-										className={`transition-transform ${isServerDropdownOpen ? "rotate-180" : ""}`}
+							<Combobox
+								value={server}
+								onChange={(val) => setServer(val ?? "")}
+								onClose={() => setServerSearch("")}
+								immediate
+							>
+								<div className="relative">
+									<ComboboxInput
+										id="category-server"
+										displayValue={(val: string) =>
+											val ? `${val} (${serverCounts.get(val) ?? 0})` : ""
+										}
+										onChange={(e) => setServerSearch(e.target.value)}
+										placeholder="Select server"
+										className="w-full px-3 py-2 pr-10 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:outline-none focus:border-[var(--qbt-accent)] transition-colors"
 									/>
-								</button>
-								{isServerDropdownOpen && (
-									<div className="absolute z-10 w-full mt-1 bg-[var(--qbt-bg-secondary)] border border-[var(--qbt-border)] rounded-lg shadow-xl max-h-56 overflow-hidden flex flex-col">
-										<div className="p-2 border-b border-[var(--qbt-border)]">
-											<div className="relative">
-												<Search
-													size={18}
-													className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--qbt-text-secondary)]"
-												/>
-												<input
-													ref={serverSearchRef}
-													type="text"
-													value={serverSearch}
-													onChange={(e) => setServerSearch(e.target.value)}
-													placeholder="Search servers..."
-													className="w-full pl-10 pr-3 py-2 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:outline-none focus:border-[var(--qbt-accent)] transition-colors"
-												/>
-											</div>
+									<ComboboxButton className="group absolute inset-y-0 right-0 flex items-center px-2">
+										<ChevronDown
+											size={20}
+											className="text-[var(--qbt-text-secondary)] transition-transform group-data-[open]:rotate-180"
+										/>
+									</ComboboxButton>
+								</div>
+								<ComboboxOptions
+									anchor="bottom start"
+									transition
+									className="z-50 w-[var(--input-width)] [--anchor-gap:4px] bg-[var(--qbt-bg-secondary)] border border-[var(--qbt-border)] rounded-lg shadow-xl max-h-56 overflow-y-auto empty:invisible transition duration-100 ease-in data-[leave]:opacity-0"
+								>
+									{servers.length > 0 ? (
+										servers.map((s) => (
+											<ComboboxOption
+												key={s}
+												value={s}
+												className="group px-3 py-2 flex items-center justify-between gap-2 cursor-pointer data-[focus]:bg-[var(--qbt-bg-tertiary)]"
+											>
+												<span className="text-[var(--qbt-text-primary)]">
+													{s}
+												</span>
+												<span className="flex items-center gap-2 text-[var(--qbt-text-secondary)] text-xs">
+													{serverCounts.get(s)} torrents
+													<Check
+														size={16}
+														className="text-[var(--qbt-accent)] invisible group-data-[selected]:visible"
+													/>
+												</span>
+											</ComboboxOption>
+										))
+									) : (
+										<div className="px-3 py-4 text-center text-[var(--qbt-text-secondary)] text-sm">
+											No servers found
 										</div>
-										<div className="overflow-y-auto">
-											{servers.length > 0 ? (
-												servers.map((s) => (
-													<button
-														key={s}
-														type="button"
-														onClick={() => {
-															setServer(s);
-															setIsServerDropdownOpen(false);
-															setServerSearch("");
-														}}
-														className="w-full px-3 py-2 text-left hover:bg-[var(--qbt-bg-tertiary)] transition-colors flex items-center justify-between"
-													>
-														<span className="text-[var(--qbt-text-primary)]">
-															{s}
-														</span>
-														<span className="text-[var(--qbt-text-secondary)] text-xs">
-															{serverCounts.get(s)} torrents
-														</span>
-													</button>
-												))
-											) : (
-												<div className="px-3 py-4 text-center text-[var(--qbt-text-secondary)] text-sm">
-													No servers found
-												</div>
-											)}
-										</div>
-									</div>
-								)}
-							</div>
+									)}
+								</ComboboxOptions>
+							</Combobox>
 						</div>
 
 						{error && (

@@ -4,9 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import Toolbar from "./components/Toolbar";
 import Sidebar from "./components/Sidebar";
 import TorrentTable from "./components/TorrentTable";
+import RssPanel from "./components/RssPanel";
 import DetailsPanel from "./components/DetailsPanel";
 import { useTorrents } from "./hooks/useTorrents";
 import type { Torrent } from "./types";
+
+const MOBILE_QUERY = "(max-width: 767px)";
 
 function QBittorrentPanel() {
 	const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -26,7 +29,10 @@ function QBittorrentPanel() {
 	const [selectedTorrents, setSelectedTorrents] = useState<Torrent[]>([]);
 	const [sortResetKey, setSortResetKey] = useState(0);
 	const [isSidebarDrawerOpen, setIsSidebarDrawerOpen] = useState(false);
-	const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
+	const [isMobile, setIsMobile] = useState(
+		() => window.matchMedia(MOBILE_QUERY).matches,
+	);
+	const [view, setView] = useState<"torrents" | "rss">("torrents");
 
 	const { data: torrentsData } = useTorrents({
 		categories: selectedCategory ? [selectedCategory] : undefined,
@@ -45,9 +51,10 @@ function QBittorrentPanel() {
 	}, [selectedTorrentHash, torrentsData?.Torrents]);
 
 	useEffect(() => {
-		const handler = () => setIsMobile(window.innerWidth < 768);
-		window.addEventListener("resize", handler);
-		return () => window.removeEventListener("resize", handler);
+		const mql = window.matchMedia(MOBILE_QUERY);
+		const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+		mql.addEventListener("change", handler);
+		return () => mql.removeEventListener("change", handler);
 	}, []);
 
 	useEffect(() => {
@@ -103,6 +110,8 @@ function QBittorrentPanel() {
 					searchQuery={searchQuery}
 					isDrawerOpen={isSidebarDrawerOpen}
 					onCloseDrawer={() => setIsSidebarDrawerOpen(false)}
+					view={view}
+					onViewChange={setView}
 				/>
 				{/* Vertical resizer for sidebar — desktop only */}
 				<button
@@ -111,34 +120,38 @@ function QBittorrentPanel() {
 					className="hidden md:block w-1 bg-(--qbt-border) hover:bg-(--qbt-accent) cursor-col-resize transition-colors"
 					onMouseDown={() => setIsResizingSidebar(true)}
 				/>
-				<div className="flex-1 flex flex-col overflow-hidden">
-					<TorrentTable
-						selectedCategory={selectedCategory}
-						selectedServer={selectedServer}
-						selectedTracker={selectedTracker}
-						selectedTrackerStatus={selectedTrackerStatus}
-						selectedTorrentHash={selectedTorrentHash}
-						onTorrentSelect={(hash) => setSelectedTorrentHash(hash)}
-						searchQuery={searchQuery}
-						onSelectionChange={setSelectedTorrents}
-						sortResetKey={sortResetKey}
-						isMobile={isMobile}
-					/>
-					{/* Horizontal resizer for details panel — desktop only */}
-					<button
-						type="button"
-						aria-label="Resize details panel"
-						className="hidden md:block h-1 bg-(--qbt-border) hover:bg-(--qbt-accent) cursor-row-resize transition-colors"
-						onMouseDown={() => setIsResizingDetails(true)}
-					/>
-					<DetailsPanel
-						torrent={selectedTorrent}
-						height={detailsHeight}
-						isOpen={!!selectedTorrent}
-						onClose={() => setSelectedTorrentHash(null)}
-						isMobile={isMobile}
-					/>
-				</div>
+				{view === "rss" ? (
+					<RssPanel />
+				) : (
+					<div className="flex-1 flex flex-col overflow-hidden">
+						<TorrentTable
+							selectedCategory={selectedCategory}
+							selectedServer={selectedServer}
+							selectedTracker={selectedTracker}
+							selectedTrackerStatus={selectedTrackerStatus}
+							selectedTorrentHash={selectedTorrentHash}
+							onTorrentSelect={(hash) => setSelectedTorrentHash(hash)}
+							searchQuery={searchQuery}
+							onSelectionChange={setSelectedTorrents}
+							sortResetKey={sortResetKey}
+							isMobile={isMobile}
+						/>
+						{/* Horizontal resizer for details panel — desktop only */}
+						<button
+							type="button"
+							aria-label="Resize details panel"
+							className="hidden md:block h-1 bg-(--qbt-border) hover:bg-(--qbt-accent) cursor-row-resize transition-colors"
+							onMouseDown={() => setIsResizingDetails(true)}
+						/>
+						<DetailsPanel
+							torrent={selectedTorrent}
+							height={detailsHeight}
+							isOpen={!!selectedTorrent}
+							onClose={() => setSelectedTorrentHash(null)}
+							isMobile={isMobile}
+						/>
+					</div>
+				)}
 			</div>
 		</div>
 	);

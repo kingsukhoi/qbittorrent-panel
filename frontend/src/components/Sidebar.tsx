@@ -6,7 +6,9 @@ import {
 	Folder,
 	FolderOpen,
 	Plus,
+	List,
 	Radio,
+	Rss,
 	Server,
 	ServerOff,
 	Signal,
@@ -103,6 +105,8 @@ export default function Sidebar({
 	searchQuery,
 	isDrawerOpen,
 	onCloseDrawer,
+	view,
+	onViewChange,
 }: {
 	selectedCategory: string | null;
 	onCategorySelect: (category: string | null) => void;
@@ -116,6 +120,8 @@ export default function Sidebar({
 	searchQuery: string;
 	isDrawerOpen?: boolean;
 	onCloseDrawer?: () => void;
+	view: "torrents" | "rss";
+	onViewChange: (view: "torrents" | "rss") => void;
 }) {
 	const [categoriesCollapsed, setCategoriesCollapsed] = useState(false);
 	const [isCreateCategoryOpen, setIsCreateCategoryOpen] = useState(false);
@@ -221,6 +227,32 @@ export default function Sidebar({
 
 	const filterContent = (closeOnSelect?: () => void) => (
 		<div className="p-2 overflow-y-auto flex-1">
+			<div className="mb-2 pb-2 border-b border-[var(--qbt-border)] space-y-0.5">
+				<FilterItem
+					label="Torrents"
+					icon={<List size={16} className="flex-shrink-0" />}
+					selected={view === "torrents"}
+					onClick={() => {
+						onViewChange("torrents");
+						closeOnSelect?.();
+					}}
+				/>
+				<FilterItem
+					label="RSS"
+					icon={<Rss size={16} className="flex-shrink-0" />}
+					selected={view === "rss"}
+					onClick={() => {
+						onViewChange("rss");
+						closeOnSelect?.();
+					}}
+				/>
+			</div>
+			{view === "torrents" && torrentFilters(closeOnSelect)}
+		</div>
+	);
+
+	const torrentFilters = (closeOnSelect?: () => void) => (
+		<>
 			{hasActiveFilters && (
 				<button
 					type="button"
@@ -391,7 +423,7 @@ export default function Sidebar({
 					))}
 				</>
 			)}
-		</div>
+		</>
 	);
 
 	return (

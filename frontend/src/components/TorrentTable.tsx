@@ -27,6 +27,9 @@ import {
 	RefreshCw,
 } from "lucide-react";
 import type { Torrent } from "../types";
+import ProgressBar from "./ProgressBar";
+import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
+import { formatDateTime } from "../lib/format";
 
 const defaultSorting: SortingState = [
 	{ id: "AddedOn", desc: true },
@@ -92,7 +95,7 @@ function formatBytes(bytes: number): string {
 function formatDate(timestamp: number): string {
 	if (!timestamp) return "-";
 	const date = new Date(timestamp * 1000); // Convert Unix timestamp to milliseconds
-	return `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
+	return formatDateTime(date);
 }
 
 // Calculate average progress
@@ -200,15 +203,10 @@ const columns = columnHelper.columns([
 		cell: (info) => {
 			const progress = getProgress(info.row.original);
 			return (
-				<div className="relative bg-[var(--qbt-bg-tertiary)] rounded-full h-4 overflow-hidden">
-					<div
-						className="bg-[var(--qbt-accent)] h-full"
-						style={{ width: `${progress * 100}%` }}
-					/>
-					<span className="absolute inset-0 flex items-center justify-center text-xs font-medium text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-						{(progress * 100).toFixed(1)}%
-					</span>
-				</div>
+				<ProgressBar
+					value={progress}
+					label={`${info.row.original.Name} progress`}
+				/>
 			);
 		},
 	}),
@@ -312,8 +310,6 @@ export default function TorrentTable({
 		[isMobile],
 	);
 
-	const [isMobileSortOpen, setIsMobileSortOpen] = useState(false);
-
 	const mobileSortOptions = [
 		{ id: "AddedOn", label: "Added On" },
 		{ id: "Name", label: "Name" },
@@ -410,12 +406,8 @@ export default function TorrentTable({
 				<div className="flex flex-col">
 					{/* Sort bar */}
 					<div className="sticky top-0 z-10 flex items-center justify-end px-3 py-1.5 bg-[var(--qbt-bg-secondary)] border-b border-[var(--qbt-border)]">
-						<div className="relative">
-							<button
-								type="button"
-								onClick={() => setIsMobileSortOpen((v) => !v)}
-								className="flex items-center gap-1.5 px-2 py-1 rounded text-xs text-[var(--qbt-text-secondary)] hover:bg-[var(--qbt-bg-tertiary)] transition-colors"
-							>
+						<Menu>
+							<MenuButton className="flex items-center gap-1.5 px-2 py-1 rounded text-xs text-[var(--qbt-text-secondary)] hover:bg-[var(--qbt-bg-tertiary)] data-[open]:bg-[var(--qbt-bg-tertiary)] transition-colors">
 								<ArrowDownUp size={13} />
 								{mobileSortOptions.find((o) => o.id === sorting[0]?.id)
 									?.label ?? "Sort"}
@@ -425,14 +417,16 @@ export default function TorrentTable({
 									) : (
 										<ArrowUp size={11} />
 									))}
-							</button>
-							{isMobileSortOpen && (
-								<div className="absolute right-0 top-full mt-1 w-36 bg-[var(--qbt-bg-secondary)] border border-[var(--qbt-border)] rounded shadow-lg z-50">
-									{mobileSortOptions.map((opt) => {
-										const active = sorting[0]?.id === opt.id;
-										return (
+							</MenuButton>
+							<MenuItems
+								anchor="bottom end"
+								className="z-50 w-36 [--anchor-gap:4px] bg-[var(--qbt-bg-secondary)] border border-[var(--qbt-border)] rounded shadow-lg focus:outline-none"
+							>
+								{mobileSortOptions.map((opt) => {
+									const active = sorting[0]?.id === opt.id;
+									return (
+										<MenuItem key={opt.id}>
 											<button
-												key={opt.id}
 												type="button"
 												onClick={() => {
 													setSorting(
@@ -449,12 +443,11 @@ export default function TorrentTable({
 																	{ id: "Name", desc: false },
 																],
 													);
-													setIsMobileSortOpen(false);
 												}}
-												className={`w-full flex items-center justify-between px-3 py-2 text-sm transition-colors ${
+												className={`w-full flex items-center justify-between px-3 py-2 text-sm transition-colors data-[focus]:bg-[var(--qbt-bg-tertiary)] ${
 													active
 														? "text-[var(--qbt-accent)] bg-[var(--qbt-bg-tertiary)]"
-														: "text-[var(--qbt-text-primary)] hover:bg-[var(--qbt-bg-tertiary)]"
+														: "text-[var(--qbt-text-primary)]"
 												}`}
 											>
 												{opt.label}
@@ -465,11 +458,11 @@ export default function TorrentTable({
 														<ArrowUp size={13} />
 													))}
 											</button>
-										);
-									})}
-								</div>
-							)}
-						</div>
+										</MenuItem>
+									);
+								})}
+							</MenuItems>
+						</Menu>
 					</div>
 					{table.getRowModel().rows.length === 0 && (
 						<div className="text-center py-8 text-[var(--qbt-text-secondary)] text-sm">
@@ -532,15 +525,12 @@ export default function TorrentTable({
 									</div>
 									{/* Row 3: Progress bar — only when incomplete */}
 									{progress < 1 && (
-										<div className="relative bg-[var(--qbt-bg-tertiary)] rounded-full h-3.5 overflow-hidden">
-											<div
-												className="bg-[var(--qbt-accent)] h-full"
-												style={{ width: `${progress * 100}%` }}
-											/>
-											<span className="absolute inset-0 flex items-center justify-center text-[10px] font-medium text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-												{(progress * 100).toFixed(1)}%
-											</span>
-										</div>
+										<ProgressBar
+											value={progress}
+											label={`${torrent.Name} progress`}
+											className="h-3.5"
+											textClassName="text-[10px]"
+										/>
 									)}
 								</button>
 							</div>

@@ -4,6 +4,7 @@ import { Dialog, DialogPanel } from "@headlessui/react";
 import { FileText, Info, List, RefreshCw, X } from "lucide-react";
 import type { Torrent, Tracker } from "../types";
 import { useTorrentTrackers } from "../hooks/useTorrentTrackers";
+import ProgressBar from "./ProgressBar";
 
 type Tab = "general" | "files" | "trackers";
 
@@ -53,12 +54,36 @@ export default function DetailsPanel({
 		if (delta > 0) setDragY(delta);
 	};
 
+	const reducedMotion = window.matchMedia(
+		"(prefers-reduced-motion: reduce)",
+	).matches;
+
+	// Close once the slide-out transition actually ends; timeout is a failsafe
+	// in case transitionend never fires (e.g. interrupted or no transition).
+	const closeTimer = useRef<number | null>(null);
+	const finishClose = () => {
+		if (closeTimer.current === null) return;
+		window.clearTimeout(closeTimer.current);
+		closeTimer.current = null;
+		onClose();
+	};
+	useEffect(
+		() => () => {
+			if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+		},
+		[],
+	);
+
 	const handleTouchEnd = () => {
 		setIsDragging(false);
 		dragStartY.current = null;
 		if (dragY > 120) {
+			if (reducedMotion) {
+				onClose();
+				return;
+			}
 			setDragY(window.innerHeight);
-			setTimeout(onClose, 250);
+			closeTimer.current = window.setTimeout(finishClose, 500);
 		} else {
 			setDragY(0);
 		}
@@ -199,15 +224,12 @@ export default function DetailsPanel({
 								</div>
 								{/* Row 3: Progress bar — only when incomplete */}
 								{file.Progress < 1 && (
-									<div className="relative bg-(--qbt-bg-tertiary) rounded-full h-3 overflow-hidden">
-										<div
-											className="bg-(--qbt-accent) h-full transition-all"
-											style={{ width: `${file.Progress * 100}%` }}
-										/>
-										<span className="absolute inset-0 flex items-center justify-center text-[10px] font-medium text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-											{(file.Progress * 100).toFixed(1)}%
-										</span>
-									</div>
+									<ProgressBar
+										value={file.Progress}
+										label={`${file.Name} progress`}
+										className="h-3"
+										textClassName="text-[10px]"
+									/>
 								)}
 							</div>
 						))}
@@ -289,9 +311,17 @@ export default function DetailsPanel({
 								className="w-screen h-[85vh] bg-(--qbt-bg-secondary) rounded-t-2xl flex flex-col shadow-2xl"
 								style={{
 									transform: `translateY(${dragY}px)`,
-									transition: isDragging
-										? "none"
-										: "transform 250ms cubic-bezier(0.32, 0.72, 0, 1)",
+									transition:
+										isDragging || reducedMotion
+											? "none"
+											: "transform 250ms cubic-bezier(0.32, 0.72, 0, 1)",
+								}}
+								onTransitionEnd={(e) => {
+									if (
+										e.target === e.currentTarget &&
+										e.propertyName === "transform"
+									)
+										finishClose();
 								}}
 							>
 								<div
