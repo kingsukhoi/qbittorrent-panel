@@ -17,6 +17,9 @@ on:
       - README.md
       - frontend/README.md
       - .github/workflows/rebase.yml
+      - graphify-out/**
+      - .gitattributes
+      - CLAUDE.md
 
 jobs:
   build:
