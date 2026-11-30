@@ -491,18 +491,6 @@
     "ast_hash": "bfa67ae9a0617c73f43e044aba5ba290",
     "semantic_hash": ""
   },
-  "plans/frontend-a11y/PLAN.md": {
-    "mtime": 1796042847.6903384,
-    "seen": 1796043093.967762,
-    "ast_hash": "891407159a31d51a2b6a0d86a11e2fdd",
-    "semantic_hash": ""
-  },
-  "plans/frontend-a11y/PROGRESS.md": {
-    "mtime": 1796043114.5866683,
-    "seen": 1796043437.819648,
-    "ast_hash": "64b983665f6a4b78f52d03a0123d80d6",
-    "semantic_hash": ""
-  },
   "frontend/pnpm-lock.yaml": {
     "mtime": 1795491697.171208,
     "seen": 1795491698.628027,
