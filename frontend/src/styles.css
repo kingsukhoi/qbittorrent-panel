@@ -104,3 +104,11 @@ code {
         animation: slide-up 250ms cubic-bezier(0.32, 0.72, 0, 1);
     }
 }
+
+/* Mobile torrent cards below the first screenful: skip layout/paint until near
+   the viewport. Intrinsic size reserves space (and remembers the real height via
+   `auto`) so the scrollbar doesn't jump. Ignored where unsupported. */
+.qbt-deferred-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 72px;
+}

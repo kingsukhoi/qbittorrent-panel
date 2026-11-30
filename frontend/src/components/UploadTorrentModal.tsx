@@ -121,6 +121,7 @@ export default function UploadTorrentModal({
 						<button
 							type="button"
 							onClick={onClose}
+							aria-label="Close"
 							className="p-1 hover:bg-[var(--qbt-bg-tertiary)] rounded transition-colors"
 						>
 							<X size={20} />
@@ -133,6 +134,17 @@ export default function UploadTorrentModal({
 						className="flex flex-col flex-1 min-h-0"
 					>
 						<div className="p-4 space-y-4 overflow-y-auto flex-1 min-h-0">
+							{/* Kept outside the drop-zone button: interactive content can't nest in <button> */}
+							<input
+								ref={fileInputRef}
+								type="file"
+								multiple
+								accept=".torrent"
+								onChange={handleFileChange}
+								className="hidden"
+								tabIndex={-1}
+								aria-hidden="true"
+							/>
 							{/* File Drop Zone */}
 							<button
 								type="button"
@@ -146,14 +158,6 @@ export default function UploadTorrentModal({
 								onDrop={handleDrop}
 								onClick={() => fileInputRef.current?.click()}
 							>
-								<input
-									ref={fileInputRef}
-									type="file"
-									multiple
-									accept=".torrent"
-									onChange={handleFileChange}
-									className="hidden"
-								/>
 								<Upload
 									size={48}
 									className="mx-auto mb-4 text-[var(--qbt-text-secondary)]"
@@ -193,6 +197,7 @@ export default function UploadTorrentModal({
 											<button
 												type="button"
 												onClick={() => removeFile(file.name)}
+												aria-label={`Remove ${file.name}`}
 												className="p-1 hover:text-red-400 transition-colors"
 											>
 												<X size={16} />
@@ -228,7 +233,7 @@ export default function UploadTorrentModal({
 												}
 											}}
 											placeholder="No Category"
-											className="w-full px-3 py-2 pr-10 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:outline-none focus:border-[var(--qbt-accent)] transition-colors"
+											className="w-full px-3 py-2 pr-10 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:border-[var(--qbt-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--qbt-accent)] transition-colors"
 										/>
 										<ComboboxButton
 											ref={comboButtonRef}
@@ -284,7 +289,10 @@ export default function UploadTorrentModal({
 
 							{/* Error Message */}
 							{error && (
-								<div className="p-3 bg-red-500/10 border border-red-500/30 rounded text-red-400 text-sm">
+								<div
+									role="alert"
+									className="p-3 bg-red-500/10 border border-red-500/30 rounded text-red-400 text-sm"
+								>
 									{error}
 								</div>
 							)}

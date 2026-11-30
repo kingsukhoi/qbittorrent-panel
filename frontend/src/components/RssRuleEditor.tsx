@@ -39,7 +39,7 @@ function toInput(rule: RssRule): RssRuleInput {
 }
 
 const inputClass =
-	"w-full px-3 py-1.5 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-sm text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:outline-none focus:border-[var(--qbt-accent)] transition-colors";
+	"w-full px-3 py-1.5 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-base sm:text-sm text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:border-[var(--qbt-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--qbt-accent)] transition-colors";
 const labelClass =
 	"block text-xs font-medium text-[var(--qbt-text-secondary)] mb-1";
 
@@ -97,7 +97,10 @@ export default function RssRuleEditor({
 	const handleSave = async (e: React.FormEvent) => {
 		e.preventDefault();
 		const trimmed = name.trim();
-		if (!trimmed) return;
+		if (!trimmed) {
+			setError("Error: rule name can't be blank.");
+			return;
+		}
 		setError(null);
 		try {
 			// Renaming: create under new name, then drop the old one.
@@ -164,6 +167,9 @@ export default function RssRuleEditor({
 							id="rss-rule-must"
 							value={form.MustContain}
 							onChange={(e) => set("MustContain", e.target.value)}
+							autoCorrect="off"
+							autoCapitalize="none"
+							spellCheck={false}
 							className={inputClass}
 						/>
 					</div>
@@ -175,6 +181,9 @@ export default function RssRuleEditor({
 							id="rss-rule-mustnot"
 							value={form.MustNotContain}
 							onChange={(e) => set("MustNotContain", e.target.value)}
+							autoCorrect="off"
+							autoCapitalize="none"
+							spellCheck={false}
 							className={inputClass}
 						/>
 					</div>
@@ -186,6 +195,9 @@ export default function RssRuleEditor({
 							id="rss-rule-episode"
 							value={form.EpisodeFilter}
 							onChange={(e) => set("EpisodeFilter", e.target.value)}
+							autoCorrect="off"
+							autoCapitalize="none"
+							spellCheck={false}
 							className={inputClass}
 							placeholder="e.g. 1x2;8-15;5;30-;"
 						/>
@@ -257,6 +269,9 @@ export default function RssRuleEditor({
 							id="rss-rule-savepath"
 							value={form.SavePath}
 							onChange={(e) => set("SavePath", e.target.value)}
+							autoCorrect="off"
+							autoCapitalize="none"
+							spellCheck={false}
 							className={inputClass}
 							placeholder="Default"
 						/>
@@ -309,7 +324,10 @@ export default function RssRuleEditor({
 				</fieldset>
 
 				{error && (
-					<div className="p-3 bg-red-500/10 border border-red-500/30 rounded text-red-400 text-sm">
+					<div
+						role="alert"
+						className="p-3 bg-red-500/10 border border-red-500/30 rounded text-red-400 text-sm"
+					>
 						{error}
 					</div>
 				)}
@@ -329,7 +347,7 @@ export default function RssRuleEditor({
 					</div>
 					<button
 						type="submit"
-						disabled={!name.trim() || isSaving}
+						disabled={isSaving}
 						className="px-4 py-2 text-sm bg-[var(--qbt-accent)] hover:bg-[var(--qbt-accent)]/80 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 					>
 						{isSaving ? "Saving..." : "Save"}

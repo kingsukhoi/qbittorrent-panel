@@ -10,7 +10,7 @@ interface AddRssFeedModalProps {
 }
 
 const inputClass =
-	"w-full px-3 py-2 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:outline-none focus:border-[var(--qbt-accent)] transition-colors";
+	"w-full px-3 py-2 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:border-[var(--qbt-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--qbt-accent)] transition-colors";
 
 export default function AddRssFeedModal({
 	isOpen,
@@ -48,6 +48,7 @@ export default function AddRssFeedModal({
 						<button
 							type="button"
 							onClick={onClose}
+							aria-label="Close"
 							className="p-1 hover:bg-[var(--qbt-bg-tertiary)] rounded transition-colors"
 						>
 							<X size={20} />
@@ -72,6 +73,9 @@ export default function AddRssFeedModal({
 								value={url}
 								onChange={(e) => setUrl(e.target.value)}
 								required
+								autoCorrect="off"
+								autoCapitalize="none"
+								spellCheck={false}
 								className={inputClass}
 								placeholder="https://example.com/rss"
 							/>
@@ -94,7 +98,10 @@ export default function AddRssFeedModal({
 						</div>
 
 						{error && (
-							<div className="p-3 bg-red-500/10 border border-red-500/30 rounded text-red-400 text-sm">
+							<div
+								role="alert"
+								className="p-3 bg-red-500/10 border border-red-500/30 rounded text-red-400 text-sm"
+							>
 								{error}
 							</div>
 						)}
@@ -109,7 +116,7 @@ export default function AddRssFeedModal({
 							</button>
 							<button
 								type="submit"
-								disabled={!url || isPending}
+								disabled={isPending}
 								className="px-4 py-2 bg-[var(--qbt-accent)] hover:bg-[var(--qbt-accent)]/80 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 							>
 								{isPending ? "Adding..." : "Add"}

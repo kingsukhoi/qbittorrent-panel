@@ -21,6 +21,7 @@ import {
 	ArrowDown,
 	ArrowDownUp,
 	ArrowUp,
+	Check,
 	Clock,
 	HelpCircle,
 	Pause,
@@ -84,6 +85,50 @@ function StatusIcon({ state }: { state: string }) {
 	return <div title={state}>{icon}</div>;
 }
 
+/**
+ * Row selection toggle. Shows the status icon until selected, then a
+ * checkbox-style mark. A single toggle button (aria-pressed) instead of a
+ * checkbox nested inside a button, which is invalid interactive nesting.
+ */
+function SelectToggle({
+	torrent,
+	selected,
+	onToggle,
+	className = "",
+}: {
+	torrent: Torrent;
+	selected: boolean;
+	onToggle: () => void;
+	className?: string;
+}) {
+	return (
+		<button
+			type="button"
+			onClick={(e) => {
+				e.stopPropagation();
+				onToggle();
+			}}
+			aria-pressed={selected}
+			aria-label={`Select ${torrent.Name}, status ${torrent.State}`}
+			className={`flex items-center justify-center w-6 h-6 rounded hover:bg-[var(--qbt-bg-tertiary)] transition-colors ${className}`}
+		>
+			{selected ? (
+				<span
+					aria-hidden="true"
+					className="flex items-center justify-center w-3.5 h-3.5 rounded-sm bg-[var(--qbt-accent)] text-white"
+				>
+					<Check size={11} strokeWidth={3} />
+				</span>
+			) : (
+				<StatusIcon state={torrent.State} />
+			)}
+		</button>
+	);
+}
+
+/** Mobile cards past roughly the first screenful defer rendering until scrolled near. */
+const MOBILE_EAGER_CARDS = 15;
+
 function formatBytes(bytes: number): string {
 	if (bytes === 0) return "0 B";
 	const k = 1024;
@@ -139,6 +184,7 @@ const columns = columnHelper.columns([
 								!table.getIsAllRowsSelected() && !table.getIsSomeRowsSelected(),
 							)
 						}
+						aria-label="Select all torrents"
 						className="cursor-pointer accent-[var(--qbt-accent)]"
 					/>
 					{selectedCount > 0 && (
@@ -152,34 +198,26 @@ const columns = columnHelper.columns([
 		size: 36,
 		enableSorting: false,
 		cell: (info) => (
-			<button
-				type="button"
-				onClick={(e) => {
-					e.stopPropagation();
-					info.row.toggleSelected();
-				}}
-				className="flex items-center justify-center w-6 h-6 rounded hover:bg-[var(--qbt-bg-tertiary)] transition-colors"
-			>
-				{info.row.getIsSelected() ? (
-					<input
-						type="checkbox"
-						checked
-						readOnly
-						className="cursor-pointer accent-[var(--qbt-accent)] pointer-events-none"
-					/>
-				) : (
-					<StatusIcon state={info.getValue()} />
-				)}
-			</button>
+			<SelectToggle
+				torrent={info.row.original}
+				selected={info.row.getIsSelected()}
+				onToggle={() => info.row.toggleSelected()}
+			/>
 		),
 	}),
 	columnHelper.accessor("Name", {
 		header: "Name",
 		size: 300,
+		// A real button gives keyboard users a way to open a row; its click
+		// bubbles to the <tr> onClick, which selects the torrent.
 		cell: (info) => (
-			<div className="truncate" title={info.getValue()}>
+			<button
+				type="button"
+				className="block w-full truncate text-left cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-[var(--qbt-accent)]"
+				title={info.getValue()}
+			>
 				{info.getValue()}
-			</div>
+			</button>
 		),
 	}),
 	columnHelper.accessor("SizeBytes", {
@@ -479,6 +517,8 @@ export default function TorrentTable({
 							<div
 								key={row.id}
 								className={`flex items-start gap-2 px-3 py-2 border-b border-[var(--qbt-border)] transition-colors ${
+									index >= MOBILE_EAGER_CARDS ? "qbt-deferred-card " : ""
+								}${
 									isSelected
 										? "bg-[var(--qbt-selected)]"
 										: isEven
@@ -486,23 +526,13 @@ export default function TorrentTable({
 											: "bg-(--qbt-bg-secondary) hover:bg-[var(--qbt-bg-tertiary)]"
 								}`}
 							>
-								{/* Checkbox / status icon */}
-								<button
-									type="button"
-									onClick={() => row.toggleSelected()}
-									className="shrink-0 flex items-center justify-center w-6 h-6 mt-0.5 rounded hover:bg-(--qbt-bg-tertiary) transition-colors"
-								>
-									{isChecked ? (
-										<input
-											type="checkbox"
-											checked
-											readOnly
-											className="cursor-pointer accent-(--qbt-accent) pointer-events-none"
-										/>
-									) : (
-										<StatusIcon state={torrent.State} />
-									)}
-								</button>
+								{/* Selection toggle / status icon */}
+								<SelectToggle
+									torrent={torrent}
+									selected={isChecked}
+									onToggle={() => row.toggleSelected()}
+									className="shrink-0 mt-0.5"
+								/>
 
 								{/* 3-row content */}
 								<button
@@ -539,13 +569,25 @@ export default function TorrentTable({
 				</div>
 			) : (
 				/* Desktop table */
-				<table className="w-full text-sm" style={{ tableLayout: "fixed" }}>
+				<table
+					aria-label="Torrents"
+					className="w-full text-sm"
+					style={{ tableLayout: "fixed" }}
+				>
 					<thead className="sticky top-0 bg-[var(--qbt-bg-secondary)] border-b border-[var(--qbt-border)] z-10">
 						{table.getHeaderGroups().map((headerGroup) => (
 							<tr key={headerGroup.id}>
 								{headerGroup.headers.map((header) => (
 									<th
 										key={header.id}
+										scope="col"
+										aria-sort={
+											sorting[0]?.id === header.column.id
+												? sorting[0].desc
+													? "descending"
+													: "ascending"
+												: undefined
+										}
 										className="text-left px-3 py-2 font-medium hover:bg-[var(--qbt-bg-tertiary)] transition-colors relative"
 										style={{ width: `${header.getSize()}px` }}
 									>
@@ -560,10 +602,12 @@ export default function TorrentTable({
 														header.column.columnDef.header,
 														header.getContext(),
 													)}
-													{{
-														asc: " ↑",
-														desc: " ↓",
-													}[header.column.getIsSorted() as string] ?? null}
+													<span aria-hidden="true">
+														{{
+															asc: " ↑",
+															desc: " ↓",
+														}[header.column.getIsSorted() as string] ?? null}
+													</span>
 												</div>
 											)}
 										</button>
@@ -572,7 +616,7 @@ export default function TorrentTable({
 											aria-label={`Resize ${header.column.id} column`}
 											aria-orientation="horizontal"
 											aria-valuemin={50}
-											aria-valuemax={600}
+											aria-valuemax={800}
 											aria-valuenow={header.column.getSize()}
 											tabIndex={0}
 											onMouseDown={header.getResizeHandler()}
@@ -588,10 +632,13 @@ export default function TorrentTable({
 													e.preventDefault();
 													table.setColumnSizing((prev) => ({
 														...prev,
-														[header.column.id]: Math.max(
-															50,
-															(prev[header.column.id] ??
-																header.column.getSize()) + delta,
+														[header.column.id]: Math.min(
+															800,
+															Math.max(
+																50,
+																(prev[header.column.id] ??
+																	header.column.getSize()) + delta,
+															),
 														),
 													}));
 												}

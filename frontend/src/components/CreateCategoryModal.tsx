@@ -9,7 +9,7 @@ import {
 	DialogTitle,
 } from "@headlessui/react";
 import { Check, ChevronDown, X } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useCreateCategory } from "../hooks/useTorrentMutations";
 import { useTorrents } from "../hooks/useTorrents";
 
@@ -27,6 +27,8 @@ export default function CreateCategoryModal({
 	const [server, setServer] = useState("");
 	const [error, setError] = useState<string | null>(null);
 	const [serverSearch, setServerSearch] = useState("");
+	const [serverError, setServerError] = useState(false);
+	const serverInputRef = useRef<HTMLInputElement>(null);
 
 	const { data: torrentsData } = useTorrents();
 	const { mutateAsync: createCategory, isPending } = useCreateCategory();
@@ -43,7 +45,14 @@ export default function CreateCategoryModal({
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
-		if (!name || !server) return;
+		// Name uses native `required`; the server combobox is not a native
+		// select, so validate it here and move focus to it.
+		if (!server) {
+			setServerError(true);
+			serverInputRef.current?.focus();
+			return;
+		}
+		if (!name) return;
 		setError(null);
 		try {
 			await createCategory({ Name: name, Path: path, Server: server });
@@ -70,6 +79,7 @@ export default function CreateCategoryModal({
 						<button
 							type="button"
 							onClick={onClose}
+							aria-label="Close"
 							className="p-1 hover:bg-[var(--qbt-bg-tertiary)] rounded transition-colors"
 						>
 							<X size={20} />
@@ -90,7 +100,7 @@ export default function CreateCategoryModal({
 								value={name}
 								onChange={(e) => setName(e.target.value)}
 								required
-								className="w-full px-3 py-2 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:outline-none focus:border-[var(--qbt-accent)] transition-colors"
+								className="w-full px-3 py-2 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:border-[var(--qbt-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--qbt-accent)] transition-colors"
 								placeholder="Category name"
 							/>
 						</div>
@@ -107,7 +117,10 @@ export default function CreateCategoryModal({
 								type="text"
 								value={path}
 								onChange={(e) => setPath(e.target.value)}
-								className="w-full px-3 py-2 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:outline-none focus:border-[var(--qbt-accent)] transition-colors"
+								autoCorrect="off"
+								autoCapitalize="none"
+								spellCheck={false}
+								className="w-full px-3 py-2 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:border-[var(--qbt-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--qbt-accent)] transition-colors"
 								placeholder="/optional/save/path"
 							/>
 						</div>
@@ -121,19 +134,27 @@ export default function CreateCategoryModal({
 							</label>
 							<Combobox
 								value={server}
-								onChange={(val) => setServer(val ?? "")}
+								onChange={(val) => {
+									setServer(val ?? "");
+									if (val) setServerError(false);
+								}}
 								onClose={() => setServerSearch("")}
 								immediate
 							>
 								<div className="relative">
 									<ComboboxInput
+										ref={serverInputRef}
 										id="category-server"
+										aria-invalid={serverError}
+										aria-describedby={
+											serverError ? "category-server-error" : undefined
+										}
 										displayValue={(val: string) =>
 											val ? `${val} (${serverCounts.get(val) ?? 0})` : ""
 										}
 										onChange={(e) => setServerSearch(e.target.value)}
 										placeholder="Select server"
-										className="w-full px-3 py-2 pr-10 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:outline-none focus:border-[var(--qbt-accent)] transition-colors"
+										className="w-full px-3 py-2 pr-10 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:border-[var(--qbt-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--qbt-accent)] transition-colors"
 									/>
 									<ComboboxButton className="group absolute inset-y-0 right-0 flex items-center px-2">
 										<ChevronDown
@@ -173,10 +194,22 @@ export default function CreateCategoryModal({
 									)}
 								</ComboboxOptions>
 							</Combobox>
+							{serverError && (
+								<p
+									id="category-server-error"
+									role="alert"
+									className="mt-1 text-sm text-red-400"
+								>
+									Error: select a server.
+								</p>
+							)}
 						</div>
 
 						{error && (
-							<div className="p-3 bg-red-500/10 border border-red-500/30 rounded text-red-400 text-sm">
+							<div
+								role="alert"
+								className="p-3 bg-red-500/10 border border-red-500/30 rounded text-red-400 text-sm"
+							>
 								{error}
 							</div>
 						)}
@@ -191,7 +224,7 @@ export default function CreateCategoryModal({
 							</button>
 							<button
 								type="submit"
-								disabled={!name || !server || isPending}
+								disabled={isPending}
 								className="px-4 py-2 bg-[var(--qbt-accent)] hover:bg-[var(--qbt-accent)]/80 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 							>
 								{isPending ? "Creating..." : "Create"}

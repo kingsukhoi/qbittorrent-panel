@@ -142,6 +142,7 @@ export default function RssPanel() {
 						<button
 							key={t}
 							type="button"
+							aria-pressed={tab === t}
 							onClick={() => setTab(t)}
 							className={`px-3 py-1 transition-colors ${
 								tab === t

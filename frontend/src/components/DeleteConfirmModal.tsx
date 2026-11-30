@@ -16,20 +16,37 @@ export default function DeleteConfirmModal({
 	onDeleted,
 }: DeleteConfirmModalProps) {
 	const [deleteFiles, setDeleteFiles] = useState(false);
+	const [error, setError] = useState<string | null>(null);
 	const { mutateAsync: deleteTorrents, isPending } = useDeleteTorrents();
 
-	const handleConfirm = async () => {
-		await deleteTorrents({
-			Torrents: torrents.map((t) => ({ Server: t.Server, Hash: t.InfoHashV1 })),
-			DeleteFiles: deleteFiles,
-		});
-		setDeleteFiles(false);
-		onDeleted();
+	const handleClose = () => {
+		setError(null);
 		onClose();
 	};
 
+	const handleConfirm = async () => {
+		setError(null);
+		try {
+			await deleteTorrents({
+				Torrents: torrents.map((t) => ({
+					Server: t.Server,
+					Hash: t.InfoHashV1,
+				})),
+				DeleteFiles: deleteFiles,
+			});
+		} catch (err) {
+			setError(
+				err instanceof Error ? err.message : "Failed to delete torrents",
+			);
+			return;
+		}
+		setDeleteFiles(false);
+		onDeleted();
+		handleClose();
+	};
+
 	return (
-		<Dialog open={isOpen} onClose={onClose} className="relative z-50">
+		<Dialog open={isOpen} onClose={handleClose} className="relative z-50">
 			<div className="fixed inset-0 bg-black/50" aria-hidden="true" />
 			<div className="fixed inset-0 flex items-center justify-center">
 				<DialogPanel className="bg-[var(--qbt-bg-secondary)] border border-[var(--qbt-border)] rounded-lg w-full max-w-sm shadow-xl p-6 space-y-4">
@@ -59,10 +76,19 @@ export default function DeleteConfirmModal({
 						/>
 						Also delete files from disk
 					</label>
+					{error && (
+						<div
+							role="alert"
+							className="p-3 bg-red-500/10 border border-red-500/30 rounded text-red-400 text-sm"
+						>
+							{error}
+						</div>
+					)}
 					<div className="flex justify-end gap-2 pt-2">
 						<button
 							type="button"
-							onClick={onClose}
+							onClick={handleClose}
+							data-autofocus
 							className="px-4 py-2 bg-[var(--qbt-bg-tertiary)] hover:bg-[var(--qbt-bg-primary)] text-[var(--qbt-text-primary)] rounded transition-colors"
 						>
 							Cancel

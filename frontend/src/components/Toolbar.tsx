@@ -106,11 +106,15 @@ export default function Toolbar({
 						className="absolute left-2 top-1/2 -translate-y-1/2 text-[var(--qbt-text-secondary)]"
 					/>
 					<input
-						type="text"
+						type="search"
+						aria-label="Search torrents"
 						placeholder="Search torrents..."
 						value={searchQuery}
 						onChange={(e) => onSearchChange(e.target.value)}
-						className="pl-8 pr-3 py-1.5 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-sm text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:outline-none focus:border-[var(--qbt-accent)] transition-colors w-full md:w-64"
+						autoCorrect="off"
+						autoCapitalize="none"
+						spellCheck={false}
+						className="pl-8 pr-3 py-1.5 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-base md:text-sm text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:border-[var(--qbt-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--qbt-accent)] transition-colors w-full md:w-64"
 					/>
 				</div>
 				<button

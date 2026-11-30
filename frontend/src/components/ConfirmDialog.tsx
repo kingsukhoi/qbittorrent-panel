@@ -34,6 +34,7 @@ export default function ConfirmDialog({
 						<button
 							type="button"
 							onClick={onClose}
+							data-autofocus
 							className="px-4 py-2 bg-[var(--qbt-bg-tertiary)] hover:bg-[var(--qbt-bg-primary)] text-[var(--qbt-text-primary)] rounded transition-colors"
 						>
 							Cancel

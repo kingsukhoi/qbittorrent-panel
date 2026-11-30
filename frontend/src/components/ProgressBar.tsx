@@ -20,9 +20,7 @@ export default function ProgressBar({
 				max={1}
 				value={value}
 				aria-label={label}
-			>
-				{percent}
-			</progress>
+			/>
 			<span
 				aria-hidden="true"
 				className={`absolute inset-0 flex items-center justify-center font-medium text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)] ${textClassName}`}
