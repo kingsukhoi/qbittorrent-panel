@@ -348,7 +348,7 @@ export default function DetailsPanel({
 						<div className="fixed inset-0 flex items-end">
 							<DialogPanel
 								aria-label="Torrent details"
-								className="w-screen h-[85vh] bg-(--qbt-bg-secondary) rounded-t-2xl flex flex-col shadow-2xl"
+								className="w-screen h-[85dvh] max-h-full bg-(--qbt-bg-secondary) rounded-t-2xl flex flex-col shadow-2xl"
 								style={{
 									transform: `translateY(${dragY}px)`,
 									transition:
