@@ -444,7 +444,7 @@ export default function TorrentTable({
 				<div className="flex flex-col">
 					{/* Sort bar */}
 					<div className="sticky top-0 z-10 flex items-center justify-end px-3 py-1.5 bg-[var(--qbt-bg-secondary)] border-b border-[var(--qbt-border)]">
-						<Menu>
+						<Menu as="div">
 							<MenuButton className="flex items-center gap-1.5 px-2 py-1 rounded text-xs text-[var(--qbt-text-secondary)] hover:bg-[var(--qbt-bg-tertiary)] data-[open]:bg-[var(--qbt-bg-tertiary)] transition-colors">
 								<ArrowDownUp size={13} />
 								{mobileSortOptions.find((o) => o.id === sorting[0]?.id)

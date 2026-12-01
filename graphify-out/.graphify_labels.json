@@ -1,16 +1,1 @@
-{
-  "6": "gqlgen Codegen Config",
-  "8": "Container Build Workflow",
-  "9": "Go Package Imports",
-  "11": "Biome Lint/Format Config",
-  "14": "Dependabot Config",
-  "17": "TypeScript Config",
-  "25": "Graphify Usage Rules",
-  "31": "Frontend NPM Scripts",
-  "33": "PWA Manifest",
-  "34": "TanStack Brand Assets",
-  "41": "React Scaffold SVG Logo",
-  "42": "React Icon 192px",
-  "43": "React Icon 512px",
-  "45": "Go Module Root"
-}
+{"0": "GQL Field Collection", "1": "GQL Query Resolvers & Marshalers", "2": "qBittorrent HTTP Client", "3": "GQL Mutation Field Context", "4": "GQL Execution Context", "5": "Rebase Workflow", "6": "Agent Docs & Project Overview", "7": "Go Stdlib Imports", "8": "gqlgen Codegen Config", "9": "Container Build Workflow", "10": "Torrent Output Formatting", "11": "GQL Mutation Result Types", "12": "RSS Rule Editor & Queries", "13": "GQL Introspection InputValue", "14": "Frontend Dev Dependencies", "15": "GQL Introspection Schema", "16": "GQL Category Selection", "17": "RSS Panel & Feeds", "18": "Biome Lint Config", "19": "Torrent Mutations & Toolbar", "20": "GQL Torrent Marshalers", "21": "App Shell & Types", "22": "Dependabot Config", "23": "GraphQL Server Entry", "24": "Frontend Runtime Dependencies", "25": "Sidebar Filters & Category Modal", "26": "GQL Resolver Root", "27": "TypeScript Config", "28": "GQL Introspection Type", "29": "GQL RSS Rule Marshalers", "30": "Upload Torrent Modal", "31": "Mutation Resolvers", "32": "Torrent Table", "33": "Server Configuration", "34": "CLI Entry & Commands", "35": "GQL File Type", "36": "React Entry & Router", "37": "Vite Build Tooling", "38": "Graphify Project Rules", "39": "Details Panel", "40": "Delete Torrents Input", "41": "Resume Torrents Input", "42": "GQL Tracker Type", "43": "GQL RSS Article Type", "44": "Pause Torrents Input", "45": "GQL Executable Schema", "46": "GQL Introspection Field", "47": "Frontend npm Scripts", "48": "pnpm Workspace Config", "49": "PWA Manifest", "50": "TanStack Logo Assets", "51": "GQL Introspection Directive", "52": "GQL Introspection EnumValue", "53": "GQL RSS Settings Type", "54": "Create Category Args", "55": "GQL EnumValue Fields", "56": "RSS Rule Input", "57": "SPA HTML Entry", "58": "Biome Ignore Feedback", "59": "React Logo SVG", "60": "Delete Torrents Fields", "61": "Pause Torrents Fields", "62": "App Icon 192", "63": "App Icon 512", "64": "gqlgen Package Imports", "65": "Node Engine Constraint", "66": "Biome Feedback Memory", "67": "Go Module"}

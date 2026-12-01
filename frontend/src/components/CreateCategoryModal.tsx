@@ -133,6 +133,7 @@ export default function CreateCategoryModal({
 								Server <span className="text-red-400">*</span>
 							</label>
 							<Combobox
+								as="div"
 								value={server}
 								onChange={(val) => {
 									setServer(val ?? "");

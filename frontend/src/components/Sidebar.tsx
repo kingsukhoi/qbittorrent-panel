@@ -1,68 +1,18 @@
 import { useMemo, useState } from "react";
 import { Dialog, DialogPanel } from "@headlessui/react";
-import {
-	ChevronDown,
-	ChevronRight,
-	Folder,
-	FolderOpen,
-	Plus,
-	List,
-	Radio,
-	Rss,
-	Server,
-	ServerOff,
-	Signal,
-	X,
-} from "lucide-react";
+import { Folder, List, Radio, Rss, Server, Signal, X } from "lucide-react";
 import { useTorrents } from "../hooks/useTorrents";
 import { useCategories } from "../hooks/useCategories";
 import CreateCategoryModal from "./CreateCategoryModal";
+import FilterCombobox, { type FilterOption } from "./FilterCombobox";
 
-function SectionHeader({
-	label,
-	collapsed,
-	onToggle,
-	onAdd,
-}: {
-	label: string;
-	collapsed: boolean;
-	onToggle: () => void;
-	onAdd?: () => void;
-}) {
-	return (
-		<div className="flex items-center mt-2 first:mt-0">
-			<button
-				type="button"
-				onClick={onToggle}
-				className="flex-1 flex items-center gap-1 px-2 py-1 rounded hover:bg-[var(--qbt-bg-tertiary)] transition-colors"
-			>
-				{collapsed ? (
-					<ChevronRight
-						size={12}
-						className="text-[var(--qbt-text-secondary)] flex-shrink-0"
-					/>
-				) : (
-					<ChevronDown
-						size={12}
-						className="text-[var(--qbt-text-secondary)] flex-shrink-0"
-					/>
-				)}
-				<span className="text-xs font-semibold text-[var(--qbt-text-secondary)]">
-					{label}
-				</span>
-			</button>
-			{onAdd && (
-				<button
-					type="button"
-					onClick={onAdd}
-					className="p-1 rounded hover:bg-[var(--qbt-bg-tertiary)] text-[var(--qbt-text-secondary)] hover:text-[var(--qbt-text-primary)] transition-colors flex-shrink-0"
-					aria-label={`Add ${label.toLowerCase()}`}
-				>
-					<Plus size={12} />
-				</button>
-			)}
-		</div>
-	);
+function trackerLabel(url: string) {
+	try {
+		const { protocol, host } = new URL(url);
+		return `${protocol}//${host}`;
+	} catch {
+		return url;
+	}
 }
 
 function FilterItem({
@@ -123,11 +73,7 @@ export default function Sidebar({
 	view: "torrents" | "rss";
 	onViewChange: (view: "torrents" | "rss") => void;
 }) {
-	const [categoriesCollapsed, setCategoriesCollapsed] = useState(false);
 	const [isCreateCategoryOpen, setIsCreateCategoryOpen] = useState(false);
-	const [serversCollapsed, setServersCollapsed] = useState(false);
-	const [trackersCollapsed, setTrackersCollapsed] = useState(false);
-	const [trackerStatusCollapsed, setTrackerStatusCollapsed] = useState(false);
 
 	const { data: categoriesData } = useCategories();
 	const { data: torrentsData } = useTorrents();
@@ -203,14 +149,45 @@ export default function Sidebar({
 		return Array.from(trackerStatusCounts.keys()).sort();
 	}, [trackerStatusCounts]);
 
-	const trackerLabel = (url: string) => {
-		try {
-			const { protocol, host } = new URL(url);
-			return `${protocol}//${host}`;
-		} catch {
-			return url;
-		}
-	};
+	const categoryOptions = useMemo<FilterOption[]>(
+		() =>
+			visibleCategories.map((c) => ({
+				value: c.Name,
+				label: c.Name,
+				count: categoryCounts.get(c.Name) ?? 0,
+			})),
+		[visibleCategories, categoryCounts],
+	);
+
+	const serverOptions = useMemo<FilterOption[]>(
+		() =>
+			visibleServers.map((s) => ({
+				value: s,
+				label: s,
+				count: serverCounts.get(s) ?? 0,
+			})),
+		[visibleServers, serverCounts],
+	);
+
+	const trackerOptions = useMemo<FilterOption[]>(
+		() =>
+			visibleTrackers.map((t) => ({
+				value: t,
+				label: trackerLabel(t),
+				count: trackerCounts.get(t) ?? 0,
+			})),
+		[visibleTrackers, trackerCounts],
+	);
+
+	const trackerStatusOptions = useMemo<FilterOption[]>(
+		() =>
+			visibleTrackerStatuses.map((s) => ({
+				value: s,
+				label: s,
+				count: trackerStatusCounts.get(s) ?? 0,
+			})),
+		[visibleTrackerStatuses, trackerStatusCounts],
+	);
 
 	const hasActiveFilters =
 		selectedCategory !== null ||
@@ -266,163 +243,53 @@ export default function Sidebar({
 					<span>Clear filters</span>
 				</button>
 			)}
-			<SectionHeader
-				label="CATEGORIES"
-				collapsed={categoriesCollapsed}
-				onToggle={() => setCategoriesCollapsed((v) => !v)}
-				onAdd={() => setIsCreateCategoryOpen(true)}
-			/>
-
-			{!categoriesCollapsed && (
-				<>
-					<FilterItem
-						label={`All (${filteredTorrents.length})`}
-						icon={<Folder size={16} className="flex-shrink-0" />}
-						selected={selectedCategory === null}
-						onClick={() => {
-							onCategorySelect(null);
-							closeOnSelect?.();
-						}}
-					/>
-					{visibleCategories.map((category) => (
-						<FilterItem
-							key={category.Name}
-							label={`${category.Name} (${categoryCounts.get(category.Name) ?? 0})`}
-							icon={
-								selectedCategory === category.Name ? (
-									<FolderOpen size={16} className="flex-shrink-0" />
-								) : (
-									<Folder size={16} className="flex-shrink-0" />
-								)
-							}
-							selected={selectedCategory === category.Name}
-							onClick={() => {
-								onCategorySelect(
-									selectedCategory === category.Name ? null : category.Name,
-								);
-								closeOnSelect?.();
-							}}
-						/>
-					))}
-				</>
-			)}
-
-			<SectionHeader
-				label="SERVERS"
-				collapsed={serversCollapsed}
-				onToggle={() => setServersCollapsed((v) => !v)}
-			/>
-
-			{!serversCollapsed && (
-				<>
-					<FilterItem
-						label={`All (${filteredTorrents.length})`}
-						icon={<Server size={16} className="flex-shrink-0" />}
-						selected={selectedServer === null}
-						onClick={() => {
-							onServerSelect(null);
-							closeOnSelect?.();
-						}}
-					/>
-					{visibleServers.map((server) => (
-						<FilterItem
-							key={server}
-							label={`${server} (${serverCounts.get(server) ?? 0})`}
-							icon={
-								selectedServer === server ? (
-									<Server
-										size={16}
-										className="flex-shrink-0 text-[var(--qbt-accent)]"
-									/>
-								) : (
-									<ServerOff size={16} className="flex-shrink-0" />
-								)
-							}
-							selected={selectedServer === server}
-							onClick={() => {
-								onServerSelect(selectedServer === server ? null : server);
-								closeOnSelect?.();
-							}}
-						/>
-					))}
-				</>
-			)}
-
-			<SectionHeader
-				label="TRACKERS"
-				collapsed={trackersCollapsed}
-				onToggle={() => setTrackersCollapsed((v) => !v)}
-			/>
-
-			{!trackersCollapsed && (
-				<>
-					<FilterItem
-						label={`All (${filteredTorrents.length})`}
-						icon={<Radio size={16} className="flex-shrink-0" />}
-						selected={selectedTracker === null}
-						onClick={() => {
-							onTrackerSelect(null);
-							closeOnSelect?.();
-						}}
-					/>
-					{visibleTrackers.map((tracker) => (
-						<FilterItem
-							key={tracker}
-							label={`${trackerLabel(tracker)} (${trackerCounts.get(tracker) ?? 0})`}
-							icon={
-								<Radio
-									size={16}
-									className={`flex-shrink-0 ${selectedTracker === tracker ? "text-[var(--qbt-accent)]" : ""}`}
-								/>
-							}
-							selected={selectedTracker === tracker}
-							onClick={() => {
-								onTrackerSelect(selectedTracker === tracker ? null : tracker);
-								closeOnSelect?.();
-							}}
-						/>
-					))}
-				</>
-			)}
-
-			<SectionHeader
-				label="TRACKER STATUS"
-				collapsed={trackerStatusCollapsed}
-				onToggle={() => setTrackerStatusCollapsed((v) => !v)}
-			/>
-
-			{!trackerStatusCollapsed && (
-				<>
-					<FilterItem
-						label={`All (${filteredTorrents.length})`}
-						icon={<Signal size={16} className="flex-shrink-0" />}
-						selected={selectedTrackerStatus === null}
-						onClick={() => {
-							onTrackerStatusSelect(null);
-							closeOnSelect?.();
-						}}
-					/>
-					{visibleTrackerStatuses.map((status) => (
-						<FilterItem
-							key={status}
-							label={`${status} (${trackerStatusCounts.get(status) ?? 0})`}
-							icon={
-								<Signal
-									size={16}
-									className={`flex-shrink-0 ${selectedTrackerStatus === status ? "text-[var(--qbt-accent)]" : ""}`}
-								/>
-							}
-							selected={selectedTrackerStatus === status}
-							onClick={() => {
-								onTrackerStatusSelect(
-									selectedTrackerStatus === status ? null : status,
-								);
-								closeOnSelect?.();
-							}}
-						/>
-					))}
-				</>
-			)}
+			<search aria-label="Torrent filters">
+				<FilterCombobox
+					label="Categories"
+					icon={<Folder size={16} />}
+					value={selectedCategory}
+					options={categoryOptions}
+					allCount={filteredTorrents.length}
+					onChange={(v) => {
+						onCategorySelect(v);
+						closeOnSelect?.();
+					}}
+					onAdd={() => setIsCreateCategoryOpen(true)}
+				/>
+				<FilterCombobox
+					label="Servers"
+					icon={<Server size={16} />}
+					value={selectedServer}
+					options={serverOptions}
+					allCount={filteredTorrents.length}
+					onChange={(v) => {
+						onServerSelect(v);
+						closeOnSelect?.();
+					}}
+				/>
+				<FilterCombobox
+					label="Trackers"
+					icon={<Radio size={16} />}
+					value={selectedTracker}
+					options={trackerOptions}
+					allCount={filteredTorrents.length}
+					onChange={(v) => {
+						onTrackerSelect(v);
+						closeOnSelect?.();
+					}}
+				/>
+				<FilterCombobox
+					label="Tracker status"
+					icon={<Signal size={16} />}
+					value={selectedTrackerStatus}
+					options={trackerStatusOptions}
+					allCount={filteredTorrents.length}
+					onChange={(v) => {
+						onTrackerStatusSelect(v);
+						closeOnSelect?.();
+					}}
+				/>
+			</search>
 		</>
 	);
 
