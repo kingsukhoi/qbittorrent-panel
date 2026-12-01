@@ -24,18 +24,26 @@ import type {
 export function useRssSettings() {
 	return useQuery({
 		queryKey: ["rss-settings"],
-		queryFn: () =>
-			graphqlClient.request<{ RssSettings: RssSettings[] }>(GET_RSS_SETTINGS),
+		queryFn: ({ signal }) =>
+			graphqlClient.request<{ RssSettings: RssSettings[] }>(
+				GET_RSS_SETTINGS,
+				undefined,
+				signal,
+			),
 	});
 }
 
 export function useRssFeeds(server: string | null) {
 	return useQuery({
 		queryKey: ["rss-feeds", server],
-		queryFn: () =>
-			graphqlClient.request<{ RssFeeds: RssFeed[] }>(GET_RSS_FEEDS, {
-				servers: server ? [server] : undefined,
-			}),
+		queryFn: ({ signal }) =>
+			graphqlClient.request<{ RssFeeds: RssFeed[] }>(
+				GET_RSS_FEEDS,
+				{
+					servers: server ? [server] : undefined,
+				},
+				signal,
+			),
 		enabled: !!server,
 		refetchInterval: 10000,
 	});
@@ -44,10 +52,14 @@ export function useRssFeeds(server: string | null) {
 export function useRssRules(server: string | null) {
 	return useQuery({
 		queryKey: ["rss-rules", server],
-		queryFn: () =>
-			graphqlClient.request<{ RssRules: RssRule[] }>(GET_RSS_RULES, {
-				servers: server ? [server] : undefined,
-			}),
+		queryFn: ({ signal }) =>
+			graphqlClient.request<{ RssRules: RssRule[] }>(
+				GET_RSS_RULES,
+				{
+					servers: server ? [server] : undefined,
+				},
+				signal,
+			),
 		enabled: !!server,
 	});
 }
@@ -58,10 +70,11 @@ export function useRssMatchingArticles(
 ) {
 	return useQuery({
 		queryKey: ["rss-matching", server, ruleName],
-		queryFn: () =>
+		queryFn: ({ signal }) =>
 			graphqlClient.request<{ RssMatchingArticles: RssMatch[] }>(
 				GET_RSS_MATCHING_ARTICLES,
 				{ server, ruleName },
+				signal,
 			),
 		enabled: !!server && !!ruleName,
 	});

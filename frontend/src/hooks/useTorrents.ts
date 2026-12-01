@@ -11,10 +11,10 @@ interface TorrentsVariables {
 export function useTorrents(variables?: TorrentsVariables) {
 	return useQuery({
 		queryKey: ["torrents", variables ?? {}],
-		queryFn: () =>
+		queryFn: ({ signal }) =>
 			graphqlClient.request<{
 				Torrents: Torrent[];
-			}>(GET_TORRENTS, variables as Record<string, unknown>),
+			}>(GET_TORRENTS, variables as Record<string, unknown>, signal),
 		refetchInterval: 2000,
 	});
 }

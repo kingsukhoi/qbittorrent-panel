@@ -9,10 +9,14 @@ export function useTorrentTrackers(
 ) {
 	return useQuery({
 		queryKey: ["torrent-trackers", infoHashV1],
-		queryFn: () =>
-			graphqlClient.request<{ Torrent: Torrent[] }>(GET_TORRENT_TRACKERS, {
-				infoHashV1,
-			}),
+		queryFn: ({ signal }) =>
+			graphqlClient.request<{ Torrent: Torrent[] }>(
+				GET_TORRENT_TRACKERS,
+				{
+					infoHashV1,
+				},
+				signal,
+			),
 		enabled: enabled && !!infoHashV1,
 	});
 }

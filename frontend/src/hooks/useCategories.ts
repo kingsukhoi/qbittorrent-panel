@@ -6,8 +6,12 @@ import type { Category } from "../types";
 export function useCategories() {
 	return useQuery({
 		queryKey: ["categories"],
-		queryFn: () =>
-			graphqlClient.request<{ Categories: Category[] }>(GET_CATEGORIES),
+		queryFn: ({ signal }) =>
+			graphqlClient.request<{ Categories: Category[] }>(
+				GET_CATEGORIES,
+				undefined,
+				signal,
+			),
 		refetchInterval: 5000,
 	});
 }

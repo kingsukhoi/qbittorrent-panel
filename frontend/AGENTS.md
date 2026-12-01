@@ -7,8 +7,7 @@ Multi-server qBittorrent panel. React frontend, Go GraphQL backend.
 - **No Go code.** Frontend only.
 - **Run `pnpm build` after changes — verify no type errors.**
 - **Run `pnpm format --write` before reporting done**
-- `graphql-request` v7 needs absolute URLs. Never pass relative paths (e.g. `"/query"`) to `GraphQLClient` — use
-  `window.location.origin` as fallback.
+- GraphQL requests go through `src/lib/graphqlClient.ts` (small `fetch` wrapper, no client library). Build URLs with `getApiUrl()`.
 - All modals use Headless UI `Dialog` — not raw divs.
 
 ## Stack
@@ -16,7 +15,7 @@ Multi-server qBittorrent panel. React frontend, Go GraphQL backend.
 - React 19, Vite
 - TanStack Router (routing)
 - TanStack Query v5 (data fetching)
-- graphql-request v7 (GraphQL client)
+- Custom `fetch` GraphQL client (`lib/graphqlClient.ts`)
 - Tailwind CSS v4
 - Headless UI v2 (modals/dialogs)
 - Lucide React (icons)
