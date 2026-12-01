@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/container.yml": {
-    "mtime": 1795491697.1704092,
-    "seen": 1795491698.627986,
-    "ast_hash": "7a6adcb55a23f0695d256c3ba46d144a",
+    "mtime": 1796043893.1488512,
+    "seen": 1796043921.012417,
+    "ast_hash": "86480e513bd645e22b5f31e488218d9e",
     "semantic_hash": ""
   },
   "cmd/graphqlServer/main.go": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "frontend/package.json": {
-    "mtime": 1795491697.1706975,
-    "seen": 1795491698.627991,
-    "ast_hash": "aeda4ad2e31c5adf360f938437f12efc",
+    "mtime": 1796052312.1687396,
+    "seen": 1796052313.335432,
+    "ast_hash": "93d449957ecd9fbed1710a9e5ea08c36",
     "semantic_hash": ""
   },
   "frontend/pnpm-workspace.yaml": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/DetailsPanel.tsx": {
-    "mtime": 1796043681.2866862,
-    "seen": 1796043682.200824,
-    "ast_hash": "c3cf02c5ff04f357b83dbf92b56eaa0b",
+    "mtime": 1796052371.31761,
+    "seen": 1796052371.875639,
+    "ast_hash": "4496b86c6490d4a17038dd8df09f2c1e",
     "semantic_hash": ""
   },
   "frontend/src/components/Sidebar.tsx": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "go.mod": {
-    "mtime": 1795491697.1715164,
-    "seen": 1795491698.628004,
-    "ast_hash": "882c42b8d4811ab28bd16aad19567681",
+    "mtime": 1796052312.1694288,
+    "seen": 1796052313.335455,
+    "ast_hash": "4b5491fc40b3a837c01ba13c0248f1b0",
     "semantic_hash": ""
   },
   "gqlGen.go": {
@@ -491,10 +491,16 @@
     "ast_hash": "bfa67ae9a0617c73f43e044aba5ba290",
     "semantic_hash": ""
   },
+  "frontend/src/styles.css": {
+    "mtime": 1796043681.2879457,
+    "seen": 1796044163.4556422,
+    "ast_hash": "7acf88d00f11f244b2fb1de7cf8afca4",
+    "semantic_hash": ""
+  },
   "frontend/pnpm-lock.yaml": {
-    "mtime": 1795491697.171208,
-    "seen": 1795491698.628027,
-    "ast_hash": "158efb41088ebf9c74764d6f9181221d",
+    "mtime": 1796052312.1692538,
+    "seen": 1796052313.33548,
+    "ast_hash": "3a0df4a95982aa1dad4d26091ac05335",
     "semantic_hash": ""
   }
 }
