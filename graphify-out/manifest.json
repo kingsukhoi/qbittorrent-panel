@@ -59,12 +59,6 @@
     "ast_hash": "49b913e254d1270fbdb23f6e6ef48359",
     "semantic_hash": "49b913e254d1270fbdb23f6e6ef48359"
   },
-  "frontend/src/App.tsx": {
-    "mtime": 1796043681.2860935,
-    "seen": 1796096301.044387,
-    "ast_hash": "0bb63160697983f64db1385e48e90276",
-    "semantic_hash": "0bb63160697983f64db1385e48e90276"
-  },
   "frontend/src/components/DetailsPanel.tsx": {
     "mtime": 1796445278.9399195,
     "seen": 1796445282.4995751,
@@ -72,16 +66,16 @@
     "semantic_hash": ""
   },
   "frontend/src/components/Sidebar.tsx": {
-    "mtime": 1796095766.5279224,
-    "seen": 1796096301.044393,
-    "ast_hash": "f3d779c6d9440804df3493be58a492f3",
-    "semantic_hash": "f3d779c6d9440804df3493be58a492f3"
+    "mtime": 1796446993.6192753,
+    "seen": 1796447058.387116,
+    "ast_hash": "f4c55ed99e06788ce91d79ba2b9e7bf2",
+    "semantic_hash": ""
   },
   "frontend/src/components/Toolbar.tsx": {
-    "mtime": 1796043681.287267,
-    "seen": 1796096301.044393,
-    "ast_hash": "c0020328adb36570210b09e36164b211",
-    "semantic_hash": "c0020328adb36570210b09e36164b211"
+    "mtime": 1796447016.761252,
+    "seen": 1796447058.3871171,
+    "ast_hash": "f8d666b9f16a21060f689cdb999701ba",
+    "semantic_hash": ""
   },
   "frontend/src/components/TorrentTable.tsx": {
     "mtime": 1796445497.5993526,
@@ -102,10 +96,10 @@
     "semantic_hash": "43b83999e0ce7207f6760c3c0751b446"
   },
   "frontend/src/main.tsx": {
-    "mtime": 1796043441.4855816,
-    "seen": 1796096301.0444002,
-    "ast_hash": "dd08cffb752f0b09be8ac31b7f528d46",
-    "semantic_hash": "dd08cffb752f0b09be8ac31b7f528d46"
+    "mtime": 1796446933.0618422,
+    "seen": 1796447058.387128,
+    "ast_hash": "3b0a365b821e7aad4325168d276cbf90",
+    "semantic_hash": ""
   },
   "frontend/src/queries.ts": {
     "mtime": 1796043681.2878416,
@@ -282,10 +276,10 @@
     "semantic_hash": "d8411a272c993869590bc729e6fefa72"
   },
   "pkg/routers/echo.go": {
-    "mtime": 1795048260.6765587,
-    "seen": 1796096301.044418,
-    "ast_hash": "da92e23f42a42bc4446f4f4619780702",
-    "semantic_hash": "da92e23f42a42bc4446f4f4619780702"
+    "mtime": 1796447010.3203495,
+    "seen": 1796447058.38715,
+    "ast_hash": "7b3be21023494b4bf6c535776441abe2",
+    "semantic_hash": ""
   },
   "pkg/routers/graphql.go": {
     "mtime": 1769410216.1891127,
@@ -507,6 +501,42 @@
     "mtime": 1796446065.7172527,
     "seen": 1796446076.824339,
     "ast_hash": "7ee15a51ec8c46063f96c0b9eb27c00f",
+    "semantic_hash": ""
+  },
+  "frontend/src/AppLayout.tsx": {
+    "mtime": 1796447056.1956992,
+    "seen": 1796447058.3871071,
+    "ast_hash": "695d41aec2e1c24b066ef0b1d0043c94",
+    "semantic_hash": ""
+  },
+  "frontend/src/hooks/useIsMobile.ts": {
+    "mtime": 1796446933.055648,
+    "seen": 1796447058.387119,
+    "ast_hash": "116cbdfb430bfa72453a78ddb2c5c132",
+    "semantic_hash": ""
+  },
+  "frontend/src/layoutContext.ts": {
+    "mtime": 1796446933.0576947,
+    "seen": 1796447058.387124,
+    "ast_hash": "ce55a9a0eeb1185f1c4608d22d7f4f50",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/RssPage.tsx": {
+    "mtime": 1796446933.0637252,
+    "seen": 1796447058.387129,
+    "ast_hash": "9e5132e1c7f1c92db4be9432e6a2bffe",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/TorrentsPage.tsx": {
+    "mtime": 1796447000.0468318,
+    "seen": 1796447058.38713,
+    "ast_hash": "c0238b756c842792e4be230642b858c5",
+    "semantic_hash": ""
+  },
+  "frontend/src/routes.tsx": {
+    "mtime": 1796447000.0444014,
+    "seen": 1796447058.387131,
+    "ast_hash": "cdc1c639190167d1f0df05710f20867a",
     "semantic_hash": ""
   },
   "frontend/pnpm-lock.yaml": {
