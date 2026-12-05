@@ -84,10 +84,10 @@
     "semantic_hash": "c0020328adb36570210b09e36164b211"
   },
   "frontend/src/components/TorrentTable.tsx": {
-    "mtime": 1796096123.953017,
-    "seen": 1796096301.044394,
-    "ast_hash": "8f86bbf7804f378442f9c43cc2696d09",
-    "semantic_hash": "8f86bbf7804f378442f9c43cc2696d09"
+    "mtime": 1796445497.5993526,
+    "seen": 1796445498.9309618,
+    "ast_hash": "9bf6cb82cb44116676a32f54c7703e4d",
+    "semantic_hash": ""
   },
   "frontend/src/components/UploadTorrentModal.tsx": {
     "mtime": 1796043681.2875576,
