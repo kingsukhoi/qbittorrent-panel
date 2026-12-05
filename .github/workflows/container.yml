@@ -19,7 +19,10 @@ on:
       - .github/workflows/rebase.yml
       - graphify-out/**
       - .gitattributes
-      - CLAUDE.md
+      - "**/CLAUDE.md"
+      - "**/AGENTS*.md"
+      - .claude/**
+      - .junie/**
 
 jobs:
   build:
