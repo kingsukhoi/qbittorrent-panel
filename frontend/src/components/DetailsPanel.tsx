@@ -5,6 +5,7 @@ import { FileText, Info, List, RefreshCw, X } from "lucide-react";
 import type { Torrent, Tracker } from "../types";
 import { useTorrentTrackers } from "../hooks/useTorrentTrackers";
 import ProgressBar from "./ProgressBar";
+import { formatDateTime } from "../lib/format";
 
 type Tab = "general" | "files" | "trackers";
 const TABS: Tab[] = ["general", "files", "trackers"];
@@ -199,6 +200,16 @@ export default function DetailsPanel({
 							<div className="font-mono text-xs break-all">
 								{torrent.InfoHashV1}
 							</div>
+						</div>
+						<div>
+							<div className="text-(--qbt-text-secondary) mb-1">Added On:</div>
+							{torrent.AddedOn ? (
+								<time dateTime={new Date(torrent.AddedOn * 1000).toISOString()}>
+									{formatDateTime(new Date(torrent.AddedOn * 1000))}
+								</time>
+							) : (
+								<div>-</div>
+							)}
 						</div>
 						<div>
 							<div className="text-(--qbt-text-secondary) mb-1">Size:</div>
