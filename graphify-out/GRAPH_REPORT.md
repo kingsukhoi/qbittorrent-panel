@@ -1,24 +1,24 @@
 # Graph Report - qbittorrent-panel  (2026-12-04)
 
 ## Corpus Check
-- 84 files · ~51,452 words
+- 86 files · ~51,545 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 4, .graphqls 4, .http 2)
 
 ## Summary
-- 1254 nodes · 4031 edges · 71 communities (38 shown, 33 thin omitted)
+- 1260 nodes · 4035 edges · 80 communities (43 shown, 37 thin omitted)
 - Extraction: 81% EXTRACTED · 19% INFERRED · 0% AMBIGUOUS · INFERRED: 766 edges (avg confidence: 0.85)
 - Token cost: 362,898 input · 289,117 output
 
 ## Graph Freshness
-- Built from commit: `190f4575`
+- Built from commit: `a490427c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- package.json
+- dependencies
 - qBittorrent HTTP Client
-- Torrent
+- qbtPanel/main.go
 - Rebase Workflow
 - gqlgen Codegen Config
 - Container Build Workflow
@@ -33,19 +33,18 @@
 - Dependabot Config
 - Mutation Resolvers
 - TypeScript Config
-- react
+- TorrentTable.tsx
+- executionContext
 - Frontend Agent Rules
 - routes.tsx
-- TorrentTable.tsx
+- DetailsPanel.tsx
 - DeleteTorrentsArgs
-- models_gen.go
 - Pause Torrents Input
 - Vite Build Tooling
-- ._CreateCategoryResult_Success
+- torrentInfo.go
 - Resume Torrents Input
 - Graphify Project Rules
 - Upload Torrent Modal
-- executionContext
 - GQL Executable Schema
 - SyncAPIResults
 - exec.go
@@ -53,10 +52,9 @@
 - pnpm Workspace Config
 - PWA Manifest
 - TanStack Logo Assets
-- .marshalNBoolean2bool
 - Original Agent Guide
-- babel-plugin-react-compiler@^1.0.0
-- @biomejs/biome@2.6.9
+- NewEchoHandler
+- echo.go
 - SPA HTML Entry
 - Biome Ignore Feedback
 - React Logo SVG
@@ -65,8 +63,13 @@
 - Frontend Stack & Modal Rule
 - GraphQL Schema Reference
 - Go Module
-- @types/react@^19.3.3
-- @types/react-dom@^19.3.0
+- package.json
+- qbRss.go
+- ComplexityRoot
+- Frontend README (TanStack Starter)
+- qbittorrent-panel
+- UploadTorrentInfo
+- TorrentTracker
 
 ## God Nodes (most connected - your core abstractions)
 1. `executionContext` - 436 edges
@@ -81,10 +84,10 @@
 10. `QueryResolver` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `main()` --calls--> `NewEchoHandler()`  [EXTRACTED]
-  cmd/graphqlServer/main.go → pkg/routers/echo.go
 - `main()` --calls--> `MustGetConfig()`  [EXTRACTED]
   cmd/graphqlServer/main.go → pkg/configuration/config.go
+- `main()` --calls--> `NewEchoHandler()`  [EXTRACTED]
+  cmd/graphqlServer/main.go → pkg/routers/echo.go
 - `main()` --calls--> `NewGraphqlHandler()`  [EXTRACTED]
   cmd/graphqlServer/main.go → pkg/routers/graphql.go
 - `Frontend Agents Guide (Original Uncompressed)` --semantically_similar_to--> `App Description: Multi-Server qBittorrent Panel`  [INFERRED] [semantically similar]
@@ -100,19 +103,19 @@
 - **Frontend Contributor Rules** — frontend_agents_no_go_code_rule, frontend_agents_pnpm_build_rule, frontend_agents_pnpm_format_rule, frontend_agents_graphql_client_rule, frontend_agents_headless_ui_dialog_rule [EXTRACTED 1.00]
 - **API URL Resolution Across Dev and Production** — frontend_agents_getapiurl, frontend_agents_dev_workflow, frontend_agents_same_origin_production, frontend_agents_graphql_client_rule [INFERRED 0.85]
 
-## Communities (71 total, 33 thin omitted)
+## Communities (80 total, 37 thin omitted)
 
-### Community 0 - "package.json"
-Cohesion: 0.13
-Nodes (14): linkifyjs@^4.4.0, tailwindcss@^4.3.5, @tanstack/react-devtools@^0.10.15, @tanstack/react-router-devtools@^1.167.4, engines, node, name, packageManager (+6 more)
+### Community 0 - "dependencies"
+Cohesion: 0.11
+Nodes (18): dependencies, @headlessui/react@^2.2.10, linkify-react@^4.4.0, linkifyjs@^4.4.0, lucide-react@^1.82.0, react@^19.3.1, react-dom@^19.3.1, tailwindcss@^4.3.5 (+10 more)
 
 ### Community 3 - "qBittorrent HTTP Client"
-Cohesion: 0.08
-Nodes (10): flattenRssItems(), Client, ClientRegistry, RssArticle, RssFeed, RssPrefs, RssRule, TorrentFile (+2 more)
+Cohesion: 0.09
+Nodes (5): Client, ClientRegistry, RssPrefs, RssRule, TorrentFile
 
-### Community 4 - "Torrent"
-Cohesion: 0.18
-Nodes (7): File, ResolverRoot, Torrent, TorrentResolver, Tracker, Resolver, torrentResolver
+### Community 4 - "qbtPanel/main.go"
+Cohesion: 0.13
+Nodes (8): Globals, ListAbandonedTorrents, ListCmd, SyncCategoriesCmd, MustGetConfig(), GetAllCategories(), TorrentUpload(), Category
 
 ### Community 5 - "Rebase Workflow"
 Cohesion: 0.05
@@ -131,68 +134,64 @@ Cohesion: 0.11
 Nodes (25): emptyRule, RssRuleEditor(), handleTest(), RssRuleEditorProps, toInput(), useRemoveRssRule(), useRssMatchingArticles(), useSetRssRule() (+17 more)
 
 ### Community 9 - "useRss.ts"
-Cohesion: 0.15
-Nodes (19): @tanstack/react-query@^5.108.4, TorrentsVariables, useTorrentTrackers(), graphqlClient, ADD_RSS_FEED, GET_RSS_FEEDS, GET_RSS_MATCHING_ARTICLES, GET_RSS_RULES (+11 more)
+Cohesion: 0.26
+Nodes (12): ADD_RSS_FEED, GET_RSS_FEEDS, GET_RSS_MATCHING_ARTICLES, GET_RSS_RULES, GET_RSS_SETTINGS, MARK_RSS_READ, REFRESH_RSS_FEED, REMOVE_RSS_FEED (+4 more)
 
 ### Community 11 - "devDependencies"
-Cohesion: 0.15
-Nodes (13): devDependencies, jsdom@^31.0.1, @testing-library/dom@^10.4.2, @testing-library/react@^16.3.3, @types/node@^26.6.11, typescript@^7.0.2, vitest@^5.1.2, jsdom (+5 more)
+Cohesion: 0.12
+Nodes (17): devDependencies, babel-plugin-react-compiler@^1.0.0, @biomejs/biome@2.6.9, jsdom@^31.0.1, @testing-library/react@^16.3.3, @types/node@^26.6.11, @types/react@^19.3.3, typescript@^7.0.2 (+9 more)
 
 ### Community 12 - "RSS Panel & Feeds"
-Cohesion: 0.14
-Nodes (18): AddRssFeedModal(), AddRssFeedModalProps, ConfirmDialog(), ConfirmDialogProps, FeedRow(), formatDate(), RssPanel(), Tab (+10 more)
+Cohesion: 0.12
+Nodes (20): AddRssFeedModal(), AddRssFeedModalProps, ConfirmDialog(), ConfirmDialogProps, FeedRow(), formatDate(), RssPanel(), Tab (+12 more)
 
 ### Community 13 - "Biome Lint Config"
 Cohesion: 0.08
 Nodes (23): source, assist, actions, files, ignoreUnknown, includes, formatter, enabled (+15 more)
 
 ### Community 14 - "Sidebar Filters & Category Modal"
-Cohesion: 0.24
-Nodes (13): CreateCategoryModal(), CreateCategoryModalProps, FilterCombobox(), FilterOption, Sidebar(), clearFilters(), filterContent(), torrentFilters() (+5 more)
+Cohesion: 0.19
+Nodes (15): CreateCategoryModal(), CreateCategoryModalProps, FilterCombobox(), FilterOption, Sidebar(), clearFilters(), filterContent(), torrentFilters() (+7 more)
 
 ### Community 15 - "Torrent Mutations & Toolbar"
-Cohesion: 0.12
-Nodes (19): AppLayout(), DeleteConfirmModal(), handleClose(), handleConfirm(), DeleteConfirmModalProps, DeleteConfirmModal, Toolbar(), UploadTorrentModal (+11 more)
+Cohesion: 0.13
+Nodes (18): DeleteConfirmModal(), handleClose(), handleConfirm(), DeleteConfirmModalProps, DeleteConfirmModal, Toolbar(), UploadTorrentModal, CreateCategoryArgs (+10 more)
 
 ### Community 16 - "QueryResolver"
-Cohesion: 0.11
-Nodes (9): Category, QueryResolver, RssArticle, RssFeed, RssMatch, RssRule, RssSettings, queryResolver (+1 more)
+Cohesion: 0.07
+Nodes (20): Category, CreateCategoryArgs, CreateCategoryResult, File, Mutation, Query, QueryResolver, ResolverRoot (+12 more)
 
 ### Community 17 - "Dependabot Config"
 Cohesion: 0.09
 Nodes (21): default-days, semver-major-days, semver-minor-days, semver-patch-days, applies-to, patterns, applies-to, patterns (+13 more)
 
 ### Community 21 - "Mutation Resolvers"
-Cohesion: 0.18
-Nodes (4): MutationResolver, RssRuleInput, mutationResolver, rssClient()
+Cohesion: 0.15
+Nodes (5): MutationResolver, RssRuleInput, mutationResolver, UnmarshalRssRuleInput(), rssClient()
 
 ### Community 22 - "TypeScript Config"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowImportingTsExtensions, jsx, lib, module, moduleResolution, noEmit, noFallthroughCasesInSwitch (+10 more)
 
-### Community 23 - "react"
-Cohesion: 0.26
-Nodes (9): TorrentFilters, useIsMobile(), LayoutContext, LayoutContextValue, useLayout(), routeApi, TorrentsPage(), Torrent (+1 more)
+### Community 23 - "TorrentTable.tsx"
+Cohesion: 0.22
+Nodes (12): ProgressBar(), ProgressBarProps, columnHelper, columns, defaultSorting, features, formatBytes(), formatDate() (+4 more)
 
 ### Community 25 - "Frontend Agent Rules"
 Cohesion: 0.14
 Nodes (11): App Description: Multi-Server qBittorrent Panel, Dev workflow, getApiUrl() (VITE_API_BASE_URL || window.location.origin), GraphQL schema, Key files, Frontend Agents Guide (Original Uncompressed), Polling Intervals (useTorrents 2s, useCategories 5s), qbittorrent-panel — Frontend (+3 more)
 
 ### Community 26 - "routes.tsx"
-Cohesion: 0.06
-Nodes (33): dependencies, @headlessui/react@^2.2.10, linkify-react@^4.4.0, lucide-react@^1.82.0, react@^19.3.1, react-dom@^19.3.1, @tanstack/react-router@^1.170.46, @tanstack/react-table@^9.3.1 (+25 more)
+Cohesion: 0.08
+Nodes (28): @tanstack/react-query@^5.108.4, @tanstack/react-router@^1.170.46, TanStack React Query, AppLayout(), TorrentFilters, useIsMobile(), LayoutContext, LayoutContextValue (+20 more)
 
-### Community 28 - "TorrentTable.tsx"
-Cohesion: 0.10
-Nodes (25): DetailsPanel(), handleTabKeyDown(), panelId(), renderTabBar(), renderTabContent(), tabClass(), tabId(), formatBytes() (+17 more)
+### Community 28 - "DetailsPanel.tsx"
+Cohesion: 0.16
+Nodes (13): DetailsPanel(), handleTabKeyDown(), panelId(), renderTabBar(), renderTabContent(), tabClass(), tabId(), formatBytes() (+5 more)
 
 ### Community 30 - "DeleteTorrentsArgs"
-Cohesion: 0.31
-Nodes (4): DeleteTorrentInfo, DeleteTorrentsArgs, UnmarshalDeleteTorrentInfo(), UnmarshalDeleteTorrentsArgs()
-
-### Community 32 - "models_gen.go"
-Cohesion: 0.06
-Nodes (27): main(), Globals, ListAbandonedTorrents, ListCmd, SyncCategoriesCmd, Config, Env, QbLogin (+19 more)
+Cohesion: 0.19
+Nodes (5): DeleteTorrentInfo, DeleteTorrentsArgs, DeleteTorrentsResults, UnmarshalDeleteTorrentInfo(), UnmarshalDeleteTorrentsArgs()
 
 ### Community 33 - "Pause Torrents Input"
 Cohesion: 0.23
@@ -202,9 +201,13 @@ Nodes (5): PauseTorrentInfo, PauseTorrentsArgs, PauseTorrentsResults, UnmarshalP
 Cohesion: 0.15
 Nodes (10): @tailwindcss/vite@^4.3.5, @rolldown/plugin-babel@^0.3.2, @tanstack/devtools-vite@^0.8.7, vite@^8.4.0, @vitejs/plugin-react@^6.3.0, @rolldown/plugin-babel, @tailwindcss/vite, @tanstack/devtools-vite (+2 more)
 
+### Community 38 - "torrentInfo.go"
+Cohesion: 0.20
+Nodes (6): printJson(), printTable(), PrintTorrentInfo(), Common, JSONTime, TorrentInfo
+
 ### Community 39 - "Resume Torrents Input"
-Cohesion: 0.31
-Nodes (4): ResumeTorrentInfo, ResumeTorrentsArgs, UnmarshalResumeTorrentInfo(), UnmarshalResumeTorrentsArgs()
+Cohesion: 0.23
+Nodes (5): ResumeTorrentInfo, ResumeTorrentsArgs, ResumeTorrentsResults, UnmarshalResumeTorrentInfo(), UnmarshalResumeTorrentsArgs()
 
 ### Community 40 - "Graphify Project Rules"
 Cohesion: 0.21
@@ -212,11 +215,11 @@ Nodes (9): graphify-out/graph.json, GRAPH_REPORT.md, graphify, graphify explain,
 
 ### Community 41 - "Upload Torrent Modal"
 Cohesion: 0.15
-Nodes (9): UploadTorrentModal(), handleSubmit(), UploadTorrentModalProps, useCategories(), getApiUrl(), GraphQLError, request(), GET_CATEGORIES (+1 more)
+Nodes (10): UploadTorrentModal(), handleSubmit(), UploadTorrentModalProps, useCategories(), getApiUrl(), graphqlClient, GraphQLError, request() (+2 more)
 
-### Community 45 - "exec.go"
-Cohesion: 0.11
-Nodes (6): ComplexityRoot, DirectiveRoot, TorrentSyncAPIArgs, UnmarshalCreateCategoryArgs(), UnmarshalRssRuleInput(), UnmarshalTorrentSyncApiArgs()
+### Community 44 - "SyncAPIResults"
+Cohesion: 0.22
+Nodes (3): SyncAPIResults, TorrentSyncAPIArgs, UnmarshalTorrentSyncApiArgs()
 
 ### Community 46 - "Frontend npm Scripts"
 Cohesion: 0.25
@@ -238,6 +241,10 @@ Nodes (8): Striped Beach Chair, TanStack Circle Logo (Tropical Island Mark), Pal
 Cohesion: 0.29
 Nodes (6): Dev workflow, GraphQL schema, Key files, qbittorrent-panel — Frontend, Rules, Stack
 
+### Community 53 - "NewEchoHandler"
+Cohesion: 0.17
+Nodes (9): main(), Config, Env, QbLogin, NewExecutableSchema(), Login(), NewEchoHandler(), pathExist() (+1 more)
+
 ### Community 56 - "SPA HTML Entry"
 Cohesion: 0.50
 Nodes (4): index.html (SPA entry document), #app mount root, main.tsx module script entry, PWA manifest.json link
@@ -254,6 +261,22 @@ Nodes (3): PWA / App Icon (192px), React (library brand), React Logo (logo192.pn
 Cohesion: 0.67
 Nodes (3): PWA / Web App Manifest Icon, React (framework), React Logo (512px)
 
+### Community 69 - "package.json"
+Cohesion: 0.18
+Nodes (10): @testing-library/dom@^10.4.2, @types/react-dom@^19.3.0, engines, node, name, packageManager, private, type (+2 more)
+
+### Community 70 - "qbRss.go"
+Cohesion: 0.36
+Nodes (4): flattenRssItems(), RssArticle, RssFeed, rssRuleTorrentParams
+
+### Community 73 - "Frontend README (TanStack Starter)"
+Cohesion: 0.29
+Nodes (7): Frontend README (TanStack Starter), Biome Linting And Formatting, Demo Files Convention, Tailwind CSS Styling, TanStack Router, TanStack Store (State Management), Vitest Testing
+
+### Community 75 - "qbittorrent-panel"
+Cohesion: 0.40
+Nodes (4): Dev workflow, GraphQL schema, qbittorrent-panel, Rules
+
 ## Ambiguous Edges - Review These
 - `TanStack Brand` → `TanStack Circular Emblem (palm tree / waves)`  [AMBIGUOUS]
   frontend/public/tanstack-word-logo-white.svg · relation: conceptually_related_to
@@ -261,23 +284,23 @@ Nodes (3): PWA / Web App Manifest Icon, React (framework), React Logo (512px)
   frontend/src/logo.svg · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **21 isolated node(s):** `github.com/kingsukhoi/qbitorrent-panel`, `graphify explain`, `graphify path`, `graphify section`, `Striped Beach Chair` (+16 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 278 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **21 isolated node(s):** `github.com/kingsukhoi/qbitorrent-panel`, `Biome Linting And Formatting`, `Demo Files Convention`, `Tailwind CSS Styling`, `TanStack Router` (+16 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 283 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `executionContext` connect `executionContext` to `github.com/99designs/gqlgen/graphql.CollectedField`, `context.Context`, `Torrent`, `github.com/99designs/gqlgen/graphql.Marshaler`, `GQL RSS Feed Fields`, `GQL Introspection Field`, `GQL Torrent Marshalers`, `github.com/vektah/gqlparser/v2/ast.SelectionSet`, `github.com/vektah/gqlparser/v2/ast.SelectionSet`, `._RssSettings`, `DeleteTorrentsArgs`, `._RssArticle`, `Pause Torrents Input`, `GQL Tracker Marshalers`, `.childFields___InputValue`, `.___Field`, `._CreateCategoryResult_Success`, `Resume Torrents Input`, `GQL Executable Schema`, `SyncAPIResults`, `exec.go`, `GQL Introspection Directive`, `.marshalNBoolean2bool`, `GQL Introspection EnumValue`, `.childFields___Type`, `.childFields___EnumValue`?**
-  _High betweenness centrality (0.089) - this node is a cross-community bridge._
-- **What connects `github.com/kingsukhoi/qbitorrent-panel`, `graphify explain`, `graphify path` to the rest of the system?**
+- **Why does `executionContext` connect `executionContext` to `github.com/99designs/gqlgen/graphql.FieldContext`, `github.com/99designs/gqlgen/graphql.Marshaler`, `qBittorrent HTTP Client`, `github.com/99designs/gqlgen/graphql.Marshaler`, `QueryResolver`, `GQL RSS Feed Fields`, `GQL Introspection Field`, `Torrent`, `._Category`, `._RssSettings`, `DeleteTorrentsArgs`, `._RssArticle`, `Pause Torrents Input`, `GQL Tracker Marshalers`, `.childFields___InputValue`, `.___Field`, `Resume Torrents Input`, `.unmarshalNString2string`, `GQL Executable Schema`, `SyncAPIResults`, `exec.go`, `GQL Introspection Directive`, `.marshalNBoolean2bool`, `GQL Introspection EnumValue`, `.childFields___Type`, `.childFields_Category`, `.childFields___Field`, `ComplexityRoot`, `._RssMatch`, `github.com/99designs/gqlgen/graphql.CollectedField`?**
+  _High betweenness centrality (0.069) - this node is a cross-community bridge._
+- **What connects `github.com/kingsukhoi/qbitorrent-panel`, `Biome Linting And Formatting`, `Demo Files Convention` to the rest of the system?**
   _21 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `Login()` connect `models_gen.go` to `context.Context`, `qBittorrent HTTP Client`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
-- **Should `github.com/99designs/gqlgen/graphql.CollectedField` be split into smaller, more focused modules?**
-  _Cohesion score 0.08128772635814889 - nodes in this community are weakly interconnected._
+- **Should `dependencies` be split into smaller, more focused modules?**
+  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
+- **Why does `Client` connect `qBittorrent HTTP Client` to `qbRss.go`, `torrentInfo.go`, `exec.go`, `QueryResolver`, `NewEchoHandler`, `Mutation Resolvers`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Should `github.com/99designs/gqlgen/graphql.FieldContext` be split into smaller, more focused modules?**
+  _Cohesion score 0.09716599190283401 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

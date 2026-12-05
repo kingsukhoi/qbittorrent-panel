@@ -330,16 +330,16 @@
     "semantic_hash": "ea9f054cc91159c21c6c937f007913b0"
   },
   ".claude/settings.json": {
-    "mtime": 1794951462.0153575,
-    "seen": 1795013663.657845,
-    "ast_hash": "8ee6df106ce3c05d2294a9f777901363",
-    "semantic_hash": "8ee6df106ce3c05d2294a9f777901363"
+    "mtime": 1796447340.7906125,
+    "seen": 1796447440.464438,
+    "ast_hash": "3dca8f831e9a12a82f8df0cc8cdafdce",
+    "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796043681.2858205,
-    "seen": 1796043682.200853,
-    "ast_hash": "dfe5fa7939121e96d61b54077cc9ab84",
-    "semantic_hash": "dfe5fa7939121e96d61b54077cc9ab84"
+    "mtime": 1796447436.0155973,
+    "seen": 1796447440.46449,
+    "ast_hash": "2819b6803a8d1052e5f0686164f7590c",
+    "semantic_hash": ""
   },
   ".github/workflows/rebase.yml": {
     "mtime": 1795491697.1705642,
@@ -408,9 +408,9 @@
     "semantic_hash": "b79b7932501eb11e0787955036511691"
   },
   "frontend/AGENTS.md": {
-    "mtime": 1796446276.282,
-    "seen": 1796446344.180712,
-    "ast_hash": "91972f77ebb367d119f40b8a90512006",
+    "mtime": 1796447434.7765045,
+    "seen": 1796447440.46449,
+    "ast_hash": "bb338d65024ac0f055f9d5d9b83961b0",
     "semantic_hash": ""
   },
   "frontend/AGENTS.original.md": {
@@ -537,6 +537,18 @@
     "mtime": 1796447000.0444014,
     "seen": 1796447058.387131,
     "ast_hash": "cdc1c639190167d1f0df05710f20867a",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1796447434.745963,
+    "seen": 1796447440.464489,
+    "ast_hash": "10159d7657829e8d88fa902c7f79243d",
+    "semantic_hash": ""
+  },
+  "frontend/CLAUDE.md": {
+    "mtime": 1796447435.2739453,
+    "seen": 1796447440.464492,
+    "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
     "semantic_hash": ""
   },
   "frontend/pnpm-lock.yaml": {
