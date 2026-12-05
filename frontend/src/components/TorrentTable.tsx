@@ -12,6 +12,9 @@ import {
 	type RowSelectionState,
 	rowSortingFeature,
 	type SortingState,
+	sortFn_alphanumeric,
+	sortFn_datetime,
+	sortFn_text,
 	tableFeatures,
 	useTable,
 } from "@tanstack/react-table";
@@ -160,6 +163,12 @@ const features = tableFeatures({
 	columnResizingFeature,
 	columnVisibilityFeature,
 	sortedRowModel: createSortedRowModel(),
+	// v9 only resolves sortFn names (including 'auto') against this registry.
+	sortFns: {
+		alphanumeric: sortFn_alphanumeric,
+		text: sortFn_text,
+		datetime: sortFn_datetime,
+	},
 });
 
 const columnHelper = createColumnHelper<typeof features, Torrent>();
