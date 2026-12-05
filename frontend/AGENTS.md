@@ -1,13 +1,14 @@
 # qbittorrent-panel — Frontend
 
-Multi-server qBittorrent panel. React frontend, Go GraphQL backend.
+React frontend for the multi-server qBittorrent panel. Repo-wide rules (Go backend, dev workflow): see `../AGENTS.md`.
 
 ## Rules
 
-- **No Go code.** Frontend only.
+- **Frontend changes: consult the `modern-web-guidance` skill first** for any HTML/CSS/client-side JS work.
 - **Run `pnpm build` after changes — verify no type errors.**
 - **Run `pnpm format --write` before reporting done**
-- GraphQL requests go through `src/lib/graphqlClient.ts` (small `fetch` wrapper, no client library). Build URLs with `getApiUrl()`.
+- GraphQL requests go through `src/lib/graphqlClient.ts` (small `fetch` wrapper, no client library). Build URLs with
+  `getApiUrl()`.
 - All modals use Headless UI `Dialog` — not raw divs.
 
 ## Stack
@@ -43,13 +44,3 @@ src/
 ## GraphQL schema
 
 See `../graph/*.graphqls` for queries and mutations.
-
-## Dev workflow
-
-```bash
-# From repo root
-make dev      # Vite dev server + Go server (VITE_API_BASE_URL=http://localhost:8080)
-```
-
-Backend serves frontend from `./frontend/dist`. Production: `VITE_API_BASE_URL` unset — `window.location.origin` used,
-requests go to same origin.
