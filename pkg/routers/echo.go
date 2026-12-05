@@ -4,7 +4,9 @@ import (
 	"errors"
 	"io/fs"
 	"log/slog"
+	"net/http"
 	"os"
+	"path"
 
 	"github.com/99designs/gqlgen/graphql/handler"
 	"github.com/99designs/gqlgen/graphql/playground"
@@ -45,8 +47,13 @@ func NewEchoHandler(gqlHandler *handler.Server) *echo.Echo {
 	if fePathExists {
 		e.Use(func(next echo.HandlerFunc) echo.HandlerFunc {
 			return func(c *echo.Context) error {
-				if c.Request().URL.Path == "/" || c.Request().URL.Path == "/index.html" {
-					c.Response().Header().Set("Cache-Control", "no-cache, no-store, must-revalidate")
+				// SPA documents (/, /index.html, and client routes like /torrents
+				// that fall back to index.html) must revalidate so deploys are
+				// picked up. no-cache rather than no-store keeps bfcache working.
+				// Hashed files under /assets/ are left cacheable.
+				p := c.Request().URL.Path
+				if c.Request().Method == http.MethodGet && (p == "/index.html" || path.Ext(p) == "") {
+					c.Response().Header().Set("Cache-Control", "no-cache")
 				}
 				return next(c)
 			}

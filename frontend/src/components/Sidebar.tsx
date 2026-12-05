@@ -1,10 +1,19 @@
 import { useMemo, useState } from "react";
 import { Dialog, DialogPanel } from "@headlessui/react";
+import { Link } from "@tanstack/react-router";
 import { Folder, List, Radio, Rss, Server, Signal, X } from "lucide-react";
 import { useTorrents } from "../hooks/useTorrents";
 import { useCategories } from "../hooks/useCategories";
 import CreateCategoryModal from "./CreateCategoryModal";
 import FilterCombobox, { type FilterOption } from "./FilterCombobox";
+import type { TorrentsSearch } from "../routes";
+
+export interface TorrentFilters {
+	category: string | null;
+	server: string | null;
+	tracker: string | null;
+	trackerStatus: string | null;
+}
 
 function trackerLabel(url: string) {
 	try {
@@ -15,64 +24,34 @@ function trackerLabel(url: string) {
 	}
 }
 
-function FilterItem({
-	label,
-	icon,
-	selected,
-	onClick,
-}: {
-	label: string;
-	icon: React.ReactNode;
-	selected: boolean;
-	onClick: () => void;
-}) {
-	return (
-		<button
-			type="button"
-			onClick={onClick}
-			className={`w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm transition-colors ${
-				selected
-					? "bg-[var(--qbt-selected)] text-white"
-					: "hover:bg-[var(--qbt-bg-tertiary)] text-[var(--qbt-text-primary)]"
-			}`}
-		>
-			{icon}
-			<span className="truncate">{label}</span>
-		</button>
-	);
-}
+const navItemClass =
+	"w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm transition-colors border-l-2 border-transparent hover:bg-[var(--qbt-bg-tertiary)] text-[var(--qbt-text-primary)] aria-[current=page]:bg-[var(--qbt-selected)] aria-[current=page]:text-white aria-[current=page]:border-white aria-[current=page]:font-semibold";
 
 export default function Sidebar({
-	selectedCategory,
-	onCategorySelect,
-	selectedServer,
-	onServerSelect,
-	selectedTracker,
-	onTrackerSelect,
-	selectedTrackerStatus,
-	onTrackerStatusSelect,
+	filters,
+	onFiltersChange,
+	torrentsSearch,
 	width,
 	searchQuery,
 	isDrawerOpen,
 	onCloseDrawer,
 	view,
-	onViewChange,
 }: {
-	selectedCategory: string | null;
-	onCategorySelect: (category: string | null) => void;
-	selectedServer: string | null;
-	onServerSelect: (server: string | null) => void;
-	selectedTracker: string | null;
-	onTrackerSelect: (tracker: string | null) => void;
-	selectedTrackerStatus: string | null;
-	onTrackerStatusSelect: (status: string | null) => void;
+	filters: TorrentFilters;
+	onFiltersChange: (patch: Partial<TorrentsSearch>) => void;
+	torrentsSearch: TorrentsSearch;
 	width: number;
 	searchQuery: string;
 	isDrawerOpen?: boolean;
 	onCloseDrawer?: () => void;
 	view: "torrents" | "rss";
-	onViewChange: (view: "torrents" | "rss") => void;
 }) {
+	const {
+		category: selectedCategory,
+		server: selectedServer,
+		tracker: selectedTracker,
+		trackerStatus: selectedTrackerStatus,
+	} = filters;
 	const [isCreateCategoryOpen, setIsCreateCategoryOpen] = useState(false);
 
 	const { data: categoriesData } = useCategories();
@@ -196,34 +175,39 @@ export default function Sidebar({
 		selectedTrackerStatus !== null;
 
 	const clearFilters = () => {
-		onCategorySelect(null);
-		onServerSelect(null);
-		onTrackerSelect(null);
-		onTrackerStatusSelect(null);
+		onFiltersChange({
+			category: undefined,
+			server: undefined,
+			tracker: undefined,
+			trackerStatus: undefined,
+		});
 	};
 
 	const filterContent = (closeOnSelect?: () => void) => (
 		<div className="p-2 overflow-y-auto flex-1">
-			<div className="mb-2 pb-2 border-b border-[var(--qbt-border)] space-y-0.5">
-				<FilterItem
-					label="Torrents"
-					icon={<List size={16} className="flex-shrink-0" />}
-					selected={view === "torrents"}
-					onClick={() => {
-						onViewChange("torrents");
-						closeOnSelect?.();
-					}}
-				/>
-				<FilterItem
-					label="RSS"
-					icon={<Rss size={16} className="flex-shrink-0" />}
-					selected={view === "rss"}
-					onClick={() => {
-						onViewChange("rss");
-						closeOnSelect?.();
-					}}
-				/>
-			</div>
+			<nav
+				aria-label="Views"
+				className="mb-2 pb-2 border-b border-[var(--qbt-border)] space-y-0.5"
+			>
+				<Link
+					to="/torrents"
+					search={torrentsSearch}
+					activeOptions={{ includeSearch: false }}
+					className={navItemClass}
+					onClick={() => closeOnSelect?.()}
+				>
+					<List size={16} className="flex-shrink-0" />
+					<span className="truncate">Torrents</span>
+				</Link>
+				<Link
+					to="/rss"
+					className={navItemClass}
+					onClick={() => closeOnSelect?.()}
+				>
+					<Rss size={16} className="flex-shrink-0" />
+					<span className="truncate">RSS</span>
+				</Link>
+			</nav>
 			{view === "torrents" && torrentFilters(closeOnSelect)}
 		</div>
 	);
@@ -251,7 +235,7 @@ export default function Sidebar({
 					options={categoryOptions}
 					allCount={filteredTorrents.length}
 					onChange={(v) => {
-						onCategorySelect(v);
+						onFiltersChange({ category: v ?? undefined });
 						closeOnSelect?.();
 					}}
 					onAdd={() => setIsCreateCategoryOpen(true)}
@@ -263,7 +247,7 @@ export default function Sidebar({
 					options={serverOptions}
 					allCount={filteredTorrents.length}
 					onChange={(v) => {
-						onServerSelect(v);
+						onFiltersChange({ server: v ?? undefined });
 						closeOnSelect?.();
 					}}
 				/>
@@ -274,7 +258,7 @@ export default function Sidebar({
 					options={trackerOptions}
 					allCount={filteredTorrents.length}
 					onChange={(v) => {
-						onTrackerSelect(v);
+						onFiltersChange({ tracker: v ?? undefined });
 						closeOnSelect?.();
 					}}
 				/>
@@ -285,7 +269,7 @@ export default function Sidebar({
 					options={trackerStatusOptions}
 					allCount={filteredTorrents.length}
 					onChange={(v) => {
-						onTrackerStatusSelect(v);
+						onFiltersChange({ trackerStatus: v ?? undefined });
 						closeOnSelect?.();
 					}}
 				/>
