@@ -1,7 +1,7 @@
 # Graph Report - qbittorrent-panel  (2026-12-04)
 
 ## Corpus Check
-- 86 files · ~51,545 words
+- 86 files · ~51,551 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 4, .graphqls 4, .http 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 362,898 input · 289,117 output
 
 ## Graph Freshness
-- Built from commit: `a490427c`
+- Built from commit: `69749efe`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -284,7 +284,7 @@ Nodes (4): Dev workflow, GraphQL schema, qbittorrent-panel, Rules
   frontend/src/logo.svg · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **21 isolated node(s):** `github.com/kingsukhoi/qbitorrent-panel`, `Biome Linting And Formatting`, `Demo Files Convention`, `Tailwind CSS Styling`, `TanStack Router` (+16 more)
+- **21 isolated node(s):** `github.com/kingsukhoi/qbitorrent-panel`, `graphify explain`, `graphify path`, `graphify section`, `Striped Beach Chair` (+16 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 283 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -292,13 +292,13 @@ Nodes (4): Dev workflow, GraphQL schema, qbittorrent-panel, Rules
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `executionContext` connect `executionContext` to `github.com/99designs/gqlgen/graphql.FieldContext`, `github.com/99designs/gqlgen/graphql.Marshaler`, `qBittorrent HTTP Client`, `github.com/99designs/gqlgen/graphql.Marshaler`, `QueryResolver`, `GQL RSS Feed Fields`, `GQL Introspection Field`, `Torrent`, `._Category`, `._RssSettings`, `DeleteTorrentsArgs`, `._RssArticle`, `Pause Torrents Input`, `GQL Tracker Marshalers`, `.childFields___InputValue`, `.___Field`, `Resume Torrents Input`, `.unmarshalNString2string`, `GQL Executable Schema`, `SyncAPIResults`, `exec.go`, `GQL Introspection Directive`, `.marshalNBoolean2bool`, `GQL Introspection EnumValue`, `.childFields___Type`, `.childFields_Category`, `.childFields___Field`, `ComplexityRoot`, `._RssMatch`, `github.com/99designs/gqlgen/graphql.CollectedField`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
-- **What connects `github.com/kingsukhoi/qbitorrent-panel`, `Biome Linting And Formatting`, `Demo Files Convention` to the rest of the system?**
+  _High betweenness centrality (0.064) - this node is a cross-community bridge._
+- **What connects `github.com/kingsukhoi/qbitorrent-panel`, `graphify explain`, `graphify path` to the rest of the system?**
   _21 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Why does `Client` connect `qBittorrent HTTP Client` to `qbRss.go`, `torrentInfo.go`, `exec.go`, `QueryResolver`, `NewEchoHandler`, `Mutation Resolvers`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Why does `react` connect `routes.tsx` to `dependencies`, `package.json`, `types.ts`, `Upload Torrent Modal`, `RSS Panel & Feeds`, `Sidebar Filters & Category Modal`, `Torrent Mutations & Toolbar`, `TorrentTable.tsx`, `DetailsPanel.tsx`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `github.com/99designs/gqlgen/graphql.FieldContext` be split into smaller, more focused modules?**
   _Cohesion score 0.09716599190283401 - nodes in this community are weakly interconnected._
 
