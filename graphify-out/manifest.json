@@ -42,8 +42,8 @@
     "semantic_hash": "33ae8ecae9a407fad625310a83511490"
   },
   "frontend/package.json": {
-    "mtime": 1796096701.596352,
-    "seen": 1796096931.752995,
+    "mtime": 1796445238.3053386,
+    "seen": 1796445282.499569,
     "ast_hash": "29e108f142f2d4f1c47a7e9d90896910",
     "semantic_hash": "29e108f142f2d4f1c47a7e9d90896910"
   },
@@ -66,10 +66,10 @@
     "semantic_hash": "0bb63160697983f64db1385e48e90276"
   },
   "frontend/src/components/DetailsPanel.tsx": {
-    "mtime": 1796052371.31761,
-    "seen": 1796096301.04439,
-    "ast_hash": "4496b86c6490d4a17038dd8df09f2c1e",
-    "semantic_hash": "4496b86c6490d4a17038dd8df09f2c1e"
+    "mtime": 1796445278.9399195,
+    "seen": 1796445282.4995751,
+    "ast_hash": "0d30bc67bc56b6a99bfc399219a1e515",
+    "semantic_hash": ""
   },
   "frontend/src/components/Sidebar.tsx": {
     "mtime": 1796095766.5279224,
@@ -504,8 +504,8 @@
     "semantic_hash": "502e54ef8dec7f37a5a82afcc339e144"
   },
   "frontend/pnpm-lock.yaml": {
-    "mtime": 1796096701.5912926,
-    "seen": 1796097092.877464,
+    "mtime": 1796445238.3003297,
+    "seen": 1796445282.499618,
     "ast_hash": "0890f6129b8b176cfe8034e8702573a7",
     "semantic_hash": ""
   }
