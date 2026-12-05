@@ -6,7 +6,8 @@ import {
 	useRssMatchingArticles,
 	useSetRssRule,
 } from "../hooks/useRss";
-import type { RssFeed, RssRule, RssRuleInput } from "../types";
+import { previewRule } from "../lib/rssMatch";
+import type { RssFeed, RssMatch, RssRule, RssRuleInput } from "../types";
 
 const emptyRule: RssRuleInput = {
 	Enabled: true,
@@ -64,11 +65,14 @@ export default function RssRuleEditor({
 	);
 	const [error, setError] = useState<string | null>(null);
 	const [isConfirmDeleteOpen, setIsConfirmDeleteOpen] = useState(false);
+	// Matches for the current (possibly unsaved) form, from the Test button.
+	const [testResult, setTestResult] = useState<RssMatch[] | null>(null);
 
 	useEffect(() => {
 		setName(rule?.Name ?? "");
 		setForm(rule ? toInput(rule) : emptyRule);
 		setError(null);
+		setTestResult(null);
 	}, [rule]);
 
 	const { data: categoriesData } = useCategories();
@@ -114,6 +118,21 @@ export default function RssRuleEditor({
 		}
 	};
 
+	const handleTest = () => {
+		setError(null);
+		if (form.AffectedFeeds.length === 0) {
+			setTestResult(null);
+			setError("Select at least one feed to test against.");
+			return;
+		}
+		try {
+			setTestResult(previewRule(form, feeds));
+		} catch (err) {
+			setTestResult(null);
+			setError(err instanceof Error ? err.message : "Failed to test rule");
+		}
+	};
+
 	const handleDelete = async () => {
 		if (!rule) return;
 		setError(null);
@@ -125,12 +144,16 @@ export default function RssRuleEditor({
 		}
 	};
 
-	const matches = matchData?.RssMatchingArticles ?? [];
+	const isTestResult = testResult !== null;
+	const matches = testResult ?? matchData?.RssMatchingArticles ?? [];
 	const matchCount = matches.reduce((n, m) => n + m.Titles.length, 0);
 
 	return (
-		<>
-			<form onSubmit={handleSave} className="p-4 space-y-4 max-w-2xl">
+		<div className="flex flex-col lg:flex-row lg:gap-6">
+			<form
+				onSubmit={handleSave}
+				className="p-4 space-y-4 w-full max-w-2xl flex-shrink-0"
+			>
 				<div className="flex items-center justify-between gap-4">
 					<h2 className="text-base font-semibold text-[var(--qbt-text-primary)]">
 						{rule ? "Edit rule" : "New rule"}
@@ -345,51 +368,65 @@ export default function RssRuleEditor({
 							</button>
 						)}
 					</div>
-					<button
-						type="submit"
-						disabled={isSaving}
-						className="px-4 py-2 text-sm bg-[var(--qbt-accent)] hover:bg-[var(--qbt-accent)]/80 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-					>
-						{isSaving ? "Saving..." : "Save"}
-					</button>
+					<div className="flex gap-2">
+						<button
+							type="button"
+							onClick={handleTest}
+							className="px-4 py-2 text-sm bg-[var(--qbt-bg-tertiary)] hover:bg-[var(--qbt-border)] text-[var(--qbt-text-primary)] rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+						>
+							Test
+						</button>
+						<button
+							type="submit"
+							disabled={isSaving}
+							className="px-4 py-2 text-sm bg-[var(--qbt-accent)] hover:bg-[var(--qbt-accent)]/80 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+						>
+							{isSaving ? "Saving..." : "Save"}
+						</button>
+					</div>
 				</div>
-
-				{rule && (
-					<div className="pt-2 border-t border-[var(--qbt-border)]">
-						<div className="text-xs font-semibold text-[var(--qbt-text-secondary)] mb-2">
-							MATCHING ARTICLES {isMatching ? "…" : `(${matchCount})`}
-						</div>
-						{matchCount === 0 ? (
-							<div className="text-sm text-[var(--qbt-text-secondary)]">
-								No current articles match. Save to update the preview.
-							</div>
-						) : (
-							<div className="space-y-2">
-								{matches.map((m) => (
-									<div key={m.Feed}>
-										<div className="text-xs text-[var(--qbt-text-secondary)]">
-											{m.Feed}
-										</div>
-										<ul className="text-sm text-[var(--qbt-text-primary)] list-disc pl-5">
-											{m.Titles.map((t) => (
-												<li key={t} className="truncate">
-													{t}
-												</li>
-											))}
-										</ul>
-									</div>
-								))}
-							</div>
+			</form>
+			{(rule || isTestResult) && (
+				<aside className="p-4 lg:pl-0 lg:pt-4 flex-1 min-w-0 border-t lg:border-t-0 border-[var(--qbt-border)]">
+					<div className="text-xs font-semibold text-[var(--qbt-text-secondary)] mb-2">
+						MATCHING ARTICLES{" "}
+						{!isTestResult && isMatching ? "…" : `(${matchCount})`}
+						{isTestResult && (
+							<span className="font-normal"> · tested settings</span>
 						)}
 					</div>
-				)}
-			</form>
+					{matchCount === 0 ? (
+						<div className="text-sm text-[var(--qbt-text-secondary)]">
+							{isTestResult
+								? "No current articles match these settings."
+								: "No current articles match. Press Test to preview changes."}
+						</div>
+					) : (
+						<div className="space-y-2">
+							{matches.map((m) => (
+								<div key={m.Feed}>
+									<div className="text-xs text-[var(--qbt-text-secondary)] break-all">
+										{m.Feed}
+									</div>
+									<ul className="text-sm text-[var(--qbt-text-primary)] list-disc pl-5">
+										{m.Titles.map((t) => (
+											<li key={t} className="break-words">
+												{t}
+											</li>
+										))}
+									</ul>
+								</div>
+							))}
+						</div>
+					)}
+				</aside>
+			)}
 			<ConfirmDialog
 				isOpen={isConfirmDeleteOpen}
 				title={`Delete rule "${rule?.Name ?? ""}"?`}
 				onConfirm={handleDelete}
 				onClose={() => setIsConfirmDeleteOpen(false)}
 			/>
-		</>
+		</div>
 	);
 }
