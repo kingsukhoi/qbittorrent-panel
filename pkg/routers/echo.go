@@ -1,6 +1,7 @@
 package routers
 
 import (
+	"context"
 	"errors"
 	"io/fs"
 	"log/slog"
@@ -19,9 +20,11 @@ import (
 func NewEchoHandler(gqlHandler *handler.Server) *echo.Echo {
 
 	e := echo.New()
+	// Use the app-wide slog logger so request logs respect the configured level.
+	e.Logger = slog.Default()
 
 	// Middleware
-	e.Use(middleware.RequestLogger())
+	e.Use(requestLogger())
 	e.Use(middleware.Recover())
 
 	// GraphQL endpoint
@@ -79,4 +82,50 @@ func pathExist(path string) (bool, error) {
 		return false, nil
 	}
 	return false, err
+}
+
+// requestLogger mirrors echo's default RequestLogger, but logs successful
+// health check requests at debug level so probes don't flood the logs.
+func requestLogger() echo.MiddlewareFunc {
+	return middleware.RequestLoggerWithConfig(middleware.RequestLoggerConfig{
+		LogLatency:       true,
+		LogRemoteIP:      true,
+		LogHost:          true,
+		LogMethod:        true,
+		LogURI:           true,
+		LogRequestID:     true,
+		LogUserAgent:     true,
+		LogStatus:        true,
+		LogContentLength: true,
+		LogResponseSize:  true,
+		HandleError:      true,
+		LogValuesFunc: func(c *echo.Context, v middleware.RequestLoggerValues) error {
+			attrs := []slog.Attr{
+				slog.String("method", v.Method),
+				slog.String("uri", v.URI),
+				slog.Int("status", v.Status),
+				slog.Duration("latency", v.Latency),
+				slog.String("host", v.Host),
+				slog.String("bytes_in", v.ContentLength),
+				slog.Int64("bytes_out", v.ResponseSize),
+				slog.String("user_agent", v.UserAgent),
+				slog.String("remote_ip", v.RemoteIP),
+				slog.String("request_id", v.RequestID),
+			}
+
+			if v.Error != nil {
+				attrs = append(attrs, slog.String("error", v.Error.Error()))
+				c.Logger().LogAttrs(context.Background(), slog.LevelError, "REQUEST_ERROR", attrs...)
+				return nil
+			}
+
+			level := slog.LevelInfo
+			p := c.Request().URL.Path
+			if (p == "/health" || p == "/healthz") && v.Status == http.StatusOK {
+				level = slog.LevelDebug
+			}
+			c.Logger().LogAttrs(context.Background(), level, "REQUEST", attrs...)
+			return nil
+		},
+	})
 }
