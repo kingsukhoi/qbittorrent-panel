@@ -276,9 +276,9 @@
     "semantic_hash": "d8411a272c993869590bc729e6fefa72"
   },
   "pkg/routers/echo.go": {
-    "mtime": 1796447010.3203495,
-    "seen": 1796447058.38715,
-    "ast_hash": "7b3be21023494b4bf6c535776441abe2",
+    "mtime": 1796610349.0433018,
+    "seen": 1796610350.9164999,
+    "ast_hash": "d7327c2e2d0d2daefb0a832c7281d848",
     "semantic_hash": ""
   },
   "pkg/routers/graphql.go": {
