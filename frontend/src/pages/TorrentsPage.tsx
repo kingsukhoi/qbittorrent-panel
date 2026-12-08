@@ -1,6 +1,7 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import DetailsPanel from "../components/DetailsPanel";
+import InitialLoadStatus from "../components/InitialLoadStatus";
 import TorrentTable from "../components/TorrentTable";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { useTorrents } from "../hooks/useTorrents";
@@ -18,10 +19,11 @@ export default function TorrentsPage() {
 	const [detailsHeight, setDetailsHeight] = useState(256);
 	const [isResizingDetails, setIsResizingDetails] = useState(false);
 
-	const { data: torrentsData } = useTorrents({
+	const torrentsQuery = useTorrents({
 		categories: category ? [category] : undefined,
 		servers: server ? [server] : undefined,
 	});
+	const torrentsData = torrentsQuery.data;
 
 	const selectedTorrent = useMemo(() => {
 		if (!torrent || !torrentsData?.Torrents) {
@@ -55,6 +57,10 @@ export default function TorrentsPage() {
 			document.removeEventListener("mouseup", handleMouseUp);
 		};
 	}, [isResizingDetails]);
+
+	if (!torrentsData) {
+		return <InitialLoadStatus query={torrentsQuery} />;
+	}
 
 	return (
 		<div className="flex-1 flex flex-col overflow-hidden">

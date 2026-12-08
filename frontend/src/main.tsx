@@ -6,7 +6,8 @@ import "./styles.css";
 import { router } from "./routes";
 
 const rootElement = document.getElementById("app");
-if (rootElement && !rootElement.innerHTML) {
+// #app holds the static initial-load spinner from index.html; React replaces it on render.
+if (rootElement) {
 	const root = ReactDOM.createRoot(rootElement);
 	root.render(
 		<StrictMode>

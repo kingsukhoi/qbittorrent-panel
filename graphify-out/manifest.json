@@ -96,9 +96,9 @@
     "semantic_hash": "43b83999e0ce7207f6760c3c0751b446"
   },
   "frontend/src/main.tsx": {
-    "mtime": 1796446933.0618422,
-    "seen": 1796447058.387128,
-    "ast_hash": "3b0a365b821e7aad4325168d276cbf90",
+    "mtime": 1796764323.4642386,
+    "seen": 1796764340.911245,
+    "ast_hash": "c0787cbe8c3352b16ba774f1dcd5aa16",
     "semantic_hash": ""
   },
   "frontend/src/queries.ts": {
@@ -294,10 +294,10 @@
     "semantic_hash": "6af77e1ffb14068f1ad6556c69e88984"
   },
   "frontend/index.html": {
-    "mtime": 1796043681.2859573,
-    "seen": 1796096301.04442,
-    "ast_hash": "14c42566f4292b84da5029abdc8bab14",
-    "semantic_hash": "14c42566f4292b84da5029abdc8bab14"
+    "mtime": 1796764323.416758,
+    "seen": 1796764340.911273,
+    "ast_hash": "62e0d9e1010495a84e1246285191a7e1",
+    "semantic_hash": ""
   },
   "frontend/public/logo192.png": {
     "mtime": 1769410216.175197,
@@ -336,9 +336,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796447436.0155973,
-    "seen": 1796447440.46449,
-    "ast_hash": "2819b6803a8d1052e5f0686164f7590c",
+    "mtime": 1796611301.9279435,
+    "seen": 1796763908.111819,
+    "ast_hash": "dbba33efd85d644943dae34367925b6b",
     "semantic_hash": ""
   },
   ".github/workflows/rebase.yml": {
@@ -384,10 +384,10 @@
     "semantic_hash": "e15fe4ad54a1f1378ff438a608327855"
   },
   "frontend/src/hooks/useTorrents.ts": {
-    "mtime": 1796096774.3659456,
-    "seen": 1796096931.7530072,
-    "ast_hash": "4bda0ea8c141f0b18d8fc917633d4118",
-    "semantic_hash": "4bda0ea8c141f0b18d8fc917633d4118"
+    "mtime": 1796764331.1784897,
+    "seen": 1796764340.911242,
+    "ast_hash": "13d42cbfe5399058a2ddd1bb881b9e93",
+    "semantic_hash": ""
   },
   "frontend/src/lib/graphqlClient.ts": {
     "mtime": 1796096774.4496503,
@@ -432,9 +432,9 @@
     "semantic_hash": "311ed2d57a4a5259567ffbc0db21cc2a"
   },
   "frontend/src/components/RssPanel.tsx": {
-    "mtime": 1796445783.0059981,
-    "seen": 1796445843.516819,
-    "ast_hash": "0484637e37cfb65d63f128a5376d9752",
+    "mtime": 1796764331.1787212,
+    "seen": 1796764340.911235,
+    "ast_hash": "5e4119a2e567c0fcf1218019a5f143a8",
     "semantic_hash": ""
   },
   "frontend/src/components/RssRuleEditor.tsx": {
@@ -528,9 +528,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/TorrentsPage.tsx": {
-    "mtime": 1796447000.0468318,
-    "seen": 1796447058.38713,
-    "ast_hash": "c0238b756c842792e4be230642b858c5",
+    "mtime": 1796764331.1786053,
+    "seen": 1796764340.911246,
+    "ast_hash": "dce531509349cb38bffbbb1bdfdec9f3",
     "semantic_hash": ""
   },
   "frontend/src/routes.tsx": {
@@ -549,6 +549,36 @@
     "mtime": 1796447435.2739453,
     "seen": 1796447440.464492,
     "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
+    "semantic_hash": ""
+  },
+  "GLOSSARY.md": {
+    "mtime": 1796611589.6770103,
+    "seen": 1796763908.11182,
+    "ast_hash": "88e8017bba7f2fb44b6d5b60c013e508",
+    "semantic_hash": ""
+  },
+  "docs/agents/domain.md": {
+    "mtime": 1796611296.305977,
+    "seen": 1796763908.1118212,
+    "ast_hash": "00bededcb4486406f018b39e9902c610",
+    "semantic_hash": ""
+  },
+  "docs/agents/issue-tracker.md": {
+    "mtime": 1796611296.303809,
+    "seen": 1796763908.1118221,
+    "ast_hash": "f6ea6281af476a211243069a6cd171f8",
+    "semantic_hash": ""
+  },
+  "docs/agents/triage-labels.md": {
+    "mtime": 1796611296.3057363,
+    "seen": 1796763908.1118221,
+    "ast_hash": "9918a4051db590bde5644c39db5194f4",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/InitialLoadStatus.tsx": {
+    "mtime": 1796764334.4773004,
+    "seen": 1796764340.9112341,
+    "ast_hash": "ee5cbde9e63dd9ed6fede758cab47649",
     "semantic_hash": ""
   },
   "frontend/pnpm-lock.yaml": {

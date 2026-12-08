@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { graphqlClient } from "../lib/graphqlClient";
 import { GET_TORRENTS } from "../queries";
 import type { Torrent } from "../types";
@@ -16,5 +16,7 @@ export function useTorrents(variables?: TorrentsVariables) {
 				Torrents: Torrent[];
 			}>(GET_TORRENTS, variables as Record<string, unknown>, signal),
 		refetchInterval: 2000,
+		// Keep showing the old rows while a filter change fetches new ones.
+		placeholderData: keepPreviousData,
 	});
 }

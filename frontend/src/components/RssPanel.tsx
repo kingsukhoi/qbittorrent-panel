@@ -22,6 +22,7 @@ import {
 import type { RssArticle, RssFeed } from "../types";
 import AddRssFeedModal from "./AddRssFeedModal";
 import ConfirmDialog from "./ConfirmDialog";
+import InitialLoadStatus from "./InitialLoadStatus";
 import { formatDateTime } from "../lib/format";
 import RssRuleEditor from "./RssRuleEditor";
 
@@ -37,7 +38,8 @@ function formatDate(value: string) {
 }
 
 export default function RssPanel() {
-	const { data: settingsData, isLoading: settingsLoading } = useRssSettings();
+	const settingsQuery = useRssSettings();
+	const settingsData = settingsQuery.data;
 	const settings = settingsData?.RssSettings ?? [];
 
 	const [server, setServer] = useState<string | null>(null);
@@ -102,12 +104,8 @@ export default function RssPanel() {
 		setIsNewRule(false);
 	};
 
-	if (settingsLoading) {
-		return (
-			<div className="flex-1 flex items-center justify-center text-[var(--qbt-text-secondary)]">
-				<Loader2 className="animate-spin" />
-			</div>
-		);
+	if (!settingsData) {
+		return <InitialLoadStatus query={settingsQuery} />;
 	}
 
 	if (!server) {
