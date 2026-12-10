@@ -1,7 +1,16 @@
 import { useMemo, useState } from "react";
 import { Dialog, DialogPanel } from "@headlessui/react";
 import { Link } from "@tanstack/react-router";
-import { Folder, List, Radio, Rss, Server, Signal, X } from "lucide-react";
+import {
+	AlertTriangle,
+	Folder,
+	List,
+	Radio,
+	Rss,
+	Server,
+	Signal,
+	X,
+} from "lucide-react";
 import { useTorrents } from "../hooks/useTorrents";
 import { useCategories } from "../hooks/useCategories";
 import CreateCategoryModal from "./CreateCategoryModal";
@@ -58,6 +67,7 @@ export default function Sidebar({
 	const { data: torrentsData } = useTorrents();
 
 	const allTorrents = torrentsData?.Torrents ?? [];
+	const unavailableServers = torrentsData?.UnavailableServers ?? [];
 
 	const filteredTorrents = useMemo(() => {
 		if (!searchQuery.trim()) return allTorrents;
@@ -95,9 +105,12 @@ export default function Sidebar({
 		return counts;
 	}, [filteredTorrents]);
 
+	// Unavailable servers have no rows but stay listed, so they remain visible and selectable.
 	const visibleServers = useMemo(() => {
-		return Array.from(serverCounts.keys()).sort();
-	}, [serverCounts]);
+		const servers = new Set(serverCounts.keys());
+		for (const u of unavailableServers) servers.add(u.Server);
+		return Array.from(servers).sort();
+	}, [serverCounts, unavailableServers]);
 
 	const trackerCounts = useMemo(() => {
 		const counts = new Map<string, number>();
@@ -144,8 +157,9 @@ export default function Sidebar({
 				value: s,
 				label: s,
 				count: serverCounts.get(s) ?? 0,
+				warning: unavailableServers.some((u) => u.Server === s),
 			})),
-		[visibleServers, serverCounts],
+		[visibleServers, serverCounts, unavailableServers],
 	);
 
 	const trackerOptions = useMemo<FilterOption[]>(
@@ -251,6 +265,20 @@ export default function Sidebar({
 						closeOnSelect?.();
 					}}
 				/>
+				{unavailableServers.length > 0 && (
+					<ul className="mt-1 px-1 space-y-1 text-xs text-yellow-400">
+						{unavailableServers.map((u) => (
+							<li key={u.Server} className="flex items-start gap-1.5">
+								<AlertTriangle
+									size={12}
+									className="mt-0.5 flex-shrink-0"
+									aria-hidden="true"
+								/>
+								<span className="break-all">{u.Message}</span>
+							</li>
+						))}
+					</ul>
+				)}
 				<FilterCombobox
 					label="Trackers"
 					icon={<Radio size={16} />}

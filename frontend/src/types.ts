@@ -20,6 +20,12 @@ export interface Tracker {
 	Message: string;
 }
 
+/** A server whose torrents could not be fetched for the latest poll. */
+export interface UnavailableServer {
+	Server: string;
+	Message: string;
+}
+
 export interface Torrent {
 	Server: string;
 	Name: string;

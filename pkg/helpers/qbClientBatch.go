@@ -2,35 +2,17 @@ package helpers
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/kingsukhoi/qbitorrent-panel/pkg/qbClient"
 )
 
+// GetAllCategories merges the categories of every server. It fails if any server is unavailable; use
+// CollectCategories to keep the categories of the servers that responded.
 func GetAllCategories(ctx context.Context) (map[string]*qbClient.Category, error) {
-
-	categories := make(map[string]*qbClient.Category)
-
-	clients := qbClient.Registry().All()
-
-	for _, client := range clients {
-		c, err2 := client.GetCategories(ctx)
-		if err2 != nil {
-			return nil, err2
-		}
-
-		for _, v := range c {
-			curr, exist := categories[v.Name]
-			if !exist {
-				categories[v.Name] = &qbClient.Category{
-					Name:     v.Name,
-					SavePath: v.SavePath,
-					Servers:  nil,
-				}
-				curr = categories[v.Name]
-			}
-			curr.Servers = append(curr.Servers, client.BasePath.String())
-		}
+	categories, _, failures := CollectCategories(ctx, qbClient.Registry().All())
+	if len(failures) > 0 {
+		return nil, fmt.Errorf("server %s unavailable: %w", failures[0].Server, failures[0].Err)
 	}
-
 	return categories, nil
 }

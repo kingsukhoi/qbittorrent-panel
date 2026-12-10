@@ -6,12 +6,13 @@ import type { Category } from "../types";
 export function useCategories() {
 	return useQuery({
 		queryKey: ["categories"],
-		queryFn: ({ signal }) =>
-			graphqlClient.request<{ Categories: Category[] }>(
-				GET_CATEGORIES,
-				undefined,
-				signal,
-			),
+		// Categories from the servers that responded. Unavailable servers are shown from useTorrents instead.
+		queryFn: async ({ signal }) => {
+			const { data } = await graphqlClient.requestPartial<{
+				Categories: Category[];
+			}>(GET_CATEGORIES, undefined, signal);
+			return data;
+		},
 		refetchInterval: 5000,
 	});
 }

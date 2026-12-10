@@ -8,12 +8,14 @@ import {
 	Field,
 	Label,
 } from "@headlessui/react";
-import { Check, ChevronDown, Plus } from "lucide-react";
+import { AlertTriangle, Check, ChevronDown, Plus } from "lucide-react";
 
 export interface FilterOption {
 	value: string;
 	label: string;
 	count: number;
+	/** Shown with a warning icon and no count, e.g. an unavailable server. */
+	warning?: boolean;
 }
 
 const optionClass =
@@ -131,12 +133,26 @@ export default function FilterCombobox({
 							value={option.value}
 							className={optionClass}
 						>
+							{option.warning && (
+								<AlertTriangle
+									size={14}
+									className="flex-shrink-0 text-yellow-400"
+									aria-hidden="true"
+								/>
+							)}
 							<span className="flex-1 truncate" title={option.label}>
 								{option.label}
 							</span>
-							<span className="text-xs text-[var(--qbt-text-secondary)] tabular-nums">
-								{option.count}
-							</span>
+							{option.warning ? (
+								<span className="text-xs text-[var(--qbt-text-secondary)]">
+									<span aria-hidden="true">—</span>
+									<span className="sr-only">unavailable</span>
+								</span>
+							) : (
+								<span className="text-xs text-[var(--qbt-text-secondary)] tabular-nums">
+									{option.count}
+								</span>
+							)}
 							<Check
 								size={16}
 								className="flex-shrink-0 invisible group-data-[selected]:visible"

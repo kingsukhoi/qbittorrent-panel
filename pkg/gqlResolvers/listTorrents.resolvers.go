@@ -33,15 +33,15 @@ func (r *queryResolver) Torrents(ctx context.Context, categories []string, serve
 		}
 	}
 
+	results, failures := helpers.FetchFromEachServer(ctx, qbClients, (*qbClient.Client).GetTorrents)
+	if err := helpers.ReportUnavailableServers(ctx, len(results), failures); err != nil {
+		return nil, err
+	}
+
 	rtnMe := make([]gqlGenerated.Torrent, 0)
 
-	for _, client := range qbClients {
-		torrents, errL := client.GetTorrents(ctx)
-		if errL != nil {
-			return nil, errL
-		}
-
-		for _, torrent := range torrents {
+	for _, result := range results {
+		for _, torrent := range result.Value {
 			match := slices.Contains(categories, torrent.Category)
 			if !match && len(categories) > 0 {
 				continue
@@ -74,8 +74,8 @@ func (r *queryResolver) Torrents(ctx context.Context, categories []string, serve
 
 // Categories is the resolver for the Categories field.
 func (r *queryResolver) Categories(ctx context.Context) ([]gqlGenerated.Category, error) {
-	categories, err := helpers.GetAllCategories(ctx)
-	if err != nil {
+	categories, responded, failures := helpers.CollectCategories(ctx, qbClient.Registry().All())
+	if err := helpers.ReportUnavailableServers(ctx, responded, failures); err != nil {
 		return nil, err
 	}
 
