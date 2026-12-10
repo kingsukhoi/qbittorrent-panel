@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"path"
+	"path/filepath"
 
 	"github.com/99designs/gqlgen/graphql/handler"
 	"github.com/99designs/gqlgen/graphql/playground"
@@ -48,29 +49,51 @@ func NewEchoHandler(gqlHandler *handler.Server) *echo.Echo {
 	}
 
 	if fePathExists {
-		e.Use(func(next echo.HandlerFunc) echo.HandlerFunc {
-			return func(c *echo.Context) error {
-				// SPA documents (/, /index.html, and client routes like /torrents
-				// that fall back to index.html) must revalidate so deploys are
-				// picked up. no-cache rather than no-store keeps bfcache working.
-				// Hashed files under /assets/ are left cacheable.
-				p := c.Request().URL.Path
-				if c.Request().Method == http.MethodGet && (p == "/index.html" || path.Ext(p) == "") {
-					c.Response().Header().Set("Cache-Control", "no-cache")
-				}
-				return next(c)
-			}
-		})
-		e.Use(middleware.StaticWithConfig(middleware.StaticConfig{
-			Root:  config.FrontEndPath,
-			Index: "index.html",
-			HTML5: true,
-		}))
+		mountFrontend(e, config.FrontEndPath)
 	} else {
 		e.GET("/", echo.WrapHandler(playground.Handler("GraphQL Playground", "/query")))
 	}
 
 	return e
+}
+
+// mountFrontend serves the built SPA from root. Paths without a file
+// extension are client routes and fall back to index.html; paths with an
+// extension are files and 404 when missing, so a stale index.html that
+// references an old hashed asset gets a clear 404 instead of HTML.
+func mountFrontend(e *echo.Echo, root string) {
+	e.Use(func(next echo.HandlerFunc) echo.HandlerFunc {
+		return func(c *echo.Context) error {
+			r := c.Request()
+			if r.Method != http.MethodGet && r.Method != http.MethodHead {
+				return next(c)
+			}
+			p := path.Clean("/" + r.URL.Path)
+			if path.Ext(p) == "" {
+				// SPA documents (/, and client routes like /torrents that fall
+				// back to index.html) must revalidate so deploys are picked up.
+				// no-cache rather than no-store keeps bfcache working.
+				c.Response().Header().Set("Cache-Control", "no-cache")
+				return next(c)
+			}
+			if p == "/index.html" {
+				c.Response().Header().Set("Cache-Control", "no-cache")
+				return next(c)
+			}
+			// Hashed files under /assets/ are left cacheable. A missing file
+			// must not fall through to the index.html fallback.
+			if _, err := os.Stat(filepath.Join(root, filepath.FromSlash(p))); errors.Is(err, fs.ErrNotExist) {
+				return echo.ErrNotFound
+			}
+			return next(c)
+		}
+	})
+	e.Use(middleware.StaticWithConfig(middleware.StaticConfig{
+		Filesystem: os.DirFS(root),
+		Root:       ".",
+		Index:      "index.html",
+		HTML5:      true,
+	}))
 }
 
 func pathExist(path string) (bool, error) {
