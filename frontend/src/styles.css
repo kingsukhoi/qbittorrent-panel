@@ -112,3 +112,166 @@ code {
     content-visibility: auto;
     contain-intrinsic-size: auto none auto 72px;
 }
+
+/* Native modal <dialog>: stop scroll gestures over the backdrop or inside the
+   dialog from scrolling the page behind it. Both rules are needed: ::backdrop
+   is not a scroll container unless overflow is set. */
+dialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.5);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+/* Combobox list shown as a top-layer popover (see lib/popover.ts), tethered to
+   the element whose anchor-name matches its position-anchor. Gated so browsers
+   without anchor positioning keep the default centered popover, not (0, 0). */
+@supports (position-area: block-end) {
+    .anchored-popover {
+        inset: auto;
+        margin: 4px 0 0;
+        position-area: block-end span-inline-end;
+        position-try-fallbacks: flip-block;
+        width: anchor-size(width);
+    }
+}
+
+/* Drawer / bottom sheet (components/Drawer.tsx). The dialog fills the
+   viewport; a scroll-snap container inside it holds the sheet plus an empty
+   spacer, and snapping between the two opens and closes the drawer. */
+.drawer {
+    /* 0 = closed (no dim), 1 = open. Driven by the scroll timeline below. */
+    --drawer-backdrop: 0;
+
+    /* Reset UA dialog sizing so the swipe surface is edge to edge. */
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+}
+
+.drawer::backdrop {
+    background: #000;
+    opacity: calc(var(--drawer-backdrop) * 0.6);
+}
+
+.drawer-scroller {
+    display: grid;
+    height: 100%;
+    /* Stop the swipe chaining into the page at either snap edge. */
+    overscroll-behavior: none;
+    scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .drawer-scroller {
+        scroll-behavior: smooth;
+    }
+}
+
+.drawer-sheet {
+    color: var(--qbt-text-primary);
+    background: var(--qbt-bg-secondary);
+}
+
+/* Left drawer: [sheet][viewport-wide spacer], closed = scrolled to the end. */
+.drawer--left {
+    --drawer-size: min(18rem, 85dvw);
+}
+
+.drawer--left .drawer-scroller {
+    grid-template-columns: var(--drawer-size) 100%;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+}
+
+.drawer--left .drawer-scroller::after {
+    content: "";
+    scroll-snap-align: end;
+    /* Enter the top layer already at the closed stop, so opening slides in. */
+    scroll-initial-target: nearest;
+}
+
+.drawer--left .drawer-sheet {
+    height: 100svh;
+    scroll-snap-align: start;
+}
+
+/* Bottom sheet: [viewport-tall spacer][sheet], closed = scrolled to the top. */
+.drawer--bottom {
+    --drawer-size: 85svh;
+}
+
+.drawer--bottom .drawer-scroller {
+    grid-template-rows: 100% var(--drawer-size);
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+}
+
+.drawer--bottom .drawer-scroller::before {
+    content: "";
+    scroll-snap-align: start;
+}
+
+.drawer--bottom .drawer-sheet {
+    scroll-snap-align: end;
+}
+
+/* Gated: browsers without scroll timelines would otherwise apply the 0%
+   keyframe permanently. */
+@supports (animation-timeline: scroll()) {
+    /* Registered so it interpolates as a number instead of jumping. */
+    @property --drawer-backdrop {
+        syntax: "<number>";
+        inherits: true;
+        initial-value: 0;
+    }
+
+    .drawer {
+        /* Lets the dialog use a timeline defined on its descendant. */
+        timeline-scope: --drawer-fade;
+        animation: drawer-fade-x linear both;
+        animation-timeline: --drawer-fade;
+    }
+
+    .drawer--left .drawer-scroller {
+        scroll-timeline: --drawer-fade x;
+    }
+
+    .drawer--bottom {
+        animation-name: drawer-fade-y;
+    }
+
+    .drawer--bottom .drawer-scroller {
+        scroll-timeline: --drawer-fade y;
+    }
+
+    /* Left: scroll 0 = open. */
+    @keyframes drawer-fade-x {
+        0% {
+            --drawer-backdrop: 1;
+        }
+        100% {
+            --drawer-backdrop: 0;
+        }
+    }
+
+    /* Bottom: scroll 0 = closed. */
+    @keyframes drawer-fade-y {
+        0% {
+            --drawer-backdrop: 0;
+        }
+        100% {
+            --drawer-backdrop: 1;
+        }
+    }
+}

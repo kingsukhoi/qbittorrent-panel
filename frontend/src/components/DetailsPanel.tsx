@@ -1,9 +1,9 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import Linkify from "linkify-react";
-import { Dialog, DialogPanel } from "@headlessui/react";
 import { FileText, Info, List, RefreshCw, X } from "lucide-react";
 import type { Torrent, Tracker } from "../types";
 import { useTorrentTrackers } from "../hooks/useTorrentTrackers";
+import Drawer from "./Drawer";
 import ProgressBar from "./ProgressBar";
 import { formatDateTime } from "../lib/format";
 
@@ -19,7 +19,7 @@ function formatBytes(bytes: number): string {
 }
 
 export default function DetailsPanel({
-	torrent,
+	torrent: selectedTorrent,
 	height,
 	isOpen,
 	onClose,
@@ -31,67 +31,14 @@ export default function DetailsPanel({
 	onClose: () => void;
 	isMobile: boolean;
 }) {
+	// Keep the last torrent while the mobile sheet slides out after it is
+	// deselected, so the sheet does not empty mid-animation.
+	const [lastTorrent, setLastTorrent] = useState(selectedTorrent);
+	if (selectedTorrent && selectedTorrent !== lastTorrent)
+		setLastTorrent(selectedTorrent);
+	const torrent = selectedTorrent ?? lastTorrent;
 	const [activeTab, setActiveTab] = useState<Tab>("general");
 	const baseId = useId();
-	const [dragY, setDragY] = useState(window.innerHeight);
-	const [isDragging, setIsDragging] = useState(false);
-	const dragStartY = useRef<number | null>(null);
-
-	// Entrance animation: start off-screen, slide to 0
-	useEffect(() => {
-		if (isOpen) {
-			requestAnimationFrame(() => {
-				requestAnimationFrame(() => setDragY(0));
-			});
-		}
-	}, [isOpen]);
-
-	const handleTouchStart = (e: React.TouchEvent) => {
-		dragStartY.current = e.touches[0].clientY;
-		setIsDragging(true);
-	};
-
-	const handleTouchMove = (e: React.TouchEvent) => {
-		if (dragStartY.current === null) return;
-		const delta = e.touches[0].clientY - dragStartY.current;
-		if (delta > 0) setDragY(delta);
-	};
-
-	const reducedMotion = window.matchMedia(
-		"(prefers-reduced-motion: reduce)",
-	).matches;
-
-	// Close once the slide-out transition actually ends; timeout is a failsafe
-	// in case transitionend never fires (e.g. interrupted or no transition).
-	const closeTimer = useRef<number | null>(null);
-	const finishClose = () => {
-		if (closeTimer.current === null) return;
-		window.clearTimeout(closeTimer.current);
-		closeTimer.current = null;
-		onClose();
-	};
-	useEffect(
-		() => () => {
-			if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
-		},
-		[],
-	);
-
-	const handleTouchEnd = () => {
-		setIsDragging(false);
-		dragStartY.current = null;
-		if (dragY > 120) {
-			if (reducedMotion) {
-				onClose();
-				return;
-			}
-			setDragY(window.innerHeight);
-			closeTimer.current = window.setTimeout(finishClose, 500);
-		} else {
-			setDragY(0);
-		}
-	};
-
 	const { data, isFetching: loading } = useTorrentTrackers(
 		torrent?.InfoHashV1,
 		activeTab === "trackers",
@@ -173,6 +120,7 @@ export default function DetailsPanel({
 				<button
 					type="button"
 					onClick={onClose}
+					data-autofocus
 					className="ml-auto mr-2 p-1.5 hover:bg-[var(--qbt-bg-tertiary)] rounded transition-colors md:hidden"
 					aria-label="Close details"
 				>
@@ -339,7 +287,7 @@ export default function DetailsPanel({
 				className="hidden md:flex flex-col bg-(--qbt-bg-secondary) border-t border-(--qbt-border)"
 				style={{ height: `${height}px` }}
 			>
-				{torrent ? (
+				{selectedTorrent ? (
 					<>
 						{renderTabBar("desktop")}
 						{renderTabContent("desktop")}
@@ -351,44 +299,24 @@ export default function DetailsPanel({
 				)}
 			</div>
 
-			{/* Mobile: bottom sheet Dialog */}
-			{isOpen && isMobile && (
-				<div>
-					<Dialog open={isOpen} onClose={onClose} className="relative z-50">
-						<div className="fixed inset-0 bg-black/50" aria-hidden="true" />
-						<div className="fixed inset-0 flex items-end">
-							<DialogPanel
-								aria-label="Torrent details"
-								className="w-screen h-[85dvh] max-h-full bg-(--qbt-bg-secondary) rounded-t-2xl flex flex-col shadow-2xl"
-								style={{
-									transform: `translateY(${dragY}px)`,
-									transition:
-										isDragging || reducedMotion
-											? "none"
-											: "transform 250ms cubic-bezier(0.32, 0.72, 0, 1)",
-								}}
-								onTransitionEnd={(e) => {
-									if (
-										e.target === e.currentTarget &&
-										e.propertyName === "transform"
-									)
-										finishClose();
-								}}
-							>
-								<div
-									className="flex justify-center pt-3 pb-3 touch-none cursor-grab"
-									onTouchStart={handleTouchStart}
-									onTouchMove={handleTouchMove}
-									onTouchEnd={handleTouchEnd}
-								>
-									<div className="w-10 h-1 rounded-full bg-[var(--qbt-border)]" />
-								</div>
-								{renderTabBar("mobile")}
-								{renderTabContent("mobile")}
-							</DialogPanel>
-						</div>
-					</Dialog>
-				</div>
+			{/* Mobile: swipe-to-dismiss bottom sheet */}
+			{isMobile && (
+				<Drawer
+					side="bottom"
+					label="Torrent details"
+					isOpen={isOpen}
+					onClose={onClose}
+					sheetClassName="flex flex-col min-h-0 rounded-t-2xl shadow-2xl"
+				>
+					<div className="flex justify-center py-3 flex-shrink-0">
+						<div
+							className="w-10 h-1 rounded-full bg-[var(--qbt-border)]"
+							aria-hidden="true"
+						/>
+					</div>
+					{renderTabBar("mobile")}
+					{renderTabContent("mobile")}
+				</Drawer>
 			)}
 		</>
 	);

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import {
 	Combobox,
 	ComboboxButton,
@@ -9,6 +9,7 @@ import {
 	Label,
 } from "@headlessui/react";
 import { AlertTriangle, Check, ChevronDown, Plus } from "lucide-react";
+import { showAsPopover } from "../lib/popover";
 
 export interface FilterOption {
 	value: string;
@@ -39,6 +40,10 @@ export default function FilterCombobox({
 	onAdd?: () => void;
 }) {
 	const [query, setQuery] = useState("");
+	// Rendered in both the desktop sidebar and the mobile drawer, so the anchor
+	// name must be unique per instance. useId() output may hold characters
+	// that are not valid in a CSS ident.
+	const anchorName = `--filter-${useId().replace(/[^\w-]/g, "")}`;
 
 	const labelByValue = useMemo(
 		() => new Map(options.map((o) => [o.value, o.label])),
@@ -75,7 +80,7 @@ export default function FilterCombobox({
 				onClose={() => setQuery("")}
 				immediate
 			>
-				<div className="relative">
+				<div className="relative" style={{ anchorName }}>
 					<span
 						className={`pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2 ${
 							value === null
@@ -110,9 +115,12 @@ export default function FilterCombobox({
 					</ComboboxButton>
 				</div>
 				<ComboboxOptions
-					anchor="bottom start"
+					ref={showAsPopover}
+					popover="manual"
+					modal={false}
 					transition
-					className="z-50 w-[var(--input-width)] min-w-48 [--anchor-gap:4px] [--anchor-max-height:18rem] bg-[var(--qbt-bg-secondary)] border border-[var(--qbt-border)] rounded-lg shadow-xl overflow-y-auto overscroll-contain py-1 transition duration-100 ease-in data-[leave]:opacity-0"
+					style={{ positionAnchor: anchorName }}
+					className="anchored-popover min-w-48 max-h-72 bg-[var(--qbt-bg-secondary)] border border-[var(--qbt-border)] rounded-lg shadow-xl overflow-y-auto overscroll-contain py-1 transition duration-100 ease-in data-[leave]:opacity-0"
 				>
 					{!query.trim() && (
 						<ComboboxOption value={null} className={optionClass}>

@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Dialog, DialogPanel } from "@headlessui/react";
 import { Link } from "@tanstack/react-router";
 import {
 	AlertTriangle,
@@ -14,6 +13,7 @@ import {
 import { useTorrents } from "../hooks/useTorrents";
 import { useCategories } from "../hooks/useCategories";
 import CreateCategoryModal from "./CreateCategoryModal";
+import Drawer from "./Drawer";
 import FilterCombobox, { type FilterOption } from "./FilterCombobox";
 import type { TorrentsSearch } from "../routes";
 
@@ -320,35 +320,29 @@ export default function Sidebar({
 			</div>
 
 			{/* Mobile: slide-in drawer */}
-			{isDrawerOpen && (
-				<div className="md:hidden">
-					<Dialog
-						open={isDrawerOpen}
-						onClose={() => onCloseDrawer?.()}
-						className="relative z-50"
+			<Drawer
+				side="left"
+				label="Filters"
+				isOpen={!!isDrawerOpen}
+				onClose={() => onCloseDrawer?.()}
+				sheetClassName="flex flex-col shadow-2xl"
+			>
+				<div className="flex items-center justify-between px-3 py-2 border-b border-[var(--qbt-border)] flex-shrink-0">
+					<span className="text-sm font-semibold text-[var(--qbt-text-secondary)]">
+						Filters
+					</span>
+					<button
+						type="button"
+						onClick={onCloseDrawer}
+						data-autofocus
+						className="p-1.5 hover:bg-[var(--qbt-bg-tertiary)] rounded transition-colors"
+						aria-label="Close filters"
 					>
-						<div className="fixed inset-0 bg-black/60" aria-hidden="true" />
-						<div className="fixed inset-0 flex">
-							<DialogPanel className="relative w-72 max-w-[85vw] h-full bg-[var(--qbt-bg-secondary)] shadow-2xl flex flex-col">
-								<div className="flex items-center justify-between px-3 py-2 border-b border-[var(--qbt-border)] flex-shrink-0">
-									<span className="text-sm font-semibold text-[var(--qbt-text-secondary)]">
-										Filters
-									</span>
-									<button
-										type="button"
-										onClick={onCloseDrawer}
-										className="p-1.5 hover:bg-[var(--qbt-bg-tertiary)] rounded transition-colors"
-										aria-label="Close filters"
-									>
-										<X size={18} />
-									</button>
-								</div>
-								{filterContent(onCloseDrawer)}
-							</DialogPanel>
-						</div>
-					</Dialog>
+						<X size={18} />
+					</button>
 				</div>
-			)}
+				{filterContent(onCloseDrawer)}
+			</Drawer>
 		</>
 	);
 }

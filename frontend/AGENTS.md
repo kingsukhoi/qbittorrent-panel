@@ -9,7 +9,16 @@ React frontend for the multi-server qBittorrent panel. Repo-wide rules (Go backe
 - **Run `pnpm format --write` before reporting done**
 - GraphQL requests go through `src/lib/graphqlClient.ts` (small `fetch` wrapper, no client library). Build URLs with
   `getApiUrl()`.
-- All modals use Headless UI `Dialog` — not raw divs.
+- All modals use `components/Modal.tsx` (native `<dialog>` + `showModal()`) — not Headless UI `Dialog` or raw divs.
+  Name each with an `h1` via `labelledBy`; mark initial focus with `data-autofocus` (React `autoFocus` won't work).
+- Headless UI `Combobox` inside a modal: don't use `anchor` (it portals into `<body>`, behind the modal). Use
+  `ref={showAsPopover} popover="manual" modal={false}` plus the `.anchored-popover` class and a unique
+  `anchor-name`/`position-anchor` pair (`useId()`-based when the component renders more than once). See
+  `lib/popover.ts`.
+- Slide-in drawers and bottom sheets use `components/Drawer.tsx` (native `<dialog>` + scroll-snap swipe), not
+  `Modal`.
+- **Browser support:** Chrome/Edge only. Newly available and limited-availability features are fine without
+  polyfills; Safari and Firefox are not targets.
 
 ## Stack
 
@@ -18,7 +27,7 @@ React frontend for the multi-server qBittorrent panel. Repo-wide rules (Go backe
 - TanStack Query v5 (data fetching)
 - Custom `fetch` GraphQL client (`lib/graphqlClient.ts`)
 - Tailwind CSS v4
-- Headless UI v2 (modals/dialogs)
+- Native `<dialog>` for modals; Headless UI v2 for comboboxes/menus
 - Lucide React (icons)
 
 ## Key files
@@ -37,8 +46,10 @@ src/
     Sidebar.tsx                — filter panel (category / server / tracker), sticky clear button
     TorrentTable.tsx           — main torrent list
     DetailsPanel.tsx           — torrent details + trackers
-    UploadTorrentModal.tsx     — headlessui Dialog
-    CreateCategoryModal.tsx    — headlessui Dialog; server dropdown with torrent counts
+    Modal.tsx                  — shared native <dialog> wrapper
+    Drawer.tsx                 — swipeable <dialog> drawer (left) / bottom sheet (bottom)
+    UploadTorrentModal.tsx     — upload .torrent files
+    CreateCategoryModal.tsx    — server dropdown with torrent counts
 ```
 
 ## GraphQL schema
