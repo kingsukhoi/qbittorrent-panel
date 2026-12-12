@@ -3,6 +3,10 @@
     "allow": [
       "Bash(graphify query:*)",
       "Bash(graphify update:*)"
+    ],
+    "deny": [
+      "Read(./dev.yaml)",
+      "Read(./http-client.private.env.json)"
     ]
   },
   "hooks": {
