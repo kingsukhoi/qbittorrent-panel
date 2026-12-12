@@ -14,6 +14,15 @@ export default defineConfig({
         babel({presets: [reactCompilerPreset()]}),
         tailwindcss(),
     ],
+    server: {
+        // Same-origin API in dev, as in production (Go serves the build): the
+        // Go server sends no CORS headers, so a cross-origin call from :3000
+        // to :8080 fails its preflight.
+        proxy: {
+            '/query': 'http://localhost:8080',
+            '/uploadTorrent': 'http://localhost:8080',
+        },
+    },
     resolve: {
         alias: {
             '@': fileURLToPath(new URL('./src', import.meta.url)),

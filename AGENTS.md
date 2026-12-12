@@ -16,7 +16,7 @@ Multi-server qBittorrent panel. React frontend (`frontend/`), Go GraphQL backend
 
 ```bash
 # From repo root
-make dev      # Vite dev server + Go server (VITE_API_BASE_URL=http://localhost:8080)
+make dev      # Vite dev server (:3000) + Go server (:8080); Vite proxies /query and /uploadTorrent to :8080
 ```
 
 Backend serves frontend from `./frontend/dist`. Production: `VITE_API_BASE_URL` unset — `window.location.origin` used,
