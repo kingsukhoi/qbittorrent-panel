@@ -1,0 +1,17 @@
+frontend/e2e/specs/review/M1.spec.ts
+frontend/e2e/specs/review/M2.spec.ts
+frontend/e2e/specs/review/M3.spec.ts
+frontend/e2e/specs/review/M4.spec.ts
+frontend/e2e/specs/review/M5.spec.ts
+frontend/e2e/specs/review/M6.spec.ts
+frontend/e2e/specs/smoke.spec.ts
+frontend/e2e/support/REVIEW-GUIDE.md
+frontend/e2e/support/panel.ts
+qa/manual/native-dialogs/m1-phone-details-sheet-stays-open.manual.md
+qa/manual/native-dialogs/m2-phone-close-details.manual.md
+qa/manual/native-dialogs/m3-phone-second-torrent-details.manual.md
+qa/manual/native-dialogs/m4-phone-filters-drawer-closes.manual.md
+qa/manual/native-dialogs/m5-delete-dialog-removes-torrent.manual.md
+qa/manual/native-dialogs/m6-add-category-dialog.manual.md
+frontend/AGENTS.md
+frontend/playwright.config.ts
