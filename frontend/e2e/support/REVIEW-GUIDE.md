@@ -1,0 +1,63 @@
+# E2E review guide
+
+## Read first
+
+- `frontend/e2e/support/test.ts`: import `test`, `action`, `verify`, `watchAppearance` from here. Its `test` is case-steps' `test` plus the stack lock and the stub reset. Never import from `case-steps.ts` directly.
+- `frontend/e2e/support/servers.ts`: the test Servers and the helpers that build preconditions through qBittorrent's API.
+- `frontend/e2e/support/panel.ts`: `TorrentsPage`, the page object of the Torrents page and its sidebar filters.
+
+## The stack
+
+`make e2e-up` (repo root) starts two qBittorrent 5.3.1 containers and the panel at http://localhost:18080 (Playwright `baseURL`). The panel manages three Servers:
+
+- `SERVER_ONE` http://localhost:18081 and `SERVER_TWO` http://localhost:18082: real, working.
+- `UNAVAILABLE_SERVER_URL` http://localhost:18089: nothing listens there; it is always unavailable.
+
+The stack is shared across tests and runs. Never rely on data already in it. Tests run one at a time (`workers: 1`), because each clears and seeds the same Servers. Separate Playwright runs wait for each other through a lock taken in global setup (`support/stack-lock.ts`).
+
+### The stub panel
+
+Some cases need a Server whose behaviour the test changes. The stack also runs:
+
+- a second panel at `STUB_PANEL_URL` (http://localhost:18090). It manages `SERVER_ONE` and the stub Server `STUB_SERVER_URL` (http://localhost:18083), and no closed-port Server;
+- the stub Server, which forwards to `SERVER_TWO` (`STUB_BACKEND`). Seed its torrents on `STUB_BACKEND` with the usual helpers.
+
+Switch the stub with `setStubMode(request, mode)`: `"proxy"` (working), `"refuse"` (connection refused), `"hang"` (never answers; the panel gives up on it after 5 s per request), `"files-error"` (works, but each torrent's file list request fails). Every test starts in `"proxy"`. Open the stub panel with `new TorrentsPage(page, STUB_PANEL_URL)`.
+
+## Building preconditions
+
+Call the helpers with Playwright's `request` fixture, before opening the page.
+
+- `removeAllTorrents(request, server)` at the start of each test, for both working Servers. It does not remove categories, so give categories `uniqueName()` names.
+- `addStoppedTorrent(request, server, name, { category?, tracker? })`: a stopped one-file torrent with metadata. `tracker` sets its announce URL. Nothing downloads.
+- `makeTorrentFile(name, tracker?)`: the bytes of such a .torrent, e.g. to upload through the panel (write it to `test.info().outputPath(...)` first).
+- `addStoppedMagnet(request, server, name)`: a stopped torrent added by magnet link with a random hash and no trackers. Its metadata never arrives, so it has no file list.
+- `createCategory(request, server, category)`: create a category before adding torrents to it.
+- `uniqueName(prefix)`: names no other test uses.
+
+Each helper resolves only once qBittorrent lists the torrent.
+
+## The page
+
+- `new TorrentsPage(page)`, then `await torrents.open()`: goes to `/torrents` and waits for the first torrents response.
+- `torrents.torrent(name)`: the torrent's name in the list.
+- `torrents.loadError`: the alert "Failed to load: …" with its Retry button. It shows when no Server answered the request, e.g. after choosing only the unavailable Server: "Failed to load: all servers unavailable: http://localhost:18089: …".
+- `torrents.unavailableWarning(url)`: the sidebar warning "server <url> unavailable: …" listed below the Servers filter.
+- `await torrents.openFilter("Servers" | "Categories" | "Trackers" | "Tracker status")` returns the open listbox. `torrents.option(list, label)` is one option, matched by its label at the start of its accessible name.
+  - Option names: "All 2", "http://localhost:18081 1", and for the unavailable Server "http://localhost:18089 unavailable" (a "—" instead of the count, a warning icon).
+  - Click an option to choose it. The URL then carries `?server=…`. Choosing "All" clears it.
+
+The panel polls torrents every 2 s. After a filter change, wait with web-first assertions (`expect(...).toBeVisible()`), not timeouts.
+
+## Other parts of the page
+
+- Torrent details: click a torrent's row; the details panel below the list has tabs "General", "Files (n)" and "Trackers" (`role="tab"`, tab list "Torrent details").
+- Adding a torrent: the toolbar button titled "Add torrent" opens a dialog with a file picker, a "Category (Optional)" combobox and an "Upload" button. Errors show inside the dialog.
+
+## Absence checks
+
+For "X is not shown", first wait for a positive sign that the page has the new data (a torrent that should be listed is visible, or `loadError` is visible), then assert the count of X is 0.
+
+## Run one spec
+
+From `frontend/`, with the stack up: `pnpm exec playwright test e2e/specs/review/C1.spec.ts`

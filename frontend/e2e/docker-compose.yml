@@ -1,0 +1,29 @@
+# Two disposable qBittorrent servers for the e2e tests. Port mapping only.
+# e2e/scripts/stack.sh copies qbittorrent/qBittorrent.conf into e2e/.run/ before
+# each start, so every run begins from a clean config and no state persists.
+name: qbittorrent-panel-e2e
+
+services:
+  qbt1:
+    image: qbittorrentofficial/qbittorrent-nox:5.3.1-1
+    environment:
+      QBT_LEGAL_NOTICE: confirm
+      QBT_WEBUI_PORT: "8080"
+    ports:
+      - "127.0.0.1:18081:8080"
+    volumes:
+      - ./.run/qbt1:/config
+    tmpfs:
+      - /downloads
+
+  qbt2:
+    image: qbittorrentofficial/qbittorrent-nox:5.3.1-1
+    environment:
+      QBT_LEGAL_NOTICE: confirm
+      QBT_WEBUI_PORT: "8080"
+    ports:
+      - "127.0.0.1:18082:8080"
+    volumes:
+      - ./.run/qbt2:/config
+    tmpfs:
+      - /downloads

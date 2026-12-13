@@ -1,0 +1,10 @@
+# Second e2e panel (:18090) for cases that need a Server whose behaviour a test
+# controls: the first container plus the stub on :18083, which forwards to the
+# second container (so it uses that container's test API key).
+port: "18090"
+env: development
+endpoints:
+  - path: http://localhost:18081
+    apiKey: qbt_e2eTestKeyServerOne000000000
+  - path: http://localhost:18083
+    apiKey: qbt_e2eTestKeyServerTwo000000000
