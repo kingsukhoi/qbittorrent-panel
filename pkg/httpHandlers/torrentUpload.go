@@ -45,9 +45,10 @@ func TorrentUpload(c *echo.Context) error {
 		uploadMe = append(uploadMe, qbFile)
 	}
 
-	categories, err := helpers.GetAllCategories(ctx)
-	if err != nil {
-		return err
+	// Only the servers that answer can receive the upload, so an unavailable server must not block it.
+	categories, responded, failures := helpers.CollectCategories(ctx, qbClient.Registry().All())
+	if responded == 0 && len(failures) > 0 {
+		return echo.NewHTTPError(http.StatusServiceUnavailable, "all servers unavailable")
 	}
 
 	qbCategory, exist := categories[category]

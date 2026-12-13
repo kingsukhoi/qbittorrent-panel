@@ -98,19 +98,28 @@ func (r *queryResolver) Categories(ctx context.Context) ([]gqlGenerated.Category
 
 // Torrent is the resolver for the Torrent field.
 func (r *queryResolver) Torrent(ctx context.Context, infoHashV1 string) ([]*gqlGenerated.Torrent, error) {
-	clients := qbClient.Registry().All()
+	// Ask each server on its own, like Torrents: an unavailable server is a partial error, not a failure.
+	// A server that answers without the torrent responded; it is not unavailable.
+	results, failures := helpers.FetchFromEachServer(ctx, qbClient.Registry().All(),
+		func(client *qbClient.Client, ctx context.Context) (*qbClient.TorrentInfo, error) {
+			torrent, err := client.GetTorrent(ctx, infoHashV1)
+			if errors.Is(err, qbClient.TorrentNotFoundError) {
+				return nil, nil
+			}
+			return torrent, err
+		})
+	if err := helpers.ReportUnavailableServers(ctx, len(results), failures); err != nil {
+		return nil, err
+	}
 
 	rtnMe := make([]*gqlGenerated.Torrent, 0)
 
-	for _, client := range clients {
-		torrent, errL := client.GetTorrent(ctx, infoHashV1)
-		if errL != nil {
-			if errors.Is(errL, qbClient.TorrentNotFoundError) {
-				continue
-			} else {
-				return nil, errL
-			}
+	for _, result := range results {
+		torrent := result.Value
+		if torrent == nil {
+			continue
 		}
+		client := result.Client
 
 		rtnMe = append(rtnMe, &gqlGenerated.Torrent{
 			Server:     client.BasePath.String(),
@@ -142,7 +151,8 @@ func (r *torrentResolver) Trackers(ctx context.Context, obj *gqlGenerated.Torren
 
 	trackers, err := client.GetTracker(ctx, obj.InfoHashV1)
 	if err != nil {
-		return nil, err
+		helpers.ReportPartialFieldError(ctx, obj.Server, err)
+		return []gqlGenerated.Tracker{}, nil
 	}
 
 	rtnMe := make([]gqlGenerated.Tracker, len(trackers))
@@ -173,7 +183,8 @@ func (r *torrentResolver) Files(ctx context.Context, obj *gqlGenerated.Torrent) 
 
 	files, err := client.GetFilesInTorrent(ctx, obj.InfoHashV1)
 	if err != nil {
-		return nil, err
+		helpers.ReportPartialFieldError(ctx, obj.Server, err)
+		return []gqlGenerated.File{}, nil
 	}
 
 	rtnMe := make([]gqlGenerated.File, 0)
@@ -191,10 +202,8 @@ func (r *torrentResolver) Files(ctx context.Context, obj *gqlGenerated.Torrent) 
 		}
 		rtnMe = append(rtnMe, curr)
 	}
-	if len(rtnMe) == 0 {
-		return nil, errors.New("no files found")
-	}
-
+	// A torrent added by magnet has no files until its metadata arrives. That is
+	// not an error: failing this non-null field would null the whole Torrents list.
 	return rtnMe, nil
 }
 

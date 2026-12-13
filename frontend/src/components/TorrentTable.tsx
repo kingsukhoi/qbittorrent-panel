@@ -318,6 +318,15 @@ export default function TorrentTable({
 	const torrents = useMemo(() => {
 		let allTorrents = data?.Torrents ?? [];
 
+		// While a filter change loads, the previous rows stay as placeholder data. Drop the ones the new
+		// filter excludes, so choosing a server never shows another server's torrents under it.
+		if (selectedServer) {
+			allTorrents = allTorrents.filter((t) => t.Server === selectedServer);
+		}
+		if (selectedCategory) {
+			allTorrents = allTorrents.filter((t) => t.Category === selectedCategory);
+		}
+
 		if (selectedTracker) {
 			allTorrents = allTorrents.filter((t) => t.TrackerUrl === selectedTracker);
 		}
@@ -344,7 +353,14 @@ export default function TorrentTable({
 				torrent.Server.toLowerCase().includes(query) ||
 				torrent.SavePath.toLowerCase().includes(query),
 		);
-	}, [data?.Torrents, searchQuery, selectedTracker, selectedTrackerStatus]);
+	}, [
+		data?.Torrents,
+		searchQuery,
+		selectedServer,
+		selectedCategory,
+		selectedTracker,
+		selectedTrackerStatus,
+	]);
 
 	const columnVisibility = useMemo(
 		() => ({

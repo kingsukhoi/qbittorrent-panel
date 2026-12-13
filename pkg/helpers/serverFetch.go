@@ -101,3 +101,15 @@ func ReportUnavailableServers(ctx context.Context, responded int, failures []Ser
 	}
 	return nil
 }
+
+// ReportPartialFieldError adds a non-fatal GraphQL error for one field that could not be fetched, so the field can
+// return an empty value instead of failing. A failing non-null list field would otherwise null its parent, and a
+// single torrent's files or trackers would empty the whole Torrents list. It sets no extensions.server: the
+// server answered, so it is not reported as unavailable.
+func ReportPartialFieldError(ctx context.Context, server string, err error) {
+	slog.DebugContext(ctx, "Field unavailable", "server", server, "error", err)
+	graphql.AddError(ctx, &gqlerror.Error{
+		Message: fmt.Sprintf("server %s: %v", server, err),
+		Path:    graphql.GetPath(ctx),
+	})
+}
