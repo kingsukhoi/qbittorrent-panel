@@ -6,7 +6,8 @@
     "dev": "vite --port 3000",
     "build": "vite build && tsc",
     "serve": "vite preview",
-    "test": "vitest run",
+    "test": "vitest run --dir src",
+    "e2e": "playwright test",
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check"
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@playwright/test": "^1.66.0",
     "@rolldown/plugin-babel": "^0.3.2",
     "@tanstack/devtools-vite": "^0.8.7",
     "@testing-library/dom": "^10.4.2",
