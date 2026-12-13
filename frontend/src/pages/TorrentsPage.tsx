@@ -35,8 +35,14 @@ export default function TorrentsPage() {
 		);
 	}, [torrent, torrentsData?.Torrents]);
 
+	// resetScroll: false keeps the router's scroll restoration away from the
+	// details sheet: it would put the sheet's scroller back where it was before
+	// the URL changed, cancelling the slide-in or slide-out (Drawer.tsx).
 	const selectTorrent = (hash: string | undefined) => {
-		navigate({ search: (prev) => ({ ...prev, torrent: hash }) });
+		navigate({
+			search: (prev) => ({ ...prev, torrent: hash }),
+			resetScroll: false,
+		});
 	};
 
 	// Checked rows belong to this page; clear them when leaving it.

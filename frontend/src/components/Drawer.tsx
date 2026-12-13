@@ -20,10 +20,22 @@ function scrollToOpen(scroller: HTMLElement, side: Side) {
 	else scroller.scrollTo({ top: scroller.scrollHeight, behavior: "auto" });
 }
 
-function scrollToClosed(scroller: HTMLElement, side: Side) {
+function scrollToClosed(
+	scroller: HTMLElement,
+	side: Side,
+	behavior: ScrollBehavior = "auto",
+) {
 	if (side === "left")
-		scroller.scrollTo({ left: scroller.scrollWidth, behavior: "auto" });
-	else scroller.scrollTo({ top: 0, behavior: "auto" });
+		scroller.scrollTo({ left: scroller.scrollWidth, behavior });
+	else scroller.scrollTo({ top: 0, behavior });
+}
+
+function isAtClosedStop(scroller: HTMLElement, side: Side) {
+	if (side === "left")
+		return (
+			scroller.scrollLeft >= scroller.scrollWidth - scroller.clientWidth - 1
+		);
+	return scroller.scrollTop <= 0;
 }
 
 /**
@@ -122,15 +134,14 @@ export default function Drawer({
 			dialog.querySelector<HTMLElement>("[data-autofocus]")?.focus({
 				preventScroll: true,
 			});
-			// The bottom sheet's closed stop is scroll position 0, so it always
-			// opens off-screen. The left drawer's closed stop is at the far end,
-			// which `scroll-initial-target` handles; without it, jump there first
-			// so the slide-in still plays.
-			if (
-				side === "left" &&
-				!CSS.supports("scroll-initial-target", "nearest")
-			) {
-				scroller.scrollTo({ left: scroller.scrollWidth, behavior: "instant" });
+			// The sheet must start at the closed stop for the slide-in to play.
+			// It may not be there: without `scroll-initial-target` the left
+			// drawer starts open, and Firefox scrolls the focused control into
+			// view during showModal(), which puts either sheet on screen. Jump
+			// to the closed stop first. This runs before the next frame, so the
+			// IntersectionObserver never sees the sheet on screen and off again.
+			if (!isAtClosedStop(scroller, side)) {
+				scrollToClosed(scroller, side, "instant");
 				// Two frames: one is not enough for the jump to commit before the
 				// smooth scroll below replaces it.
 				let frame = requestAnimationFrame(() => {

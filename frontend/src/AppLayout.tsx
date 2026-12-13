@@ -50,6 +50,9 @@ export default function AppLayout() {
 			to: "/torrents",
 			search: (prev) => ({ ...prev, ...patch }),
 			replace,
+			// Keep scroll restoration off the filters drawer, which closes as
+			// the filter changes the URL (see TorrentsPage's selectTorrent).
+			resetScroll: false,
 		});
 	};
 
