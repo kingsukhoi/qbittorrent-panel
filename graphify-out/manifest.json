@@ -42,9 +42,9 @@
     "semantic_hash": "33ae8ecae9a407fad625310a83511490"
   },
   "frontend/package.json": {
-    "mtime": 1796864770.9897604,
-    "seen": 1796864771.9792142,
-    "ast_hash": "0e4f81a7a3e41a8364a781a26090d88b",
+    "mtime": 1797137690.0554237,
+    "seen": 1797180460.9569988,
+    "ast_hash": "e6bb6acf999940da5f0a4ccda2f45989",
     "semantic_hash": ""
   },
   "frontend/pnpm-workspace.yaml": {
@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/TorrentTable.tsx": {
-    "mtime": 1796445497.5993526,
-    "seen": 1796445498.9309618,
-    "ast_hash": "9bf6cb82cb44116676a32f54c7703e4d",
+    "mtime": 1797181993.8196638,
+    "seen": 1797182103.921588,
+    "ast_hash": "cb77bbf8b08394494b02131f04982f91",
     "semantic_hash": ""
   },
   "frontend/src/components/UploadTorrentModal.tsx": {
@@ -186,9 +186,9 @@
     "semantic_hash": "6576556ef6d300d99e7a109945cfeb76"
   },
   "pkg/gqlResolvers/listTorrents.resolvers.go": {
-    "mtime": 1796864771.0190885,
-    "seen": 1796864771.979247,
-    "ast_hash": "b58a00454725c37095eb43b1796c16d4",
+    "mtime": 1797181936.1519463,
+    "seen": 1797182103.921612,
+    "ast_hash": "37de3fba27e4c4739af857c0c0ae5ccc",
     "semantic_hash": ""
   },
   "pkg/gqlResolvers/resolver.go": {
@@ -222,10 +222,10 @@
     "semantic_hash": "3d1c66ac8491252333709d4ca3b7711f"
   },
   "pkg/httpHandlers/torrentUpload.go": {
-    "mtime": 1795048260.6762815,
-    "seen": 1796096301.0444129,
-    "ast_hash": "405f792a5cd22529932ea575c892a2eb",
-    "semantic_hash": "405f792a5cd22529932ea575c892a2eb"
+    "mtime": 1797181858.5233266,
+    "seen": 1797182103.921619,
+    "ast_hash": "c0754943e3ba96bac232e38a7e911923",
+    "semantic_hash": ""
   },
   "pkg/qbClient/client.go": {
     "mtime": 1795048260.6763809,
@@ -378,10 +378,10 @@
     "semantic_hash": "f4a4342b2905fae9c9b009cedde40f19"
   },
   "frontend/src/hooks/useTorrentTrackers.ts": {
-    "mtime": 1796096777.907635,
-    "seen": 1796096931.753006,
-    "ast_hash": "e15fe4ad54a1f1378ff438a608327855",
-    "semantic_hash": "e15fe4ad54a1f1378ff438a608327855"
+    "mtime": 1797181936.1521406,
+    "seen": 1797182103.921592,
+    "ast_hash": "c651c41310fcc786f972582d42a34d89",
+    "semantic_hash": ""
   },
   "frontend/src/hooks/useTorrents.ts": {
     "mtime": 1796864771.0140135,
@@ -534,15 +534,15 @@
     "semantic_hash": ""
   },
   "frontend/src/routes.tsx": {
-    "mtime": 1796447000.0444014,
-    "seen": 1796447058.387131,
+    "mtime": 1797136377.2399354,
+    "seen": 1797136378.32585,
     "ast_hash": "cdc1c639190167d1f0df05710f20867a",
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797113022.919785,
-    "seen": 1797113206.494275,
-    "ast_hash": "3f34a94210e038263b69ef61bd93cf97",
+    "mtime": 1797181742.0650642,
+    "seen": 1797181838.202921,
+    "ast_hash": "48184fdbbd17aad7374b2b466e0aae6c",
     "semantic_hash": ""
   },
   "frontend/CLAUDE.md": {
@@ -552,9 +552,9 @@
     "semantic_hash": ""
   },
   "GLOSSARY.md": {
-    "mtime": 1796864771.0124893,
-    "seen": 1796864771.979263,
-    "ast_hash": "5ee25cf484bb87a11f54f277711098de",
+    "mtime": 1797136608.862433,
+    "seen": 1797180460.9570482,
+    "ast_hash": "42c4afa64682b5d5823c15c738e667bb",
     "semantic_hash": ""
   },
   "docs/agents/domain.md": {
@@ -594,9 +594,9 @@
     "semantic_hash": ""
   },
   "pkg/helpers/serverFetch.go": {
-    "mtime": 1796864771.0223527,
-    "seen": 1796864771.9792519,
-    "ast_hash": "fce7d16a3525d68b365fc8fd7d7a3a15",
+    "mtime": 1797181895.2271388,
+    "seen": 1797182103.9216168,
+    "ast_hash": "44f25915e30b1fccbdc975d771778e17",
     "semantic_hash": ""
   },
   "pkg/helpers/serverFetch_test.go": {
@@ -617,10 +617,244 @@
     "ast_hash": "6fec2d67e5f7ee8828b7c25a456cba69",
     "semantic_hash": ""
   },
+  "frontend/e2e/docker-compose.yml": {
+    "mtime": 1797137598.605519,
+    "seen": 1797180460.95699,
+    "ast_hash": "cab1329b4e0e5428a2499758fbffb72c",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/panel.e2e.yaml": {
+    "mtime": 1797137661.4189079,
+    "seen": 1797180460.956991,
+    "ast_hash": "b90a73d2a1d53651ece8e8b6c81b9686",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/scripts/stack.sh": {
+    "mtime": 1797180803.2660522,
+    "seen": 1797181838.202859,
+    "ast_hash": "a9e9ad8efacfc3e1688304d864ee0a2a",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C1.spec.ts": {
+    "mtime": 1797180399.915705,
+    "seen": 1797180460.956992,
+    "ast_hash": "dfade900141d88cbcff122c31de4924b",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C2.spec.ts": {
+    "mtime": 1797180399.915909,
+    "seen": 1797180460.956993,
+    "ast_hash": "e3615c6fb1f58d1379edade9cd67b3d7",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C3.spec.ts": {
+    "mtime": 1797180399.9160736,
+    "seen": 1797180460.956993,
+    "ast_hash": "bfb9c44aff07a8a7799c5fc318bc0771",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C4.spec.ts": {
+    "mtime": 1797180399.9162135,
+    "seen": 1797180460.956994,
+    "ast_hash": "61cf05b15a7d6871e688823dd23a82fd",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C5.spec.ts": {
+    "mtime": 1797180399.9163454,
+    "seen": 1797180460.956994,
+    "ast_hash": "8b016daf7f367c49066ac685a27affc9",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C6.spec.ts": {
+    "mtime": 1797180399.916502,
+    "seen": 1797180460.956995,
+    "ast_hash": "b233a0d89439234657da548439688221",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C7.spec.ts": {
+    "mtime": 1797180399.9166806,
+    "seen": 1797180460.9569962,
+    "ast_hash": "b38699502a0c96ae58ee05a25919550f",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/smoke.spec.ts": {
+    "mtime": 1797180399.9185634,
+    "seen": 1797180460.9569962,
+    "ast_hash": "3912c942aeb1120ee1fcf7d952dbfbce",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/support/case-steps.ts": {
+    "mtime": 1797137667.274102,
+    "seen": 1797180460.9569972,
+    "ast_hash": "f85b035b52e86a061d6e91bb7a5a8653",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/support/panel.ts": {
+    "mtime": 1797180823.541502,
+    "seen": 1797181838.2028701,
+    "ast_hash": "32426cd9e92637309c5b094610acded4",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/support/servers.ts": {
+    "mtime": 1797180823.541381,
+    "seen": 1797181838.202871,
+    "ast_hash": "62a4f2586213960f275355e984aee509",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/support/stack-lock.ts": {
+    "mtime": 1797180574.7154462,
+    "seen": 1797181838.202871,
+    "ast_hash": "83d6f9d386a688529c8e411f1ec5743c",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/support/test.ts": {
+    "mtime": 1797180823.541581,
+    "seen": 1797181838.202872,
+    "ast_hash": "d0d1889f6d3383bca90cbbf9007acc78",
+    "semantic_hash": ""
+  },
+  "frontend/playwright.config.ts": {
+    "mtime": 1797180406.836077,
+    "seen": 1797180460.957,
+    "ast_hash": "3fe531b82da356a5556a893217ea4a02",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/support/REVIEW-GUIDE.md": {
+    "mtime": 1797181254.2225242,
+    "seen": 1797181838.202928,
+    "ast_hash": "80121bebbb514a3b6b8c1c2ca8643dc6",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c1-torrents-of-working-servers-visible.manual.md": {
+    "mtime": 1797179890.9443254,
+    "seen": 1797180460.957055,
+    "ast_hash": "44cd54163ab94c935f2e67e6a1441f69",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c2-servers-filter-names-unavailable-server.manual.md": {
+    "mtime": 1797179890.9593012,
+    "seen": 1797180460.957055,
+    "ast_hash": "7bc3fd72cedc2cd273b6b4de407a2f8c",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c3-servers-list-marks-unavailable-server.manual.md": {
+    "mtime": 1797179890.9756763,
+    "seen": 1797180460.957055,
+    "ast_hash": "a47b85b0d6970fb85945a52251353adf",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c4-choosing-unavailable-server.manual.md": {
+    "mtime": 1797179900.8119106,
+    "seen": 1797180460.957056,
+    "ast_hash": "46724d4c582ffc511afa3a9246265388",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c5-categories-of-working-servers.manual.md": {
+    "mtime": 1797179890.9903116,
+    "seen": 1797180460.957056,
+    "ast_hash": "52ce8b0232162edab8033595c33c2ff8",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c6-torrent-fetching-metadata.manual.md": {
+    "mtime": 1797179890.9972908,
+    "seen": 1797180460.957057,
+    "ast_hash": "ff7b3d12f1ca52f2ee30553885c57a38",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c7-leaving-unavailable-server-filter.manual.md": {
+    "mtime": 1797180051.9545455,
+    "seen": 1797180460.957057,
+    "ast_hash": "9cecc57f0949f9c2f2d3f856e3f2a2c2",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/panel.stub.yaml": {
+    "mtime": 1797180803.2535703,
+    "seen": 1797181838.202858,
+    "ast_hash": "abe3edbab5e5ab3fa3c57d9c50a957d0",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C10.spec.ts": {
+    "mtime": 1797181295.0259054,
+    "seen": 1797181838.202861,
+    "ast_hash": "60daa5a6d96379a1817823e7c575ca37",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C11.spec.ts": {
+    "mtime": 1797181193.4173534,
+    "seen": 1797181838.202861,
+    "ast_hash": "24db5b87d8d97e656192418aa1a4a883",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C12.spec.ts": {
+    "mtime": 1797181337.3605165,
+    "seen": 1797181838.202862,
+    "ast_hash": "8880685b2a63c6df970f71ee887cb815",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C13.spec.ts": {
+    "mtime": 1797181267.2124937,
+    "seen": 1797181838.202862,
+    "ast_hash": "37947119e7e8b6eea43605229cc052a2",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C8.spec.ts": {
+    "mtime": 1797181198.494839,
+    "seen": 1797181838.202867,
+    "ast_hash": "2fe1381c29c6014b75a5f8126e040a98",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/C9.spec.ts": {
+    "mtime": 1797181354.5654805,
+    "seen": 1797181838.202867,
+    "ast_hash": "dd91c38f2c3d334dcbc2c8c9eeeead5e",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/stub/stub-server.mjs": {
+    "mtime": 1797180803.251727,
+    "seen": 1797181838.202869,
+    "ast_hash": "cc01dd7794b4e90f5a707fc38376e2a3",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c10-hanging-server.manual.md": {
+    "mtime": 1797180859.9036026,
+    "seen": 1797181838.20293,
+    "ast_hash": "fc734a622a84712062fc717b21057bce",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c11-file-list-error-on-one-server.manual.md": {
+    "mtime": 1797180859.914742,
+    "seen": 1797181838.202931,
+    "ast_hash": "8f51a3bb8b7b5ac38a6691e0e0a87d3f",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c12-server-goes-down-and-comes-back.manual.md": {
+    "mtime": 1797180859.9255114,
+    "seen": 1797181838.202932,
+    "ast_hash": "6288a4270ce3ef037dca9dfede56b183",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c13-no-old-rows-after-choosing-down-server.manual.md": {
+    "mtime": 1797180859.9362638,
+    "seen": 1797181838.202932,
+    "ast_hash": "3d384477d19459cad5829101add7188a",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c8-torrent-details-while-server-down.manual.md": {
+    "mtime": 1797180859.8719807,
+    "seen": 1797181838.2029371,
+    "ast_hash": "ae4f2cc251548c44f258b5ce855fe7bd",
+    "semantic_hash": ""
+  },
+  "qa/manual/unavailable-servers/c9-upload-into-category-while-server-down.manual.md": {
+    "mtime": 1797180859.8905618,
+    "seen": 1797181838.2029371,
+    "ast_hash": "921c9b39aab4a8a47c1a9c99cd7ad7ba",
+    "semantic_hash": ""
+  },
   "frontend/pnpm-lock.yaml": {
-    "mtime": 1796864770.9901502,
-    "seen": 1796864771.979274,
-    "ast_hash": "2c3cf9e9dd9715a76d9f3ae2d79f22b6",
+    "mtime": 1797137589.4522586,
+    "seen": 1797180460.957061,
+    "ast_hash": "b9895f712542b69ab960163703df1697",
     "semantic_hash": ""
   }
 }
