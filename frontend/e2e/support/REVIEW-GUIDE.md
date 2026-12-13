@@ -61,3 +61,13 @@ For "X is not shown", first wait for a positive sign that the page has the new d
 ## Run one spec
 
 From `frontend/`, with the stack up: `pnpm exec playwright test e2e/specs/review/C1.spec.ts`
+
+## Phone layout (native dialog sheets)
+
+- `test.use(PHONE)` from `support/panel.ts` puts the test on a Pixel 7 screen with touch. Tap with `locator.tap()`.
+- `new PhoneSheets(page)`: `row(name)` is a torrent's row in the phone list, `details` the Torrent details sheet, `detailsTabs` its tab list, `filters` the Filters drawer.
+- A sheet counts as open when `detailsTabs` is in the viewport (`toBeInViewport()`): the dialog can be open while its sheet is still off screen. It counts as closed when the dialog is hidden (`toBeHidden()`).
+- While a sheet's dialog is open the rest of the page is inert: a tap on the list waits forever, so assert the sheet closed first.
+- Before tapping inside a drawer or sheet, wait until it has finished sliding in: `sheets.expectDetailsOpen()` / `sheets.expectFiltersOpen()`. A tap during the slide can land on the dim area and close it (the slide is slower in Firefox).
+- Specs run in Firefox and Chromium (`playwright.config.ts` projects). `PHONE` turns on `isMobile` only in Chromium; Firefox has no such emulation.
+- The add category dialog lists only the servers that have torrents: seed one torrent on each server it should offer.

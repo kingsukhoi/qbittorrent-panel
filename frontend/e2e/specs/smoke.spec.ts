@@ -7,6 +7,7 @@ import {
 	SERVER_TWO,
 	UNAVAILABLE_SERVER_URL,
 } from "../support/servers";
+import { TorrentsPage } from "../support/panel";
 
 test("torrents page loads and reports only the closed-port Server as unavailable", async ({
 	page,
@@ -23,7 +24,8 @@ test("torrents page loads and reports only the closed-port Server as unavailable
 	await expect(page.getByText("smoke-one")).toBeVisible();
 	await expect(page.getByText("smoke-two")).toBeVisible();
 
-	const unavailable = (url: string) => page.getByText(`server ${url} unavailable`);
+	// The sidebar's warning, not the hidden copy inside the closed filters drawer.
+	const unavailable = (url: string) => new TorrentsPage(page).unavailableWarning(url);
 	await expect(unavailable(UNAVAILABLE_SERVER_URL)).toBeVisible();
 	await expect(unavailable(SERVER_ONE.url)).toHaveCount(0);
 	await expect(unavailable(SERVER_TWO.url)).toHaveCount(0);
