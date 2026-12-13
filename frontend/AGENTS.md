@@ -17,8 +17,9 @@ React frontend for the multi-server qBittorrent panel. Repo-wide rules (Go backe
   `lib/popover.ts`.
 - Slide-in drawers and bottom sheets use `components/Drawer.tsx` (native `<dialog>` + scroll-snap swipe), not
   `Modal`.
-- **Browser support:** Chrome/Edge only. Newly available and limited-availability features are fine without
-  polyfills; Safari and Firefox are not targets.
+- **Browser support:** Firefox first, then Chrome/Edge; Safari is not a target. Check every UI change in Firefox
+  (Playwright: `browserName: "firefox"`). Use a feature without fallback once Firefox ships it; a Chrome-only
+  feature needs a fallback that works in Firefox.
 
 ## Stack
 

@@ -16,5 +16,9 @@ export default defineConfig({
 		baseURL: PANEL_URL,
 		trace: "retain-on-failure",
 	},
-	projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+	// Firefox first: it is the primary browser (see AGENTS.md).
+	projects: [
+		{ name: "firefox", use: { ...devices["Desktop Firefox"] } },
+		{ name: "chromium", use: { ...devices["Desktop Chrome"] } },
+	],
 });
