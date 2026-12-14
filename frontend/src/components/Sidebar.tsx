@@ -199,6 +199,9 @@ export default function Sidebar({
 
 	const filterContent = (closeOnSelect?: () => void) => (
 		<div className="p-2 overflow-y-auto flex-1">
+			{/* resetScroll={false} on the links keeps the router's scroll
+			    restoration off the filters drawer, which slides out as the link
+			    changes the URL (see AppLayout's updateTorrentsSearch). */}
 			<nav
 				aria-label="Views"
 				className="mb-2 pb-2 border-b border-[var(--qbt-border)] space-y-0.5"
@@ -208,6 +211,7 @@ export default function Sidebar({
 					search={torrentsSearch}
 					activeOptions={{ includeSearch: false }}
 					className={navItemClass}
+					resetScroll={false}
 					onClick={() => closeOnSelect?.()}
 				>
 					<List size={16} className="flex-shrink-0" />
@@ -216,6 +220,7 @@ export default function Sidebar({
 				<Link
 					to="/rss"
 					className={navItemClass}
+					resetScroll={false}
 					onClick={() => closeOnSelect?.()}
 				>
 					<Rss size={16} className="flex-shrink-0" />
