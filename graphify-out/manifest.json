@@ -276,10 +276,10 @@
     "semantic_hash": "d8411a272c993869590bc729e6fefa72"
   },
   "pkg/routers/echo.go": {
-    "mtime": 1796904827.1174366,
-    "seen": 1797182460.378518,
-    "ast_hash": "8d061ab9805513780fb9be02d874680b",
-    "semantic_hash": "8d061ab9805513780fb9be02d874680b"
+    "mtime": 1797547152.7901757,
+    "seen": 1797547153.8222458,
+    "ast_hash": "4e1f5bee688effd95369dc96e0faf290",
+    "semantic_hash": ""
   },
   "pkg/routers/graphql.go": {
     "mtime": 1769410216.1891127,
@@ -612,10 +612,10 @@
     "semantic_hash": "bac174a7b98a233707b22a5bc55bae8f"
   },
   "pkg/routers/echo_test.go": {
-    "mtime": 1796904817.5180476,
-    "seen": 1797182460.378519,
-    "ast_hash": "6fec2d67e5f7ee8828b7c25a456cba69",
-    "semantic_hash": "6fec2d67e5f7ee8828b7c25a456cba69"
+    "mtime": 1797547147.9314868,
+    "seen": 1797547153.822247,
+    "ast_hash": "bd7f5aed15b2c45257132975a1c97772",
+    "semantic_hash": ""
   },
   "frontend/e2e/docker-compose.yml": {
     "mtime": 1797182998.839992,
