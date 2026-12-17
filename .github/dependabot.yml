@@ -4,46 +4,41 @@
 # https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
 version: 2
+
+# One weekly PR that bundles version updates for every ecosystem below.
+multi-ecosystem-groups:
+  all-deps:
+    schedule:
+      interval: "weekly"
+
 updates:
   - package-ecosystem: "github-actions" # See documentation for possible values
     directory: "/" # Location of package manifests
-    schedule:
-      interval: "weekly"
+    multi-ecosystem-group: "all-deps"
+    patterns:
+      - "*"
     cooldown:
       default-days: 3
       semver-major-days: 7
       semver-minor-days: 3
       semver-patch-days: 3
-    groups:
-      gh-actions:
-        applies-to: version-updates
-        patterns:
-          - "*"
   - package-ecosystem: "gomod" # See documentation for possible values
     directory: "/" # Location of package manifest
-    schedule:
-      interval: "weekly"
+    multi-ecosystem-group: "all-deps"
+    patterns:
+      - "*"
     cooldown:
       default-days: 3
       semver-major-days: 7
       semver-minor-days: 3
       semver-patch-days: 3
-    groups:
-      go-deps:
-        applies-to: version-updates
-        patterns:
-          - "*"
   - package-ecosystem: "npm" # See documentation for possible values
     directory: "/frontend" # Location of package manifest
-    schedule:
-      interval: "weekly"
+    multi-ecosystem-group: "all-deps"
+    patterns:
+      - "*"
     cooldown:
       default-days: 3
       semver-major-days: 7
       semver-minor-days: 3
       semver-patch-days: 3
-    groups:
-      pnpm-deps:
-        applies-to: version-updates
-        patterns:
-          - "*"
