@@ -85,3 +85,23 @@ func TestMountFrontend_ExistingAssetServedWithItsType(t *testing.T) {
 		t.Fatalf("Cache-Control = %q, want unset", got)
 	}
 }
+
+func TestMountFrontend_ConditionalRequestForDocumentIsNot304(t *testing.T) {
+	e := newFrontendServer(t)
+
+	for _, target := range []string{"/", "/index.html", "/torrents"} {
+		req := httptest.NewRequest(http.MethodGet, target, nil)
+		// A far-future date: any file mtime is older, so a server that
+		// honored it would answer 304.
+		req.Header.Set("If-Modified-Since", "Fri, 01 Jan 2100 00:00:00 GMT")
+		rec := httptest.NewRecorder()
+		e.ServeHTTP(rec, req)
+
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%s status = %d, want 200", target, rec.Code)
+		}
+		if rec.Body.String() != testIndexHTML {
+			t.Fatalf("%s body = %q, want index.html", target, rec.Body.String())
+		}
+	}
+}

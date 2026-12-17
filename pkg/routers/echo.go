@@ -69,15 +69,18 @@ func mountFrontend(e *echo.Echo, root string) {
 				return next(c)
 			}
 			p := path.Clean("/" + r.URL.Path)
-			if path.Ext(p) == "" {
-				// SPA documents (/, and client routes like /torrents that fall
-				// back to index.html) must revalidate so deploys are picked up.
-				// no-cache rather than no-store keeps bfcache working.
+			if path.Ext(p) == "" || p == "/index.html" {
+				// SPA documents (/, /index.html, and client routes like
+				// /torrents that fall back to index.html) must revalidate so
+				// deploys are picked up. no-cache rather than no-store keeps
+				// bfcache working.
 				c.Response().Header().Set("Cache-Control", "no-cache")
-				return next(c)
-			}
-			if p == "/index.html" {
-				c.Response().Header().Set("Cache-Control", "no-cache")
+				// Image builds give every file the same mtime (1980), so
+				// Last-Modified never changes between deploys and a
+				// conditional request would get 304 for a stale index.html.
+				// Drop the validators so the document is always sent whole.
+				r.Header.Del("If-Modified-Since")
+				r.Header.Del("If-None-Match")
 				return next(c)
 			}
 			// Hashed files under /assets/ are left cacheable. A missing file
