@@ -62,6 +62,19 @@ type PauseTorrentsResults struct {
 type Query struct {
 }
 
+type RecheckTorrentInfo struct {
+	Server string `json:"Server"`
+	Hash   string `json:"Hash"`
+}
+
+type RecheckTorrentsArgs struct {
+	Torrents []*RecheckTorrentInfo `json:"Torrents"`
+}
+
+type RecheckTorrentsResults struct {
+	Success bool `json:"Success"`
+}
+
 type ResumeTorrentInfo struct {
 	Server string `json:"Server"`
 	Hash   string `json:"Hash"`

@@ -4,6 +4,7 @@ import {
 	CREATE_CATEGORY,
 	DELETE_TORRENTS,
 	PAUSE_TORRENTS,
+	RECHECK_TORRENTS,
 	RESUME_TORRENTS,
 } from "../queries";
 
@@ -60,5 +61,16 @@ export function useResumeTorrents() {
 	return useMutation({
 		mutationFn: (args: MutationArgs) =>
 			graphqlClient.request(RESUME_TORRENTS, { args }),
+	});
+}
+
+export function useRecheckTorrents() {
+	const queryClient = useQueryClient();
+	return useMutation({
+		mutationFn: (args: MutationArgs) =>
+			graphqlClient.request(RECHECK_TORRENTS, { args }),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: ["torrents"] });
+		},
 	});
 }

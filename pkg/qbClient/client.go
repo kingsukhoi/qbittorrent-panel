@@ -322,6 +322,38 @@ func (c *Client) ResumeTorrents(ctx context.Context, hashes []string) error {
 	return nil
 }
 
+// RecheckTorrents makes the server re-verify the torrents' downloaded data.
+// https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-5.0)#recheck-torrents
+func (c *Client) RecheckTorrents(ctx context.Context, hashes []string) error {
+
+	data := url.Values{}
+	data.Set("hashes", strings.Join(hashes, "|"))
+
+	path := c.BasePath.JoinPath("/api/v2/torrents/recheck")
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, path.String(), strings.NewReader(data.Encode()))
+	if err != nil {
+		return err
+	}
+
+	c.attachAuthHeader(req)
+
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8")
+
+	resp, err := httpClient.Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != 200 {
+		body, _ := io.ReadAll(resp.Body)
+		return errors.New(string(body))
+	}
+
+	return nil
+}
+
 // UploadTorrentFiles https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-4.1)#add-new-torrent
 func (c *Client) UploadTorrentFiles(ctx context.Context, files []UploadTorrentInfo, category string) (*TorrentInfo, error) {
 

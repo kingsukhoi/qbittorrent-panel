@@ -101,6 +101,29 @@ func (r *mutationResolver) DeleteTorrents(ctx context.Context, args gqlGenerated
 	return &gqlGenerated.DeleteTorrentsResults{Success: true}, nil
 }
 
+// RecheckTorrents is the resolver for the recheckTorrents field.
+func (r *mutationResolver) RecheckTorrents(ctx context.Context, args gqlGenerated.RecheckTorrentsArgs) (*gqlGenerated.RecheckTorrentsResults, error) {
+	torrentsToRecheck := make(map[string][]string)
+
+	for _, currTorrent := range args.Torrents {
+		torrentsToRecheck[currTorrent.Server] = append(torrentsToRecheck[currTorrent.Server], currTorrent.Hash)
+	}
+
+	for server, hashes := range torrentsToRecheck {
+		client, exist := qbClient.Registry().Get(server)
+		if !exist {
+			return nil, errors.New("server not found in registry")
+		}
+
+		errL := client.RecheckTorrents(ctx, hashes)
+		if errL != nil {
+			return nil, errL
+		}
+	}
+
+	return &gqlGenerated.RecheckTorrentsResults{Success: true}, nil
+}
+
 // Mutation returns gqlGenerated.MutationResolver implementation.
 func (r *Resolver) Mutation() gqlGenerated.MutationResolver { return &mutationResolver{r} }
 

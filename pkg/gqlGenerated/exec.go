@@ -62,17 +62,18 @@ type ComplexityRoot struct {
 	}
 
 	Mutation struct {
-		AddRssFeed     func(childComplexity int, server string, url string, path *string) int
-		CreateCategory func(childComplexity int, args CreateCategoryArgs) int
-		DeleteTorrents func(childComplexity int, args DeleteTorrentsArgs) int
-		MarkRssRead    func(childComplexity int, server string, path string, articleID *string) int
-		PauseTorrents  func(childComplexity int, args PauseTorrentsArgs) int
-		RefreshRssFeed func(childComplexity int, server string, path string) int
-		RemoveRssFeed  func(childComplexity int, server string, path string) int
-		RemoveRssRule  func(childComplexity int, server string, name string) int
-		ResumeTorrents func(childComplexity int, args ResumeTorrentsArgs) int
-		SetRssRule     func(childComplexity int, server string, name string, rule RssRuleInput) int
-		SetRssSettings func(childComplexity int, server string, processingEnabled *bool, autoDownloadingEnabled *bool, refreshIntervalMinutes *int) int
+		AddRssFeed      func(childComplexity int, server string, url string, path *string) int
+		CreateCategory  func(childComplexity int, args CreateCategoryArgs) int
+		DeleteTorrents  func(childComplexity int, args DeleteTorrentsArgs) int
+		MarkRssRead     func(childComplexity int, server string, path string, articleID *string) int
+		PauseTorrents   func(childComplexity int, args PauseTorrentsArgs) int
+		RecheckTorrents func(childComplexity int, args RecheckTorrentsArgs) int
+		RefreshRssFeed  func(childComplexity int, server string, path string) int
+		RemoveRssFeed   func(childComplexity int, server string, path string) int
+		RemoveRssRule   func(childComplexity int, server string, name string) int
+		ResumeTorrents  func(childComplexity int, args ResumeTorrentsArgs) int
+		SetRssRule      func(childComplexity int, server string, name string, rule RssRuleInput) int
+		SetRssSettings  func(childComplexity int, server string, processingEnabled *bool, autoDownloadingEnabled *bool, refreshIntervalMinutes *int) int
 	}
 
 	PauseTorrentsResults struct {
@@ -89,6 +90,10 @@ type ComplexityRoot struct {
 		Torrent             func(childComplexity int, infoHashV1 string) int
 		Torrents            func(childComplexity int, categories []string, servers []string) int
 		TorrentsSyncAPI     func(childComplexity int, args TorrentSyncAPIArgs) int
+	}
+
+	RecheckTorrentsResults struct {
+		Success func(childComplexity int) int
 	}
 
 	ResumeTorrentsResults struct {
@@ -220,6 +225,7 @@ type MutationResolver interface {
 	PauseTorrents(ctx context.Context, args PauseTorrentsArgs) (*PauseTorrentsResults, error)
 	ResumeTorrents(ctx context.Context, args ResumeTorrentsArgs) (*ResumeTorrentsResults, error)
 	DeleteTorrents(ctx context.Context, args DeleteTorrentsArgs) (*DeleteTorrentsResults, error)
+	RecheckTorrents(ctx context.Context, args RecheckTorrentsArgs) (*RecheckTorrentsResults, error)
 	AddRssFeed(ctx context.Context, server string, url string, path *string) (bool, error)
 	RemoveRssFeed(ctx context.Context, server string, path string) (bool, error)
 	RefreshRssFeed(ctx context.Context, server string, path string) (bool, error)
@@ -400,6 +406,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.PauseTorrents(childComplexity, args["args"].(PauseTorrentsArgs)), true
+	case "Mutation.recheckTorrents":
+		if e.ComplexityRoot.Mutation.RecheckTorrents == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_recheckTorrents_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.RecheckTorrents(childComplexity, args["args"].(RecheckTorrentsArgs)), true
 	case "Mutation.refreshRssFeed":
 		if e.ComplexityRoot.Mutation.RefreshRssFeed == nil {
 			break
@@ -569,6 +586,13 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.TorrentsSyncAPI(childComplexity, args["args"].(TorrentSyncAPIArgs)), true
+
+	case "RecheckTorrentsResults.Success":
+		if e.ComplexityRoot.RecheckTorrentsResults.Success == nil {
+			break
+		}
+
+		return e.ComplexityRoot.RecheckTorrentsResults.Success(childComplexity), true
 
 	case "ResumeTorrentsResults.Success":
 		if e.ComplexityRoot.ResumeTorrentsResults.Success == nil {
@@ -1128,6 +1152,8 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 			graphql.NewInputUnmarshaler("DeleteTorrentsArgs", ec.unmarshalInputDeleteTorrentsArgs),
 			graphql.NewInputUnmarshaler("PauseTorrentInfo", ec.unmarshalInputPauseTorrentInfo),
 			graphql.NewInputUnmarshaler("PauseTorrentsArgs", ec.unmarshalInputPauseTorrentsArgs),
+			graphql.NewInputUnmarshaler("RecheckTorrentInfo", ec.unmarshalInputRecheckTorrentInfo),
+			graphql.NewInputUnmarshaler("RecheckTorrentsArgs", ec.unmarshalInputRecheckTorrentsArgs),
 			graphql.NewInputUnmarshaler("ResumeTorrentInfo", ec.unmarshalInputResumeTorrentInfo),
 			graphql.NewInputUnmarshaler("ResumeTorrentsArgs", ec.unmarshalInputResumeTorrentsArgs),
 			graphql.NewInputUnmarshaler("RssRuleInput", ec.unmarshalInputRssRuleInput),
@@ -1444,11 +1470,25 @@ type DeleteTorrentsResults{
     Success: Boolean!
 }
 
+input RecheckTorrentInfo{
+    Server: String!
+    Hash: String!
+}
+
+input RecheckTorrentsArgs{
+    Torrents: [RecheckTorrentInfo]!
+}
+
+type RecheckTorrentsResults{
+    Success: Boolean!
+}
+
 type Mutation {
     createCategory(args:CreateCategoryArgs!):CreateCategoryResult!
     pauseTorrents(args:PauseTorrentsArgs!):PauseTorrentsResults!
     resumeTorrents(args:ResumeTorrentsArgs!):ResumeTorrentsResults!
     deleteTorrents(args:DeleteTorrentsArgs!):DeleteTorrentsResults!
+    recheckTorrents(args:RecheckTorrentsArgs!):RecheckTorrentsResults!
 }`, BuiltIn: false},
 }
 var parsedSchema = gqlparser.MustLoadSchema(sources...)
@@ -1513,6 +1553,14 @@ func (ec *executionContext) childFields_PauseTorrentsResults(ctx context.Context
 		return ec.fieldContext_PauseTorrentsResults_Success(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type PauseTorrentsResults", field.Name)
+}
+
+func (ec *executionContext) childFields_RecheckTorrentsResults(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "Success":
+		return ec.fieldContext_RecheckTorrentsResults_Success(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type RecheckTorrentsResults", field.Name)
 }
 
 func (ec *executionContext) childFields_ResumeTorrentsResults(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -1963,6 +2011,20 @@ func (ec *executionContext) field_Mutation_pauseTorrents_args(ctx context.Contex
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "args",
 		func(ctx context.Context, v any) (PauseTorrentsArgs, error) {
 			return ec.unmarshalNPauseTorrentsArgs2githubᚗcomᚋkingsukhoiᚋqbitorrentᚑpanelᚋpkgᚋgqlGeneratedᚐPauseTorrentsArgs(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["args"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_recheckTorrents_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "args",
+		func(ctx context.Context, v any) (RecheckTorrentsArgs, error) {
+			return ec.unmarshalNRecheckTorrentsArgs2githubᚗcomᚋkingsukhoiᚋqbitorrentᚑpanelᚋpkgᚋgqlGeneratedᚐRecheckTorrentsArgs(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -2810,6 +2872,50 @@ func (ec *executionContext) fieldContext_Mutation_deleteTorrents(ctx context.Con
 	return fc, nil
 }
 
+func (ec *executionContext) _Mutation_recheckTorrents(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_recheckTorrents(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RecheckTorrents(ctx, fc.Args["args"].(RecheckTorrentsArgs))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *RecheckTorrentsResults) graphql.Marshaler {
+			return ec.marshalNRecheckTorrentsResults2ᚖgithubᚗcomᚋkingsukhoiᚋqbitorrentᚑpanelᚋpkgᚋgqlGeneratedᚐRecheckTorrentsResults(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_recheckTorrents(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_RecheckTorrentsResults(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_recheckTorrents_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
 func (ec *executionContext) _Mutation_addRssFeed(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -3599,6 +3705,29 @@ func (ec *executionContext) fieldContext_Query___schema(_ context.Context, field
 		},
 	}
 	return fc, nil
+}
+
+func (ec *executionContext) _RecheckTorrentsResults_Success(ctx context.Context, field graphql.CollectedField, obj *RecheckTorrentsResults) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_RecheckTorrentsResults_Success(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Success, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_RecheckTorrentsResults_Success(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("RecheckTorrentsResults", field, false, false, "Boolean")
 }
 
 func (ec *executionContext) _ResumeTorrentsResults_Success(ctx context.Context, field graphql.CollectedField, obj *ResumeTorrentsResults) (ret graphql.Marshaler) {
@@ -7024,6 +7153,97 @@ func UnmarshalPauseTorrentsArgs(ctx context.Context, raw any) (PauseTorrentsArgs
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputRecheckTorrentInfo(ctx context.Context, obj any) (RecheckTorrentInfo, error) {
+	var it RecheckTorrentInfo
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"Server", "Hash"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "Server":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("Server"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Server = data
+		case "Hash":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("Hash"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Hash = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalRecheckTorrentInfo unmarshals raw into the RecheckTorrentInfo input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalRecheckTorrentInfo(ctx context.Context, raw any) (RecheckTorrentInfo, error) {
+	var out RecheckTorrentInfo
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "RecheckTorrentInfo", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputRecheckTorrentsArgs(ctx context.Context, obj any) (RecheckTorrentsArgs, error) {
+	var it RecheckTorrentsArgs
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"Torrents"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "Torrents":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("Torrents"))
+			data, err := ec.unmarshalNRecheckTorrentInfo2ᚕᚖgithubᚗcomᚋkingsukhoiᚋqbitorrentᚑpanelᚋpkgᚋgqlGeneratedᚐRecheckTorrentInfo(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Torrents = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalRecheckTorrentsArgs unmarshals raw into the RecheckTorrentsArgs input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalRecheckTorrentsArgs(ctx context.Context, raw any) (RecheckTorrentsArgs, error) {
+	var out RecheckTorrentsArgs
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "RecheckTorrentsArgs", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputResumeTorrentInfo(ctx context.Context, obj any) (ResumeTorrentInfo, error) {
 	var it ResumeTorrentInfo
 	if obj == nil {
@@ -7501,6 +7721,13 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
+		case "recheckTorrents":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_recheckTorrents(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
 		case "addRssFeed":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_addRssFeed(ctx, field)
@@ -7686,6 +7913,39 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 			})
 			if out.Values[i] == graphql.Null {
 				atomic.AddUint32(&out.Invalids, 1)
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var recheckTorrentsResultsImplementors = []string{"RecheckTorrentsResults"}
+
+func (ec *executionContext) _RecheckTorrentsResults(ctx context.Context, sel ast.SelectionSet, obj *RecheckTorrentsResults) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, recheckTorrentsResultsImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("RecheckTorrentsResults")
+		case "Success":
+			out.Values[i] = ec._RecheckTorrentsResults_Success(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
 			}
 		default:
 			panic("unknown field " + strconv.Quote(field.Name))
@@ -8985,6 +9245,33 @@ func (ec *executionContext) marshalNPauseTorrentsResults2ᚖgithubᚗcomᚋkings
 	return ec._PauseTorrentsResults(ctx, sel, v)
 }
 
+func (ec *executionContext) unmarshalNRecheckTorrentInfo2ᚕᚖgithubᚗcomᚋkingsukhoiᚋqbitorrentᚑpanelᚋpkgᚋgqlGeneratedᚐRecheckTorrentInfo(ctx context.Context, v any) ([]*RecheckTorrentInfo, error) {
+	vSlice := graphql.CoerceList(v)
+	var err error
+	res := make([]*RecheckTorrentInfo, len(vSlice))
+	for i := range vSlice {
+		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
+		res[i], err = ec.unmarshalORecheckTorrentInfo2ᚖgithubᚗcomᚋkingsukhoiᚋqbitorrentᚑpanelᚋpkgᚋgqlGeneratedᚐRecheckTorrentInfo(ctx, vSlice[i])
+		if err != nil {
+			return nil, err
+		}
+	}
+	return res, nil
+}
+
+func (ec *executionContext) unmarshalNRecheckTorrentsArgs2githubᚗcomᚋkingsukhoiᚋqbitorrentᚑpanelᚋpkgᚋgqlGeneratedᚐRecheckTorrentsArgs(ctx context.Context, v any) (RecheckTorrentsArgs, error) {
+	res, err := ec.unmarshalInputRecheckTorrentsArgs(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNRecheckTorrentsResults2ᚖgithubᚗcomᚋkingsukhoiᚋqbitorrentᚑpanelᚋpkgᚋgqlGeneratedᚐRecheckTorrentsResults(ctx context.Context, sel ast.SelectionSet, v *RecheckTorrentsResults) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "RecheckTorrentsResults!")
+		return graphql.Null
+	}
+	return ec._RecheckTorrentsResults(ctx, sel, v)
+}
+
 func (ec *executionContext) unmarshalNResumeTorrentInfo2ᚕᚖgithubᚗcomᚋkingsukhoiᚋqbitorrentᚑpanelᚋpkgᚋgqlGeneratedᚐResumeTorrentInfo(ctx context.Context, v any) ([]*ResumeTorrentInfo, error) {
 	vSlice := graphql.CoerceList(v)
 	var err error
@@ -9465,6 +9752,14 @@ func (ec *executionContext) unmarshalOPauseTorrentInfo2ᚖgithubᚗcomᚋkingsuk
 		return nil, nil
 	}
 	res, err := ec.unmarshalInputPauseTorrentInfo(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalORecheckTorrentInfo2ᚖgithubᚗcomᚋkingsukhoiᚋqbitorrentᚑpanelᚋpkgᚋgqlGeneratedᚐRecheckTorrentInfo(ctx context.Context, v any) (*RecheckTorrentInfo, error) {
+	if v == nil {
+		return nil, nil
+	}
+	res, err := ec.unmarshalInputRecheckTorrentInfo(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
