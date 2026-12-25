@@ -1,0 +1,7 @@
+# Fourth e2e panel (:18092): only the stub Server (:18083). Switching the stub to
+# "refuse", "hang" or "forbidden" makes every Server of this panel unavailable.
+port: "18092"
+env: development
+endpoints:
+  - path: http://localhost:18083
+    apiKey: qbt_e2eTestKeyServerTwo000000000

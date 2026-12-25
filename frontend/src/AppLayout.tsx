@@ -102,7 +102,13 @@ export default function AppLayout() {
 						searchQuery={torrentsSearch.q ?? ""}
 						isDrawerOpen={isSidebarDrawerOpen}
 						onCloseDrawer={() => setIsSidebarDrawerOpen(false)}
-						view={isTorrents ? "torrents" : "rss"}
+						view={
+							isTorrents
+								? "torrents"
+								: location.pathname === "/server-settings"
+									? "server-settings"
+									: "rss"
+						}
 					/>
 					{/* Vertical resizer for sidebar — desktop only */}
 					<button

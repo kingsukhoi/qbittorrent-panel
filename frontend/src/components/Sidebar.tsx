@@ -7,6 +7,7 @@ import {
 	Radio,
 	Rss,
 	Server,
+	Settings,
 	Signal,
 	X,
 } from "lucide-react";
@@ -53,7 +54,7 @@ export default function Sidebar({
 	searchQuery: string;
 	isDrawerOpen?: boolean;
 	onCloseDrawer?: () => void;
-	view: "torrents" | "rss";
+	view: "torrents" | "rss" | "server-settings";
 }) {
 	const {
 		category: selectedCategory,
@@ -225,6 +226,15 @@ export default function Sidebar({
 				>
 					<Rss size={16} className="flex-shrink-0" />
 					<span className="truncate">RSS</span>
+				</Link>
+				<Link
+					to="/server-settings"
+					className={navItemClass}
+					resetScroll={false}
+					onClick={() => closeOnSelect?.()}
+				>
+					<Settings size={16} className="flex-shrink-0" />
+					<span className="truncate">Server settings</span>
 				</Link>
 			</nav>
 			{view === "torrents" && torrentFilters(closeOnSelect)}

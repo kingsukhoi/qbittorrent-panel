@@ -10,6 +10,7 @@ import {
 import AppLayout from "./AppLayout";
 import { queryClient } from "./lib/queryClient";
 import RssPage from "./pages/RssPage";
+import ServerSettingsPage from "./pages/ServerSettingsPage";
 import TorrentsPage from "./pages/TorrentsPage";
 
 export interface TorrentsSearch {
@@ -85,8 +86,19 @@ const rssRoute = createRoute({
 	component: RssPage,
 });
 
+const serverSettingsRoute = createRoute({
+	getParentRoute: () => layoutRoute,
+	path: "/server-settings",
+	component: ServerSettingsPage,
+});
+
 const routeTree = rootRoute.addChildren([
-	layoutRoute.addChildren([indexRoute, torrentsRoute, rssRoute]),
+	layoutRoute.addChildren([
+		indexRoute,
+		torrentsRoute,
+		rssRoute,
+		serverSettingsRoute,
+	]),
 ]);
 
 export const router = createRouter({

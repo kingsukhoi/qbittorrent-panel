@@ -15,7 +15,7 @@ import (
 
 // AddRssFeed is the resolver for the addRssFeed field.
 func (r *mutationResolver) AddRssFeed(ctx context.Context, server string, url string, path *string) (bool, error) {
-	client, err := rssClient(server)
+	client, err := serverClient(server)
 	if err != nil {
 		return false, err
 	}
@@ -31,7 +31,7 @@ func (r *mutationResolver) AddRssFeed(ctx context.Context, server string, url st
 
 // RemoveRssFeed is the resolver for the removeRssFeed field.
 func (r *mutationResolver) RemoveRssFeed(ctx context.Context, server string, path string) (bool, error) {
-	client, err := rssClient(server)
+	client, err := serverClient(server)
 	if err != nil {
 		return false, err
 	}
@@ -43,7 +43,7 @@ func (r *mutationResolver) RemoveRssFeed(ctx context.Context, server string, pat
 
 // RefreshRssFeed is the resolver for the refreshRssFeed field.
 func (r *mutationResolver) RefreshRssFeed(ctx context.Context, server string, path string) (bool, error) {
-	client, err := rssClient(server)
+	client, err := serverClient(server)
 	if err != nil {
 		return false, err
 	}
@@ -55,7 +55,7 @@ func (r *mutationResolver) RefreshRssFeed(ctx context.Context, server string, pa
 
 // MarkRssRead is the resolver for the markRssRead field.
 func (r *mutationResolver) MarkRssRead(ctx context.Context, server string, path string, articleID *string) (bool, error) {
-	client, err := rssClient(server)
+	client, err := serverClient(server)
 	if err != nil {
 		return false, err
 	}
@@ -71,7 +71,7 @@ func (r *mutationResolver) MarkRssRead(ctx context.Context, server string, path 
 
 // SetRssRule is the resolver for the setRssRule field.
 func (r *mutationResolver) SetRssRule(ctx context.Context, server string, name string, rule gqlGenerated.RssRuleInput) (bool, error) {
-	client, err := rssClient(server)
+	client, err := serverClient(server)
 	if err != nil {
 		return false, err
 	}
@@ -97,7 +97,7 @@ func (r *mutationResolver) SetRssRule(ctx context.Context, server string, name s
 
 // RemoveRssRule is the resolver for the removeRssRule field.
 func (r *mutationResolver) RemoveRssRule(ctx context.Context, server string, name string) (bool, error) {
-	client, err := rssClient(server)
+	client, err := serverClient(server)
 	if err != nil {
 		return false, err
 	}
@@ -109,7 +109,7 @@ func (r *mutationResolver) RemoveRssRule(ctx context.Context, server string, nam
 
 // SetRssSettings is the resolver for the setRssSettings field.
 func (r *mutationResolver) SetRssSettings(ctx context.Context, server string, processingEnabled *bool, autoDownloadingEnabled *bool, refreshIntervalMinutes *int) (bool, error) {
-	client, err := rssClient(server)
+	client, err := serverClient(server)
 	if err != nil {
 		return false, err
 	}
@@ -121,7 +121,7 @@ func (r *mutationResolver) SetRssSettings(ctx context.Context, server string, pr
 
 // RssFeeds is the resolver for the RssFeeds field.
 func (r *queryResolver) RssFeeds(ctx context.Context, servers []string) ([]gqlGenerated.RssFeed, error) {
-	clients, err := rssClients(servers)
+	clients, err := serverClients(servers)
 	if err != nil {
 		return nil, err
 	}
@@ -163,7 +163,7 @@ func (r *queryResolver) RssFeeds(ctx context.Context, servers []string) ([]gqlGe
 
 // RssRules is the resolver for the RssRules field.
 func (r *queryResolver) RssRules(ctx context.Context, servers []string) ([]gqlGenerated.RssRule, error) {
-	clients, err := rssClients(servers)
+	clients, err := serverClients(servers)
 	if err != nil {
 		return nil, err
 	}
@@ -198,7 +198,7 @@ func (r *queryResolver) RssRules(ctx context.Context, servers []string) ([]gqlGe
 
 // RssMatchingArticles is the resolver for the RssMatchingArticles field.
 func (r *queryResolver) RssMatchingArticles(ctx context.Context, server string, ruleName string) ([]gqlGenerated.RssMatch, error) {
-	client, err := rssClient(server)
+	client, err := serverClient(server)
 	if err != nil {
 		return nil, err
 	}
@@ -220,7 +220,7 @@ func (r *queryResolver) RssMatchingArticles(ctx context.Context, server string, 
 
 // RssSettings is the resolver for the RssSettings field.
 func (r *queryResolver) RssSettings(ctx context.Context, servers []string) ([]gqlGenerated.RssSettings, error) {
-	clients, err := rssClients(servers)
+	clients, err := serverClients(servers)
 	if err != nil {
 		return nil, err
 	}

@@ -442,3 +442,60 @@ func (c *Client) GetVersion(ctx context.Context) (string, error) {
 	body, _ := io.ReadAll(resp.Body)
 	return string(body), nil
 }
+
+// get sends an authorized GET to apiPath and returns the body of a 200 answer.
+func (c *Client) get(ctx context.Context, apiPath string, query url.Values) ([]byte, error) {
+	path := c.BasePath.JoinPath(apiPath)
+	if query != nil {
+		path.RawQuery = query.Encode()
+	}
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, path.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+	c.attachAuthHeader(req)
+
+	resp, err := httpClient.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("%s: %d %s", apiPath, resp.StatusCode, strings.TrimSpace(string(body)))
+	}
+	return body, nil
+}
+
+// post sends an authorized form POST to apiPath and fails unless qBittorrent answers 200.
+func (c *Client) post(ctx context.Context, apiPath string, data url.Values) error {
+	path := c.BasePath.JoinPath(apiPath)
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, path.String(), strings.NewReader(data.Encode()))
+	if err != nil {
+		return err
+	}
+	c.attachAuthHeader(req)
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8")
+
+	resp, err := httpClient.Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		body, _ := io.ReadAll(resp.Body)
+		msg := strings.TrimSpace(string(body))
+		if msg == "" {
+			msg = resp.Status
+		}
+		return fmt.Errorf("%s: %s", apiPath, msg)
+	}
+	return nil
+}

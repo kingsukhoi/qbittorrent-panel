@@ -5,9 +5,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
-	"io"
-	"net/http"
 	"net/url"
 	"sort"
 	"strings"
@@ -69,64 +66,9 @@ type RssPrefs struct {
 	RefreshIntervalMinutes int  `json:"rss_refresh_interval"`
 }
 
-func (c *Client) rssGet(ctx context.Context, apiPath string, query url.Values) ([]byte, error) {
-	path := c.BasePath.JoinPath(apiPath)
-	if query != nil {
-		path.RawQuery = query.Encode()
-	}
-
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, path.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-	c.attachAuthHeader(req)
-
-	resp, err := httpClient.Do(req)
-	if err != nil {
-		return nil, err
-	}
-	defer resp.Body.Close()
-
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("%s: %d %s", apiPath, resp.StatusCode, strings.TrimSpace(string(body)))
-	}
-	return body, nil
-}
-
-func (c *Client) rssPost(ctx context.Context, apiPath string, data url.Values) error {
-	path := c.BasePath.JoinPath(apiPath)
-
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, path.String(), strings.NewReader(data.Encode()))
-	if err != nil {
-		return err
-	}
-	c.attachAuthHeader(req)
-	req.Header.Set("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8")
-
-	resp, err := httpClient.Do(req)
-	if err != nil {
-		return err
-	}
-	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		body, _ := io.ReadAll(resp.Body)
-		msg := strings.TrimSpace(string(body))
-		if msg == "" {
-			msg = resp.Status
-		}
-		return fmt.Errorf("%s: %s", apiPath, msg)
-	}
-	return nil
-}
-
 // GetRssFeeds returns every feed (flattened out of folders), including articles.
 func (c *Client) GetRssFeeds(ctx context.Context) ([]RssFeed, error) {
-	body, err := c.rssGet(ctx, "/api/v2/rss/items", url.Values{"withData": {"true"}})
+	body, err := c.get(ctx, "/api/v2/rss/items", url.Values{"withData": {"true"}})
 	if err != nil {
 		return nil, err
 	}
@@ -188,17 +130,17 @@ func (c *Client) AddRssFeed(ctx context.Context, feedUrl string, path string) er
 	if path != "" {
 		data.Set("path", path)
 	}
-	return c.rssPost(ctx, "/api/v2/rss/addFeed", data)
+	return c.post(ctx, "/api/v2/rss/addFeed", data)
 }
 
 // RemoveRssItem removes a feed or folder.
 func (c *Client) RemoveRssItem(ctx context.Context, path string) error {
-	return c.rssPost(ctx, "/api/v2/rss/removeItem", url.Values{"path": {path}})
+	return c.post(ctx, "/api/v2/rss/removeItem", url.Values{"path": {path}})
 }
 
 // RefreshRssItem triggers a refresh of a feed or folder.
 func (c *Client) RefreshRssItem(ctx context.Context, itemPath string) error {
-	return c.rssPost(ctx, "/api/v2/rss/refreshItem", url.Values{"itemPath": {itemPath}})
+	return c.post(ctx, "/api/v2/rss/refreshItem", url.Values{"itemPath": {itemPath}})
 }
 
 // MarkRssAsRead marks one article (articleId set) or the whole feed (articleId empty) as read.
@@ -208,11 +150,11 @@ func (c *Client) MarkRssAsRead(ctx context.Context, itemPath string, articleId s
 	if articleId != "" {
 		data.Set("articleId", articleId)
 	}
-	return c.rssPost(ctx, "/api/v2/rss/markAsRead", data)
+	return c.post(ctx, "/api/v2/rss/markAsRead", data)
 }
 
 func (c *Client) getRawRssRules(ctx context.Context) (map[string]map[string]json.RawMessage, error) {
-	body, err := c.rssGet(ctx, "/api/v2/rss/rules", nil)
+	body, err := c.get(ctx, "/api/v2/rss/rules", nil)
 	if err != nil {
 		return nil, err
 	}
@@ -333,17 +275,17 @@ func (c *Client) SetRssRule(ctx context.Context, rule RssRule) error {
 	data := url.Values{}
 	data.Set("ruleName", rule.Name)
 	data.Set("ruleDef", strings.TrimSpace(buf.String()))
-	return c.rssPost(ctx, "/api/v2/rss/setRule", data)
+	return c.post(ctx, "/api/v2/rss/setRule", data)
 }
 
 // RemoveRssRule deletes a rule.
 func (c *Client) RemoveRssRule(ctx context.Context, name string) error {
-	return c.rssPost(ctx, "/api/v2/rss/removeRule", url.Values{"ruleName": {name}})
+	return c.post(ctx, "/api/v2/rss/removeRule", url.Values{"ruleName": {name}})
 }
 
 // GetRssMatchingArticles returns feed name -> matching article titles for a rule.
 func (c *Client) GetRssMatchingArticles(ctx context.Context, ruleName string) (map[string][]string, error) {
-	body, err := c.rssGet(ctx, "/api/v2/rss/matchingArticles", url.Values{"ruleName": {ruleName}})
+	body, err := c.get(ctx, "/api/v2/rss/matchingArticles", url.Values{"ruleName": {ruleName}})
 	if err != nil {
 		return nil, err
 	}
@@ -356,7 +298,7 @@ func (c *Client) GetRssMatchingArticles(ctx context.Context, ruleName string) (m
 
 // GetRssPrefs reads the RSS-related application preferences.
 func (c *Client) GetRssPrefs(ctx context.Context) (*RssPrefs, error) {
-	body, err := c.rssGet(ctx, "/api/v2/app/preferences", nil)
+	body, err := c.get(ctx, "/api/v2/app/preferences", nil)
 	if err != nil {
 		return nil, err
 	}
@@ -390,5 +332,5 @@ func (c *Client) SetRssPrefs(ctx context.Context, processing *bool, autoDownload
 	if err != nil {
 		return err
 	}
-	return c.rssPost(ctx, "/api/v2/app/setPreferences", url.Values{"json": {string(encoded)}})
+	return c.post(ctx, "/api/v2/app/setPreferences", url.Values{"json": {string(encoded)}})
 }

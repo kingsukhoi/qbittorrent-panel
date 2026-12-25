@@ -25,6 +25,17 @@ export const UNAVAILABLE_SERVER_URL = "http://localhost:18089";
  * Server, and no closed-port Server.
  */
 export const STUB_PANEL_URL = "http://localhost:18090";
+/**
+ * The third panel (e2e/panel.three.yaml): SERVER_ONE, SERVER_TWO and the stub
+ * Server, all working. The stub forwards to SERVER_TWO, so it reports
+ * SERVER_TWO's settings: three columns where SERVER_TWO and the stub agree.
+ */
+export const THREE_SERVER_PANEL_URL = "http://localhost:18091";
+/**
+ * The fourth panel (e2e/panel.stubonly.yaml): only the stub Server. With the
+ * stub on "refuse", "hang" or "forbidden", every Server of it is unavailable.
+ */
+export const STUB_ONLY_PANEL_URL = "http://localhost:18092";
 /** The address the stub panel shows for the stub Server. */
 export const STUB_SERVER_URL = "http://localhost:18083";
 /**
@@ -39,9 +50,11 @@ export const STUB_BACKEND = SERVER_TWO;
  * - "refuse": connections are refused (unavailable)
  * - "hang": accepts requests and never answers (the panel gives up after 5 s)
  * - "files-error": works, except each torrent's file list request fails
+ * - "prefs-no-upnp": works, except its settings leave out "upnp" (not supported)
+ * - "forbidden": answers every request 403, like a rejected sign-in
  * Every test starts in "proxy" (support/test.ts resets it).
  */
-export type StubMode = "proxy" | "refuse" | "hang" | "files-error";
+export type StubMode = "proxy" | "refuse" | "hang" | "files-error" | "prefs-no-upnp" | "forbidden";
 
 export async function setStubMode(
 	request: APIRequestContext,
@@ -187,4 +200,62 @@ export async function removeAllTorrents(
 /** A name no other test or run uses, e.g. uniqueName("c1-one"). */
 export function uniqueName(prefix: string): string {
 	return `${prefix}-${randomBytes(4).toString("hex")}`;
+}
+
+/** Sets Server settings directly through qBittorrent's API, e.g. { max_uploads: 7 }. */
+export async function setServerSettings(
+	request: APIRequestContext,
+	server: TestServer,
+	settings: Record<string, boolean | number | string>,
+): Promise<void> {
+	const res = await request.post(`${server.url}/api/v2/app/setPreferences`, {
+		headers: auth(server),
+		form: { json: JSON.stringify(settings) },
+	});
+	if (!res.ok()) {
+		throw new Error(`Setting ${Object.keys(settings).join(", ")} on ${server.url} failed: ${res.status()}`);
+	}
+}
+
+/**
+ * qBittorrent 5.3.1's defaults for every shared Connection setting (all but the
+ * Server-specific ones). Set on both Servers, every Connection section but
+ * "Listening port" reads "all match": the containers pick different random
+ * listen ports.
+ */
+export const CONNECTION_DEFAULTS: Record<string, boolean | number | string> = {
+	bittorrent_protocol: 0,
+	upnp: true,
+	max_connec: 500,
+	max_connec_per_torrent: 100,
+	max_uploads: 20,
+	max_uploads_per_torrent: 4,
+	i2p_enabled: false,
+	i2p_mixed_mode: false,
+	i2p_pex_enabled: true,
+	proxy_type: "None",
+	proxy_ip: "",
+	proxy_port: 8080,
+	proxy_auth_enabled: false,
+	proxy_username: "",
+	proxy_password: "",
+	proxy_hostname_lookup: false,
+	proxy_bittorrent: true,
+	proxy_peer_connections: false,
+	proxy_rss: true,
+	proxy_misc: true,
+	ip_filter_enabled: false,
+	ip_filter_trackers: false,
+	banned_IPs: "",
+	// Server-specific, but equal on both fresh containers.
+	i2p_address: "127.0.0.1",
+	i2p_port: 7656,
+	ip_filter_path: "",
+};
+
+/** Puts both working Servers back on CONNECTION_DEFAULTS. Call it at the start of each Server settings test. */
+export async function resetConnectionSettings(request: APIRequestContext): Promise<void> {
+	for (const server of [SERVER_ONE, SERVER_TWO]) {
+		await setServerSettings(request, server, CONNECTION_DEFAULTS);
+	}
 }

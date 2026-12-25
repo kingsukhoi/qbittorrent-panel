@@ -1,0 +1,37 @@
+# One Server's Server settings (qBittorrent's WebUI Connection tab). Field names are qBittorrent's preference keys in
+# PascalCase. Every setting is nullable: null means the Server did not report it (not supported). The proxy password
+# is write-only and never read.
+type ServerSettings {
+    Server: String!
+    BittorrentProtocol: Int
+    ListenPort: Int
+    Upnp: Boolean
+    MaxConnec: Int
+    MaxConnecPerTorrent: Int
+    MaxUploads: Int
+    MaxUploadsPerTorrent: Int
+    I2pEnabled: Boolean
+    I2pAddress: String
+    I2pPort: Int
+    I2pMixedMode: Boolean
+    I2pPexEnabled: Boolean
+    ProxyType: String
+    ProxyIp: String
+    ProxyPort: Int
+    ProxyAuthEnabled: Boolean
+    ProxyUsername: String
+    ProxyHostnameLookup: Boolean
+    ProxyBittorrent: Boolean
+    ProxyPeerConnections: Boolean
+    ProxyRss: Boolean
+    ProxyMisc: Boolean
+    IpFilterEnabled: Boolean
+    IpFilterPath: String
+    IpFilterTrackers: Boolean
+    BannedIPs: String
+}
+
+extend type Query {
+    # One entry per available Server. Unavailable servers are partial errors (docs/adr/0001).
+    ServerSettings(servers: [String!]): [ServerSettings!]!
+}

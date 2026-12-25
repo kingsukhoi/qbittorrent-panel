@@ -7,15 +7,57 @@
 //   refuse       stop listening: connections are refused
 //   hang         accept requests and never answer
 //   files-error  forward, except /api/v2/torrents/files answers 500
+//   prefs-no-upnp  forward, except the "upnp" key is left out of
+//                  /api/v2/app/preferences (a setting the Server does not report)
+//   forbidden    answer every request 403, as qBittorrent does for a wrong API key
 import http from "node:http";
 
 const STUB_PORT = Number(process.env.STUB_PORT ?? 18083);
 const CONTROL_PORT = Number(process.env.CONTROL_PORT ?? 18084);
 const TARGET = new URL(process.env.STUB_TARGET ?? "http://localhost:18082");
-const MODES = new Set(["proxy", "refuse", "hang", "files-error"]);
+const MODES = new Set(["proxy", "refuse", "hang", "files-error", "prefs-no-upnp", "forbidden"]);
 
 let mode = "proxy";
 const hanging = new Set();
+
+/** Forwards a GET of the preferences and drops the "upnp" key from the answer. */
+function forwardPrefsWithoutUpnp(req, res) {
+	const upstream = http.request(
+		{
+			hostname: TARGET.hostname,
+			port: TARGET.port,
+			path: req.url,
+			method: req.method,
+			// Plain text, so the answer can be edited.
+			headers: { ...req.headers, host: TARGET.host, "accept-encoding": "identity" },
+		},
+		(up) => {
+			const chunks = [];
+			up.on("data", (c) => chunks.push(c));
+			up.on("end", () => {
+				let body = Buffer.concat(chunks).toString();
+				if (up.statusCode === 200) {
+					try {
+						const prefs = JSON.parse(body);
+						delete prefs.upnp;
+						body = JSON.stringify(prefs);
+					} catch (err) {
+						res.writeHead(502);
+						res.end(`stub: preferences not JSON: ${err}`);
+						return;
+					}
+				}
+				res.writeHead(up.statusCode ?? 502, { "content-type": "application/json" });
+				res.end(body);
+			});
+		},
+	);
+	upstream.on("error", (err) => {
+		res.writeHead(502);
+		res.end(String(err));
+	});
+	req.pipe(upstream);
+}
 
 function forward(req, res) {
 	const upstream = http.request(
@@ -47,6 +89,15 @@ const stub = http.createServer((req, res) => {
 	if (mode === "files-error" && req.url?.startsWith("/api/v2/torrents/files")) {
 		res.writeHead(500);
 		res.end("stub: files fail");
+		return;
+	}
+	if (mode === "forbidden") {
+		res.writeHead(403);
+		res.end("Forbidden");
+		return;
+	}
+	if (mode === "prefs-no-upnp" && req.url?.startsWith("/api/v2/app/preferences")) {
+		forwardPrefsWithoutUpnp(req, res);
 		return;
 	}
 	forward(req, res);

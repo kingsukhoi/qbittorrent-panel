@@ -140,6 +140,36 @@ type RssSettings struct {
 	RefreshIntervalMinutes int    `json:"RefreshIntervalMinutes"`
 }
 
+type ServerSettings struct {
+	Server               string  `json:"Server"`
+	BittorrentProtocol   *int    `json:"BittorrentProtocol,omitempty"`
+	ListenPort           *int    `json:"ListenPort,omitempty"`
+	Upnp                 *bool   `json:"Upnp,omitempty"`
+	MaxConnec            *int    `json:"MaxConnec,omitempty"`
+	MaxConnecPerTorrent  *int    `json:"MaxConnecPerTorrent,omitempty"`
+	MaxUploads           *int    `json:"MaxUploads,omitempty"`
+	MaxUploadsPerTorrent *int    `json:"MaxUploadsPerTorrent,omitempty"`
+	I2pEnabled           *bool   `json:"I2pEnabled,omitempty"`
+	I2pAddress           *string `json:"I2pAddress,omitempty"`
+	I2pPort              *int    `json:"I2pPort,omitempty"`
+	I2pMixedMode         *bool   `json:"I2pMixedMode,omitempty"`
+	I2pPexEnabled        *bool   `json:"I2pPexEnabled,omitempty"`
+	ProxyType            *string `json:"ProxyType,omitempty"`
+	ProxyIP              *string `json:"ProxyIp,omitempty"`
+	ProxyPort            *int    `json:"ProxyPort,omitempty"`
+	ProxyAuthEnabled     *bool   `json:"ProxyAuthEnabled,omitempty"`
+	ProxyUsername        *string `json:"ProxyUsername,omitempty"`
+	ProxyHostnameLookup  *bool   `json:"ProxyHostnameLookup,omitempty"`
+	ProxyBittorrent      *bool   `json:"ProxyBittorrent,omitempty"`
+	ProxyPeerConnections *bool   `json:"ProxyPeerConnections,omitempty"`
+	ProxyRss             *bool   `json:"ProxyRss,omitempty"`
+	ProxyMisc            *bool   `json:"ProxyMisc,omitempty"`
+	IPFilterEnabled      *bool   `json:"IpFilterEnabled,omitempty"`
+	IPFilterPath         *string `json:"IpFilterPath,omitempty"`
+	IPFilterTrackers     *bool   `json:"IpFilterTrackers,omitempty"`
+	BannedIPs            *string `json:"BannedIPs,omitempty"`
+}
+
 type SyncAPIResults struct {
 	Categories []Category `json:"Categories,omitempty"`
 	Torrents   []Torrent  `json:"Torrents,omitempty"`

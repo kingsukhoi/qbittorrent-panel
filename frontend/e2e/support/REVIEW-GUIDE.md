@@ -4,7 +4,7 @@
 
 - `frontend/e2e/support/test.ts`: import `test`, `action`, `verify`, `watchAppearance` from here. Its `test` is case-steps' `test` plus the stack lock and the stub reset. Never import from `case-steps.ts` directly.
 - `frontend/e2e/support/servers.ts`: the test Servers and the helpers that build preconditions through qBittorrent's API.
-- `frontend/e2e/support/panel.ts`: `TorrentsPage`, the page object of the Torrents page and its sidebar filters.
+- `frontend/e2e/support/panel.ts`: `TorrentsPage`, the page object of the Torrents page and its sidebar filters, and `ServerSettingsPage`, the page object of the Server settings page.
 
 ## The stack
 
@@ -22,7 +22,7 @@ Some cases need a Server whose behaviour the test changes. The stack also runs:
 - a second panel at `STUB_PANEL_URL` (http://localhost:18090). It manages `SERVER_ONE` and the stub Server `STUB_SERVER_URL` (http://localhost:18083), and no closed-port Server;
 - the stub Server, which forwards to `SERVER_TWO` (`STUB_BACKEND`). Seed its torrents on `STUB_BACKEND` with the usual helpers.
 
-Switch the stub with `setStubMode(request, mode)`: `"proxy"` (working), `"refuse"` (connection refused), `"hang"` (never answers; the panel gives up on it after 5 s per request), `"files-error"` (works, but each torrent's file list request fails). Every test starts in `"proxy"`. Open the stub panel with `new TorrentsPage(page, STUB_PANEL_URL)`.
+Switch the stub with `setStubMode(request, mode)`: `"proxy"` (working), `"refuse"` (connection refused), `"hang"` (never answers; the panel gives up on it after 5 s per request), `"files-error"` (works, but each torrent's file list request fails), `"prefs-no-upnp"` (works, but its Server settings leave out `upnp`, so the row "Use UPnP / NAT-PMP port forwarding from my router" reads "not supported" for the stub Server). Every test starts in `"proxy"`. Open the stub panel with `new TorrentsPage(page, STUB_PANEL_URL)`.
 
 ## Building preconditions
 
@@ -71,3 +71,43 @@ From `frontend/`, with the stack up: `pnpm exec playwright test e2e/specs/review
 - Before tapping inside a drawer or sheet, wait until it has finished sliding in: `sheets.expectDetailsOpen()` / `sheets.expectFiltersOpen()`. A tap during the slide can land on the dim area and close it (the slide is slower in Firefox).
 - Specs run in Firefox and Chromium (`playwright.config.ts` projects). `PHONE` turns on `isMobile` only in Chromium; Firefox has no such emulation.
 - The add category dialog lists only the servers that have torrents: seed one torrent on each server it should offer.
+
+## Server settings page
+
+Source: `frontend/src/pages/ServerSettingsPage.tsx` (page), `frontend/src/lib/serverSettings.ts` (field list, labels, sections, majority rule).
+
+### Preconditions
+
+- Call `resetConnectionSettings(request)` first in every Server settings test. It sets `CONNECTION_DEFAULTS` on both working Servers. Earlier tests may have left other values.
+- After the reset, every Connection section reads "all match" except "Listening port", which reads "1 differ": the containers pick different listen ports ("Port used for incoming connections" is Server-specific). To make that certain, set `listen_port` to 6881 and 6882 on the two Servers.
+- Then change what the case needs with `setServerSettings(request, server, { key: value })` (qBittorrent preference keys, e.g. `max_uploads`, `proxy_password`). Do this before `open()`; the page reads the settings once when it opens. qBittorrent stores a connection or upload limit of 0 or less as -1.
+- "not supported": `setStubMode(request, "prefs-no-upnp")`, then open `new ServerSettingsPage(page, STUB_PANEL_URL)`. Its columns are `SERVER_ONE` and `STUB_SERVER_URL`; the stub panel has no Unavailable server.
+
+### The page
+
+- `new ServerSettingsPage(page)` then `await settings.open()`: goes to `/torrents`, clicks "Server settings" in the sidebar's Views navigation, waits for the settings response and the `h1` "Server settings". `settings.navLink` is that link.
+- Sections, in order: "Listening port", "Connections limits", "I2P", "Proxy server", "IP filtering", under the heading "Connection". Each is a `<details>`: `settings.section(name)`; open when it has the `open` attribute (`toHaveAttribute("open")` / `not.toHaveAttribute("open")`). Click `settings.summary(name)` to open or close it. The summary text reads e.g. "Connections limits4 settings1 differ" or "…all match"; `settings.summaries` lists all of them.
+- Sections start open only when they have a difference. Role locators do not see the rows of a closed section: `row()`, `rowHeader()` and `cell()` find them only after `await settings.openSection(name)`, which opens the section if it is closed. Call it before reading rows of any section whose open state the case does not check.
+- Rows: `settings.row(label)` by the setting's label (see `CONNECTION_SETTINGS` in `lib/serverSettings.ts`); labels ending in ")" work.
+- Cells: `await settings.cell(label, serverUrl)` gives one Server's cell. Columns are sorted by URL: `SERVER_ONE`, `SERVER_TWO`, `UNAVAILABLE_SERVER_URL`. A highlighted cell's text ends in the hidden " (differs from majority)".
+- `settings.differsMarker(cell)` has count 1 for a highlighted cell, else 0. With two values on two Servers there is no majority, so both cells are highlighted.
+- Values: booleans read "On"/"Off", enums their label (e.g. "TCP and μTP"), limits of 0 or less "unlimited", an empty text "empty", a missing setting "not supported", the proxy password "hidden", every cell of the Unavailable server "—" plus hidden text "unavailable".
+- `settings.serverHeader(url)`: a Server's column header; the Unavailable server's says "unavailable" next to its URL. Each section's table has its own header row, so a header is only found while some section is open: with one available Server nothing differs and every section starts closed, so call `openSection("Listening port")` first.
+- `settings.serverSpecificMarker(label)`: the "server-specific" marker in a row's header. Server-specific rows: "Port used for incoming connections", I2P "Host" and "Port", "Filter path (.dat, .p2p, .p2b)".
+- Label ambiguity: the I2P and Proxy server sections both have rows "Host" and "Port". Scope them with `settings.section(name).getByRole("row", …)`.
+- `settings.differencesOnly`: the "Differences only" checkbox. Ticked, rows and sections without differences leave the DOM.
+- Sideways scrolling: `settings.scrollArea` (region "Server settings of every Server"); `settings.scrollAreaWidths()` returns its `[scrollWidth, clientWidth]`; `settings.pageScrollsSideways()` is true when the whole page can scroll sideways. At a 900 × 800 viewport the three-Server table is wider than its area.
+
+### More panels for Server settings cases
+
+- `THREE_SERVER_PANEL_URL` (http://localhost:18091): `SERVER_ONE`, `SERVER_TWO` and the stub Server, all working. The stub forwards to `SERVER_TWO`, so its settings always equal `SERVER_TWO`'s. Columns: 18081, 18082, 18083. Change `SERVER_ONE` to make it the odd one out. Open with `new ServerSettingsPage(page, THREE_SERVER_PANEL_URL)`.
+- `STUB_ONLY_PANEL_URL` (http://localhost:18092): only the stub Server. With `setStubMode(request, "refuse")` every Server is unavailable: the settings request fails as a whole and the page shows its load error (`page.getByRole("alert")`) instead of the table. `ServerSettingsPage.open()` still works (it waits for the response, whatever it holds).
+- Stub mode `"hang"`: the panel gives up on the stub after 5 s, so the page's response arrives after about 5 s. Stub mode `"forbidden"`: every request answers 403, like a wrong API key.
+
+### Torrents and the toolbar
+
+The toolbar (buttons titled "Add torrent", "Resume", "Pause" and the delete button) stays on every page. Select a torrent on the Torrents page by clicking its row (`new TorrentsPage(page).torrent(name)`), then go to Server settings with `settings.navLink.click()`. Read a torrent's state from qBittorrent's API (`GET <server>/api/v2/torrents/info`, header `Authorization: Bearer <apiKey>`): a stopped torrent has state "stoppedDL" or "stoppedUP".
+
+### Absence checks here
+
+The page fetches once on open. After `open()` (which waited for the response) and a positive check on a visible row or summary, absence assertions (`toHaveCount(0)`) are safe.

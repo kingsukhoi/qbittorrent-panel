@@ -2,7 +2,9 @@
 # Starts or stops the e2e stack: two fresh qBittorrent containers, the panel
 # (Go server on :18080 serving frontend/dist, e2e/panel.e2e.yaml), the
 # controllable stub Server (:18083, control :18084) and a second panel on
-# :18090 that uses it (e2e/panel.stub.yaml).
+# :18090 that uses it (e2e/panel.stub.yaml), a panel with three working Servers
+# on :18091 (e2e/panel.three.yaml) and a panel with only the stub on :18092
+# (e2e/panel.stubonly.yaml).
 #   stack.sh up    build, start containers, wait, start panel
 #   stack.sh down  stop panel and containers, delete all state
 set -euo pipefail
@@ -49,7 +51,7 @@ up() {
       -H "Authorization: Bearer ${API_KEYS[$svc]}"
   done
 
-  for port in 18080 18083 18084 18090; do
+  for port in 18080 18083 18084 18090 18091 18092; do
     if curl -s -o /dev/null "http://localhost:$port/"; then
       echo "Something already listens on :$port; stop it first." >&2
       return 1
@@ -63,17 +65,23 @@ up() {
   echo $! >> "$PIDS_FILE"
   CONFIG_FILE="$E2E_DIR/panel.stub.yaml" nohup "$RUN_DIR/panel" > "$RUN_DIR/panel-stub.log" 2>&1 &
   echo $! >> "$PIDS_FILE"
+  CONFIG_FILE="$E2E_DIR/panel.three.yaml" nohup "$RUN_DIR/panel" > "$RUN_DIR/panel-three.log" 2>&1 &
+  echo $! >> "$PIDS_FILE"
+  CONFIG_FILE="$E2E_DIR/panel.stubonly.yaml" nohup "$RUN_DIR/panel" > "$RUN_DIR/panel-stubonly.log" 2>&1 &
+  echo $! >> "$PIDS_FILE"
   cd - > /dev/null
   wait_for "http://localhost:18084/mode"
   wait_for "http://localhost:18080/"
   wait_for "http://localhost:18090/"
+  wait_for "http://localhost:18091/"
+  wait_for "http://localhost:18092/"
   while read -r pid; do
     if ! kill -0 "$pid" 2>/dev/null; then
       echo "A stack process exited; see $RUN_DIR/*.log" >&2
       return 1
     fi
   done < "$PIDS_FILE"
-  echo "e2e stack up: panel http://localhost:18080, stub panel http://localhost:18090"
+  echo "e2e stack up: panel http://localhost:18080, stub panel http://localhost:18090, three-Server panel http://localhost:18091, stub-only panel http://localhost:18092"
 }
 
 down() {

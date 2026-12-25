@@ -1,0 +1,12 @@
+# Third e2e panel (:18091): three working Servers, for the majority rule of the
+# Server settings page. The stub (:18083) forwards to the second container, so
+# it reports the same settings as http://localhost:18082 unless switched.
+port: "18091"
+env: development
+endpoints:
+  - path: http://localhost:18081
+    apiKey: qbt_e2eTestKeyServerOne000000000
+  - path: http://localhost:18082
+    apiKey: qbt_e2eTestKeyServerTwo000000000
+  - path: http://localhost:18083
+    apiKey: qbt_e2eTestKeyServerTwo000000000

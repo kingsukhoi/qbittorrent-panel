@@ -1,3 +1,5 @@
+import { CONNECTION_SETTINGS, graphqlField } from "./lib/serverSettings";
+
 export const GET_TORRENTS = `
     query GetTorrents($categories: [String!], $servers: [String!]) {
         Torrents(categories: $categories, servers: $servers) {
@@ -206,5 +208,18 @@ export const SET_RSS_SETTINGS = `
             autoDownloadingEnabled: $autoDownloadingEnabled
             refreshIntervalMinutes: $refreshIntervalMinutes
         )
+    }
+`;
+
+// Every Connection setting except the write-only proxy password, which the
+// server never sends.
+export const GET_SERVER_SETTINGS = `
+    query GetServerSettings($servers: [String!]) {
+        ServerSettings(servers: $servers) {
+            Server
+${CONNECTION_SETTINGS.filter((def) => def.kind.type !== "password")
+	.map((def) => `            ${graphqlField(def.key)}`)
+	.join("\n")}
+        }
     }
 `;
