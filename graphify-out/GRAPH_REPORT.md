@@ -6,12 +6,12 @@
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 6, .graphqls 5, .http 2)
 
 ## Summary
-- 1840 nodes · 5692 edges · 106 communities (83 shown, 23 thin omitted)
+- 1840 nodes · 5703 edges · 101 communities (77 shown, 24 thin omitted)
 - Extraction: 84% EXTRACTED · 16% INFERRED · 0% AMBIGUOUS · INFERRED: 919 edges (avg confidence: 0.85)
 - Token cost: 547,653 input · 289,117 output
 
 ## Graph Freshness
-- Built from commit: `11646276`
+- Built from commit: `187fb9ea`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,28 +24,25 @@
 - qBittorrent HTTP Client
 - graphqlServer Main & Imports
 - Rebase Workflow
-- App Layout & Routing
+- routes.tsx
 - react
 - RSS Feed & Confirm Modals
 - gqlgen Config
 - Container Build Workflow
 - Unavailable Servers Cases
 - Go HTTP Tests
-- Sidebar.tsx
+- TorrentTable.tsx
 - TorrentsPage.tsx
 - Biome Config
-- FetchFromEachServer
 - Frontend README
 - serverSettings.ts
 - Resolver
-- stub-server.mjs
-- vite.config.ts
+- package.json
 - TypeScript Config
 - Frontend Rules: Modals & Popovers
 - qbtPanel CLI Commands
 - E2E Docker Compose
 - ADR & Domain Docs
-- Issue tracker: Local Markdown
 - Root CLAUDE.md & Agent Skills
 - Phone Drawer & Firefox Support
 - E2E Review Guide
@@ -90,9 +87,7 @@
 - PWA Icon 512
 - Health Check
 - Go Module
-- vite.config.ts
 - QueryResolver
-- package.json
 - With three working Servers, only the odd Server out is highlighted
 - When every Server is unavailable, the page shows an error with a Retry button that recovers
 - Resume in the toolbar on the Server settings page does not start a torrent selected earlier
@@ -128,10 +123,10 @@
   frontend/AGENTS.original.md → frontend/src/lib/api.ts
 - `Rules` --references--> `getApiUrl()`  [INFERRED]
   frontend/AGENTS.md → frontend/src/lib/api.ts
-- `Adding a category through the add category dialog creates it on the chosen server` --references--> `E2E stack (two qBittorrent 5.3.1 + panel :18080, unavailable :18089)`  [INFERRED]
-  qa/manual/native-dialogs/m6-add-category-dialog.manual.md → frontend/e2e/support/REVIEW-GUIDE.md
-- `ADR-0001: Report unavailable servers with partial GraphQL errors` --conceptually_related_to--> `GraphQL schema`  [INFERRED]
-  docs/adr/0001-partial-graphql-errors-for-unavailable-servers.md → AGENTS.md
+- `On a phone choosing a category closes the filters drawer and filters the list` --references--> `Drawer.tsx (swipeable <dialog> drawer / bottom sheet)`  [INFERRED]
+  qa/manual/native-dialogs/m4-phone-filters-drawer-closes.manual.md → frontend/AGENTS.md
+- `On a phone choosing a category closes the filters drawer and filters the list` --references--> `Sidebar.tsx (category/server/tracker filter panel)`  [INFERRED]
+  qa/manual/native-dialogs/m4-phone-filters-drawer-closes.manual.md → frontend/AGENTS.md
 
 ## Import Cycles
 - None detected.
@@ -146,15 +141,11 @@
 - **Unavailable server handling across backend, client and e2e** — glossary_unavailable_server, docs_adr_0001_partial_graphql_errors_for_unavailable_servers_adr, docs_adr_0001_partial_graphql_errors_for_unavailable_servers_partial_result, frontend_agents_graphqlclient, frontend_e2e_support_review_guide_stub_panel [INFERRED 0.85]
 - **UI signals naming an unavailable server** — qa_manual_unavailable_servers_c2_servers_filter_names_unavailable_server_manual_servers_filter_unavailable_warning, qa_manual_unavailable_servers_c3_servers_list_marks_unavailable_server_manual_servers_list_unavailable_marker, qa_manual_unavailable_servers_c4_choosing_unavailable_server_manual_torrent_list_unavailable_message [INFERRED 0.85]
 
-## Communities (106 total, 23 thin omitted)
+## Communities (101 total, 24 thin omitted)
 
 ### Community 0 - "E2E Review Specs (Unavailable Servers)"
 Cohesion: 0.07
 Nodes (47): watchWorkingTorrents(), LIMIT_ROWS, proxyPortCell(), action(), capture(), run(), StuckStep, test (+39 more)
-
-### Community 4 - "exec.go"
-Cohesion: 0.07
-Nodes (14): DirectiveRoot, File, Mutation, Query, ResolverRoot, RssArticle, RssFeed, Torrent (+6 more)
 
 ### Community 5 - "gqlgen.yml"
 Cohesion: 0.06
@@ -165,8 +156,8 @@ Cohesion: 0.29
 Nodes (3): SyncAPIResults, TorrentSyncAPIArgs, UnmarshalTorrentSyncApiArgs()
 
 ### Community 8 - "RSS Rule Editor"
-Cohesion: 0.09
-Nodes (31): ConfirmDialog(), ConfirmDialogProps, emptyRule, RssRuleEditor(), handleTest(), RssRuleEditorProps, toInput(), useCategories() (+23 more)
+Cohesion: 0.10
+Nodes (28): emptyRule, RssRuleEditor(), handleTest(), RssRuleEditorProps, toInput(), useRemoveRssRule(), useRssMatchingArticles(), useSetRssRule() (+20 more)
 
 ### Community 9 - "qBittorrent HTTP Client"
 Cohesion: 0.07
@@ -176,17 +167,17 @@ Nodes (11): flattenRssItems(), Client, ClientRegistry, RssArticle, RssFeed, RssP
 Cohesion: 0.05
 Nodes (37): cancel-in-progress, group, REPO, jobs, rebase, name, on, push (+29 more)
 
-### Community 12 - "App Layout & Routing"
-Cohesion: 0.11
-Nodes (17): @tanstack/react-query@^5.108.4, @tanstack/react-router@^1.170.46, queryClient, rootElement, indexRoute, layoutRoute, optionalString(), rootRoute (+9 more)
+### Community 12 - "routes.tsx"
+Cohesion: 0.07
+Nodes (34): @tanstack/react-query@^5.108.7, AppLayout(), Drawer(), requestClose(), DrawerProps, isAtClosedStop(), scrollToClosed(), scrollToOpen() (+26 more)
 
 ### Community 13 - "react"
 Cohesion: 0.20
 Nodes (6): main(), mountFrontend(), NewEchoHandler(), pathExist(), requestLogger(), NewGraphqlHandler()
 
 ### Community 14 - "RSS Feed & Confirm Modals"
-Cohesion: 0.12
-Nodes (20): AddRssFeedModal(), AddRssFeedModalProps, InitialLoadStatus(), InitialLoadStatusProps, FeedRow(), formatDate(), RssPanel(), Tab (+12 more)
+Cohesion: 0.11
+Nodes (29): AddRssFeedModal(), AddRssFeedModalProps, FeedRow(), formatDate(), RssPanel(), Tab, useAddRssFeed(), useMarkRssRead() (+21 more)
 
 ### Community 15 - "gqlgen Config"
 Cohesion: 0.06
@@ -204,41 +195,33 @@ Nodes (27): Manual case: Torrents of a working server show while another server 
 Cohesion: 0.16
 Nodes (20): ReportUnavailableServers(), failingServer(), fakeServer(), gqlContext(), hangingServer(), healthyServer(), TestCollectCategories_CountsServersWithNoCategories(), TestCollectCategories_SkipsUnavailableServer() (+12 more)
 
-### Community 19 - "Sidebar.tsx"
-Cohesion: 0.15
-Nodes (17): ProgressBar(), ProgressBarProps, columnHelper, columns, defaultSorting, features, formatBytes(), formatDate() (+9 more)
+### Community 19 - "TorrentTable.tsx"
+Cohesion: 0.08
+Nodes (38): DetailsPanel(), handleTabKeyDown(), panelId(), renderTabBar(), renderTabContent(), tabClass(), tabId(), formatBytes() (+30 more)
 
 ### Community 20 - "TorrentsPage.tsx"
-Cohesion: 0.08
-Nodes (24): GraphQL schema, Key files, Dev workflow, GraphQL schema, Key files, qbittorrent-panel — Frontend, Rules, Stack (+16 more)
+Cohesion: 0.09
+Nodes (21): GraphQL schema, Key files, Dev workflow, GraphQL schema, Key files, qbittorrent-panel — Frontend, Rules, Stack (+13 more)
 
 ### Community 21 - "Biome Config"
 Cohesion: 0.08
 Nodes (23): source, assist, actions, files, ignoreUnknown, includes, formatter, enabled (+15 more)
-
-### Community 22 - "FetchFromEachServer"
-Cohesion: 0.16
-Nodes (19): CreateCategoryArgs, DeleteArgs, MutationArgs, TorrentRef, ADD_RSS_FEED, CREATE_CATEGORY, DELETE_TORRENTS, GET_RSS_FEEDS (+11 more)
 
 ### Community 24 - "Frontend README"
 Cohesion: 0.09
 Nodes (22): Adding A Route, Adding Links, Biome Linting And Formatting, Building For Production, Data Fetching, Demo files, Demo Files Convention, Getting Started (+14 more)
 
 ### Community 25 - "serverSettings.ts"
-Cohesion: 0.11
-Nodes (24): ServerSettingsEntry, useServerSettings(), unavailableServers(), buildRow(), buildSections(), Cell, CONNECTION_SETTINGS, formatValue() (+16 more)
+Cohesion: 0.12
+Nodes (23): ServerSettingsEntry, useServerSettings(), buildRow(), buildSections(), Cell, CONNECTION_SETTINGS, formatValue(), graphqlField() (+15 more)
 
 ### Community 26 - "Resolver"
 Cohesion: 0.12
 Nodes (15): schedule, default-days, semver-major-days, semver-minor-days, semver-patch-days, multi-ecosystem-groups, all-deps, interval (+7 more)
 
-### Community 27 - "stub-server.mjs"
-Cohesion: 0.11
-Nodes (18): dependencies, @headlessui/react@^2.2.10, linkify-react@^4.4.0, linkifyjs@^4.4.0, lucide-react@^1.87.0, react@^19.3.1, react-dom@^19.3.1, tailwindcss@^4.3.5 (+10 more)
-
-### Community 29 - "vite.config.ts"
-Cohesion: 0.15
-Nodes (20): DetailsPanel(), handleTabKeyDown(), panelId(), renderTabBar(), renderTabContent(), tabClass(), tabId(), formatBytes() (+12 more)
+### Community 27 - "package.json"
+Cohesion: 0.05
+Nodes (57): dependencies, @headlessui/react@^2.2.10, linkify-react@^4.4.0, linkifyjs@^4.4.0, lucide-react@^1.91.0, react@^19.3.1, react-dom@^19.3.1, tailwindcss@^4.3.5 (+49 more)
 
 ### Community 30 - "TypeScript Config"
 Cohesion: 0.11
@@ -259,10 +242,6 @@ Nodes (16): QBT_LEGAL_NOTICE, QBT_WEBUI_PORT, name, environment, image, ports, t
 ### Community 36 - "ADR & Domain Docs"
 Cohesion: 0.13
 Nodes (13): GraphQL schema, Partial result (data + errors with extensions.server), Sequential server fetch with 5s timeout each, Before exploring, read these, Domain Docs, File structure, Flag ADR conflicts, Use the glossary's vocabulary (+5 more)
-
-### Community 37 - "Issue tracker: Local Markdown"
-Cohesion: 0.12
-Nodes (16): devDependencies, @biomejs/biome@2.6.10, jsdom@^31.0.1, @playwright/test@^1.66.0, @testing-library/dom@^10.4.2, @types/node@^26.6.11, @types/react@^19.3.3, @types/react-dom@^19.3.0 (+8 more)
 
 ### Community 38 - "Root CLAUDE.md & Agent Skills"
 Cohesion: 0.14
@@ -313,8 +292,8 @@ Cohesion: 0.48
 Nodes (6): API_KEYS, down(), PORTS, stack.sh script, up(), wait_for()
 
 ### Community 52 - "react"
-Cohesion: 0.08
-Nodes (34): AppLayout(), CreateCategoryModal(), CreateCategoryModalProps, DeleteConfirmModal(), handleClose(), handleConfirm(), DeleteConfirmModalProps, FilterCombobox() (+26 more)
+Cohesion: 0.07
+Nodes (32): ConfirmDialog(), ConfirmDialogProps, CreateCategoryModal(), CreateCategoryModalProps, DeleteConfirmModal(), handleClose(), handleConfirm(), DeleteConfirmModalProps (+24 more)
 
 ### Community 53 - "context.Context"
 Cohesion: 0.07
@@ -412,17 +391,9 @@ Nodes (3): PWA / App Icon (192px), React (library brand), React Logo (logo192.pn
 Cohesion: 0.67
 Nodes (3): PWA / Web App Manifest Icon, React (framework), React Logo (512px)
 
-### Community 86 - "vite.config.ts"
-Cohesion: 0.15
-Nodes (10): @tailwindcss/vite@^4.3.5, @rolldown/plugin-babel@^0.3.2, @tanstack/devtools-vite@^0.8.7, vite@^8.4.1, @vitejs/plugin-react@^6.3.1, @rolldown/plugin-babel, @tailwindcss/vite, @tanstack/devtools-vite (+2 more)
-
 ### Community 87 - "QueryResolver"
-Cohesion: 0.08
-Nodes (16): Category, QueryResolver, RssMatch, RssRule, RssSettings, ServerSettings, queryResolver, ServerFailure (+8 more)
-
-### Community 89 - "package.json"
-Cohesion: 0.15
-Nodes (12): babel-plugin-react-compiler@^1.0.0, @testing-library/react@^16.3.3, typescript@^7.0.2, engines, node, name, packageManager, private (+4 more)
+Cohesion: 0.05
+Nodes (28): Category, File, Mutation, Query, QueryResolver, ResolverRoot, RssArticle, RssFeed (+20 more)
 
 ### Community 90 - "With three working Servers, only the odd Server out is highlighted"
 Cohesion: 0.50
@@ -489,19 +460,19 @@ Nodes (3): A narrow window scrolls the table sideways inside its area and never 
 ## Knowledge Gaps
 - **35 isolated node(s):** `API_KEYS`, `PORTS`, `github.com/kingsukhoi/qbitorrent-panel`, `Working torrents listed within 10 seconds despite hanging server`, `Live warning clear and torrent reappearance on server recovery` (+30 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 505 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **23 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `executionContext` connect `executionContext` to `._RssMatch`, `github.com/99designs/gqlgen/graphql.CollectedField`, `useRss.ts`, `.unmarshalNString2string`, `exec.go`, `gqlgen.yml`, `Agent skills`, `Introspection Schema & Types`, `SyncAPIResults`, `Executable Schema`, `github.com/kingsukhoi/qbitorrent-panel`, `.___Directive`, `context.Context`, `GraphQL File Type`, `._RssSettings`, `github.com/99designs/gqlgen/graphql.Marshaler`, `.fieldContext_Mutation_deleteTorrents`, `.fieldContext_Query_TorrentsSyncApi`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+- **Why does `executionContext` connect `executionContext` to `github.com/99designs/gqlgen/graphql.CollectedField`, `useRss.ts`, `.unmarshalNString2string`, `exec.go`, `gqlgen.yml`, `SyncAPIResults`, `Introspection Schema & Types`, `GraphQL File Type`, `github.com/99designs/gqlgen/graphql.Marshaler`, `._RssMatch`, `Agent skills`, `Executable Schema`, `context.Context`, `github.com/kingsukhoi/qbitorrent-panel`, `.___Directive`, `QueryResolver`, `._RssSettings`, `.fieldContext_Mutation_deleteTorrents`, `.fieldContext_Query_TorrentsSyncApi`?**
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **What connects `API_KEYS`, `PORTS`, `github.com/kingsukhoi/qbitorrent-panel` to the rest of the system?**
   _35 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `E2E Review Specs (Unavailable Servers)` be split into smaller, more focused modules?**
   _Cohesion score 0.07263474439046957 - nodes in this community are weakly interconnected._
-- **Why does `@playwright/test` connect `E2E Review Specs (Unavailable Servers)` to `package.json`, `Issue tracker: Local Markdown`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Why does `@playwright/test` connect `E2E Review Specs (Unavailable Servers)` to `package.json`?**
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Should `github.com/99designs/gqlgen/graphql.CollectedField` be split into smaller, more focused modules?**
   _Cohesion score 0.0566880217433508 - nodes in this community are weakly interconnected._
 
