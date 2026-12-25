@@ -27,7 +27,7 @@ test("rechecks the selected torrents on every Server after confirming", async ({
 	await expect(torrents.torrent(two)).toBeVisible();
 
 	await page.getByRole("checkbox", { name: "Select all torrents" }).check();
-	await page.getByRole("button", { name: "Recheck" }).click();
+	await page.getByRole("button", { name: "Recheck", exact: true }).click();
 
 	const dialog = page.getByRole("dialog", { name: "Recheck 2 torrents?" });
 	await expect(dialog).toBeVisible();
@@ -39,7 +39,7 @@ test("rechecks the selected torrents on every Server after confirming", async ({
 			r.url().endsWith("/query") &&
 			(r.request().postData() ?? "").includes("RecheckTorrents"),
 	);
-	await dialog.getByRole("button", { name: "Recheck" }).click();
+	await dialog.getByRole("button", { name: "Recheck", exact: true }).click();
 	const body = await (await rechecked).json();
 	expect(body.errors).toBeUndefined();
 	expect(body.data.recheckTorrents.Success).toBe(true);
@@ -67,7 +67,7 @@ test("cancelling the recheck dialog sends nothing", async ({
 	});
 
 	await page.getByRole("checkbox", { name: "Select all torrents" }).check();
-	await page.getByRole("button", { name: "Recheck" }).click();
+	await page.getByRole("button", { name: "Recheck", exact: true }).click();
 	const dialog = page.getByRole("dialog", { name: "Recheck 1 torrent?" });
 	await dialog.getByRole("button", { name: "Cancel" }).click();
 
