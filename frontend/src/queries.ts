@@ -92,6 +92,14 @@ export const DELETE_TORRENTS = `
     }
 `;
 
+export const RECHECK_TORRENTS = `
+    mutation RecheckTorrents($args: RecheckTorrentsArgs!) {
+        recheckTorrents(args: $args) {
+            Success
+        }
+    }
+`;
+
 export const GET_RSS_FEEDS = `
     query GetRssFeeds($servers: [String!]) {
         RssFeeds(servers: $servers) {

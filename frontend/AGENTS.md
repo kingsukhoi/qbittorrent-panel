@@ -40,7 +40,7 @@ src/
   lib/queryClient.ts           — TanStack Query client (staleTime: 0, retry: 1)
   hooks/useTorrents.ts         — polls every 2s
   hooks/useCategories.ts       — polls every 5s
-  hooks/useTorrentMutations.ts — pause / resume / createCategory mutations
+  hooks/useTorrentMutations.ts — pause / resume / recheck / delete / createCategory mutations
   queries.ts                   — all GraphQL query/mutation strings
   components/
     Toolbar.tsx                — top bar; plus button dropdown (add torrent / add category)

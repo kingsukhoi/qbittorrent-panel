@@ -16,6 +16,10 @@ _Avoid_: Pending change, staged value
 The period after a page load, before the panel has first received the data the current route needs to show.
 _Avoid_: First startup, boot, splash
 
+**Recheck**:
+Making a **Server** re-verify a torrent's downloaded data against the torrent's piece hashes.
+_Avoid_: Force recheck, rehash, verify
+
 **Reported value**:
 The value a **Server** gives for a **Server setting** when its settings are read. The panel always shows this, never the value it last sent.
 _Avoid_: Current value, actual value

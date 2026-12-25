@@ -3,6 +3,7 @@ import {
 	Pause,
 	Play,
 	Plus,
+	RefreshCw,
 	RotateCcw,
 	Search,
 	Trash2,
@@ -15,6 +16,7 @@ import {
 
 const UploadTorrentModal = lazy(() => import("./UploadTorrentModal"));
 const DeleteConfirmModal = lazy(() => import("./DeleteConfirmModal"));
+const RecheckConfirmModal = lazy(() => import("./RecheckConfirmModal"));
 
 const SEARCH_DEBOUNCE_MS = 250;
 
@@ -35,6 +37,7 @@ export default function Toolbar({
 }) {
 	const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
 	const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+	const [isRecheckModalOpen, setIsRecheckModalOpen] = useState(false);
 	// Local draft so typing stays responsive; the URL is updated after a pause.
 	const [draft, setDraft] = useState(searchQuery);
 	const [synced, setSynced] = useState(searchQuery);
@@ -110,6 +113,15 @@ export default function Toolbar({
 				</button>
 				<button
 					type="button"
+					className="hidden md:inline-flex p-2 hover:bg-[var(--qbt-bg-tertiary)] rounded transition-colors disabled:opacity-50"
+					title="Recheck"
+					disabled={!targets}
+					onClick={() => setIsRecheckModalOpen(true)}
+				>
+					<RefreshCw size={18} />
+				</button>
+				<button
+					type="button"
 					disabled={!selectedTorrents?.length}
 					className="hidden md:inline-flex p-2 hover:bg-[var(--qbt-bg-tertiary)] rounded transition-colors text-red-400 disabled:opacity-50"
 					onClick={() => setIsDeleteModalOpen(true)}
@@ -171,6 +183,14 @@ export default function Toolbar({
 					</button>
 					<button
 						type="button"
+						onClick={() => setIsRecheckModalOpen(true)}
+						className="flex flex-col items-center gap-1 text-xs text-[var(--qbt-text-primary)]"
+					>
+						<RefreshCw size={20} />
+						Recheck
+					</button>
+					<button
+						type="button"
 						onClick={() => setIsDeleteModalOpen(true)}
 						className="flex flex-col items-center gap-1 text-xs text-red-400"
 					>
@@ -191,6 +211,13 @@ export default function Toolbar({
 					onClose={() => setIsDeleteModalOpen(false)}
 					torrents={selectedTorrents ?? []}
 					onDeleted={() => {}}
+				/>
+			</Suspense>
+			<Suspense fallback={null}>
+				<RecheckConfirmModal
+					isOpen={isRecheckModalOpen}
+					onClose={() => setIsRecheckModalOpen(false)}
+					torrents={selectedTorrents ?? []}
 				/>
 			</Suspense>
 		</>

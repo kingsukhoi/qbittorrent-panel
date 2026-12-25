@@ -48,9 +48,23 @@ type DeleteTorrentsResults{
     Success: Boolean!
 }
 
+input RecheckTorrentInfo{
+    Server: String!
+    Hash: String!
+}
+
+input RecheckTorrentsArgs{
+    Torrents: [RecheckTorrentInfo]!
+}
+
+type RecheckTorrentsResults{
+    Success: Boolean!
+}
+
 type Mutation {
     createCategory(args:CreateCategoryArgs!):CreateCategoryResult!
     pauseTorrents(args:PauseTorrentsArgs!):PauseTorrentsResults!
     resumeTorrents(args:ResumeTorrentsArgs!):ResumeTorrentsResults!
     deleteTorrents(args:DeleteTorrentsArgs!):DeleteTorrentsResults!
+    recheckTorrents(args:RecheckTorrentsArgs!):RecheckTorrentsResults!
 }
