@@ -72,10 +72,10 @@
     "semantic_hash": ""
   },
   "frontend/src/components/Toolbar.tsx": {
-    "mtime": 1796447016.761252,
-    "seen": 1797182460.378486,
-    "ast_hash": "f8d666b9f16a21060f689cdb999701ba",
-    "semantic_hash": "f8d666b9f16a21060f689cdb999701ba"
+    "mtime": 1798242445.0282583,
+    "seen": 1798242465.775764,
+    "ast_hash": "426dd768580ab4c7b5cea3da4d75c7be",
+    "semantic_hash": ""
   },
   "frontend/src/components/TorrentTable.tsx": {
     "mtime": 1797182998.8433795,
@@ -102,9 +102,9 @@
     "semantic_hash": "1dd403b831f0398e845b6019eb709915"
   },
   "frontend/src/queries.ts": {
-    "mtime": 1798242145.096958,
-    "seen": 1798242146.462983,
-    "ast_hash": "17e7d01acf800046f90409e0eac03b98",
+    "mtime": 1798242445.0288253,
+    "seen": 1798242465.775778,
+    "ast_hash": "f019c92dc9cccdeef25d5d7999cbbf4d",
     "semantic_hash": ""
   },
   "frontend/src/types.ts": {
@@ -174,15 +174,15 @@
     "semantic_hash": "9aa92dbf2049f9f73306209cef92579e"
   },
   "pkg/gqlGenerated/exec.go": {
-    "mtime": 1798242145.097477,
-    "seen": 1798242146.462991,
-    "ast_hash": "67d5827dd530f19cdd01b5ad2b9fb18a",
+    "mtime": 1798242453.4902928,
+    "seen": 1798242465.775785,
+    "ast_hash": "3e071b197d7bdd507a2c448e6248395c",
     "semantic_hash": ""
   },
   "pkg/gqlGenerated/models_gen.go": {
-    "mtime": 1798242145.0976467,
-    "seen": 1798242146.462991,
-    "ast_hash": "6f2841a2319a7ca8a2db2210fbdd7abd",
+    "mtime": 1798242453.1730196,
+    "seen": 1798242465.775786,
+    "ast_hash": "cfbac69d2283b66fe713f469f611fce4",
     "semantic_hash": ""
   },
   "pkg/gqlResolvers/listTorrents.resolvers.go": {
@@ -198,10 +198,10 @@
     "semantic_hash": "9bd90843d97f48cfe00effe99a213d58"
   },
   "pkg/gqlResolvers/updateTorrents.resolvers.go": {
-    "mtime": 1795048260.6761339,
-    "seen": 1796096301.044411,
-    "ast_hash": "53dfec2ec672fcaa3570751dc0c66d6d",
-    "semantic_hash": "53dfec2ec672fcaa3570751dc0c66d6d"
+    "mtime": 1798242445.0397556,
+    "seen": 1798242465.775789,
+    "ast_hash": "8bc1e0ad6e8ed6c3c95d39c2af2c939f",
+    "semantic_hash": ""
   },
   "pkg/handleOutputs/torrentInfo.go": {
     "mtime": 1769410216.186639,
@@ -228,9 +228,9 @@
     "semantic_hash": "c0754943e3ba96bac232e38a7e911923"
   },
   "pkg/qbClient/client.go": {
-    "mtime": 1798242145.0979989,
-    "seen": 1798242146.462999,
-    "ast_hash": "e607f25af4189d4bbae69714c35e74de",
+    "mtime": 1798242445.039918,
+    "seen": 1798242465.7757928,
+    "ast_hash": "8c676a63b0ed2982d781993ea98f9bde",
     "semantic_hash": ""
   },
   "pkg/qbClient/clientsRegistry.go": {
@@ -372,10 +372,10 @@
     "semantic_hash": "a9fce2b6895188048924414b16e3ce31"
   },
   "frontend/src/hooks/useTorrentMutations.ts": {
-    "mtime": 1796043441.4913192,
-    "seen": 1796096301.044396,
-    "ast_hash": "f4a4342b2905fae9c9b009cedde40f19",
-    "semantic_hash": "f4a4342b2905fae9c9b009cedde40f19"
+    "mtime": 1798242445.028646,
+    "seen": 1798242465.775768,
+    "ast_hash": "bf03e456b8b52dc034b13cc162cb5e4e",
+    "semantic_hash": ""
   },
   "frontend/src/hooks/useTorrentTrackers.ts": {
     "mtime": 1797182998.8435097,
@@ -408,10 +408,10 @@
     "semantic_hash": "b79b7932501eb11e0787955036511691"
   },
   "frontend/AGENTS.md": {
-    "mtime": 1797232144.9763255,
-    "seen": 1797232145.696838,
-    "ast_hash": "17201031d34681c46494b2015968e34a",
-    "semantic_hash": "17201031d34681c46494b2015968e34a"
+    "mtime": 1798242445.0277598,
+    "seen": 1798242465.775805,
+    "ast_hash": "918747b8719cd9f92f32e66651f7b462",
+    "semantic_hash": ""
   },
   "frontend/AGENTS.original.md": {
     "mtime": 1796096690.5774662,
@@ -546,10 +546,10 @@
     "semantic_hash": "5c27369b226fcf2be8a6cfe52224e767"
   },
   "GLOSSARY.md": {
-    "mtime": 1797182998.8394628,
-    "seen": 1797183000.078114,
-    "ast_hash": "42c4afa64682b5d5823c15c738e667bb",
-    "semantic_hash": "42c4afa64682b5d5823c15c738e667bb"
+    "mtime": 1798242445.027557,
+    "seen": 1798242465.7758021,
+    "ast_hash": "fb0f23e26050a5aff1faeaf46afa4643",
+    "semantic_hash": ""
   },
   "docs/agents/domain.md": {
     "mtime": 1796611296.305977,
@@ -1179,6 +1179,24 @@
     "mtime": 1798242145.0994093,
     "seen": 1798242146.4630249,
     "ast_hash": "040a74e0401742377d17862ae443a2f6",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/recheck.spec.ts": {
+    "mtime": 1798242445.0278757,
+    "seen": 1798242465.775729,
+    "ast_hash": "23de5cef2e7b791ea76fd5f450e8dbeb",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/RecheckConfirmModal.tsx": {
+    "mtime": 1798242445.0280263,
+    "seen": 1798242465.7757618,
+    "ast_hash": "4e30ac18aa6b05ddea0a9a4e77380298",
+    "semantic_hash": ""
+  },
+  "pkg/qbClient/client_test.go": {
+    "mtime": 1798242445.0399966,
+    "seen": 1798242465.775794,
+    "ast_hash": "38264a9a5f413c32b6a12998e57e711a",
     "semantic_hash": ""
   },
   "frontend/pnpm-lock.yaml": {
