@@ -47,3 +47,6 @@ graphify-out/manifest.json
 
 # Local issue tracker (mattpocock skills)
 .scratch/
+
+# Git worktrees
+.worktrees/
