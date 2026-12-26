@@ -11,6 +11,14 @@ dev:
 
 gqlGen:
 	go generate ./gqlGen.go
+
+.PHONY: check
+# Every fast check: lint, format, types and unit tests, frontend and Go. No Docker.
+# Fix lint and format problems with: cd frontend && pnpm check --write
+check:
+	cd frontend && pnpm exec biome check && pnpm exec tsc && pnpm test
+	go vet ./...
+	go test ./...
 .PHONY: e2e e2e-up e2e-down
 
 # End-to-end tests against two disposable qBittorrent containers (needs Docker).

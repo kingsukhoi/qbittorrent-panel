@@ -31,7 +31,26 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"preset": "recommended"
+			"preset": "recommended",
+			"style": {
+				"noRestrictedImports": {
+					"level": "error",
+					"options": {
+						"paths": {
+							"@headlessui/react": {
+								"importNames": [
+									"Dialog",
+									"DialogPanel",
+									"DialogTitle",
+									"DialogBackdrop",
+									"CloseButton"
+								],
+								"message": "Use components/Modal.tsx (native <dialog>) or components/Drawer.tsx."
+							}
+						}
+					}
+				}
+			}
 		}
 	},
 	"javascript": {

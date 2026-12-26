@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(graphify query:*)",
-      "Bash(graphify update:*)"
+      "Bash(graphify update:*)",
+      "Bash(make e2e-up)",
+      "Bash(make e2e-down)"
     ],
     "deny": [
       "Read(./dev.yaml)",
@@ -28,6 +30,16 @@
             "type": "command",
             "command": "/Users/farsos/.local/bin/graphify hook-guard read",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/replace-needs-assert.sh",
+            "timeout": 5
           }
         ]
       }
