@@ -153,33 +153,109 @@ type ComplexityRoot struct {
 	}
 
 	ServerSettings struct {
-		BannedIPs            func(childComplexity int) int
-		BittorrentProtocol   func(childComplexity int) int
-		I2pAddress           func(childComplexity int) int
-		I2pEnabled           func(childComplexity int) int
-		I2pMixedMode         func(childComplexity int) int
-		I2pPexEnabled        func(childComplexity int) int
-		I2pPort              func(childComplexity int) int
-		IPFilterEnabled      func(childComplexity int) int
-		IPFilterPath         func(childComplexity int) int
-		IPFilterTrackers     func(childComplexity int) int
-		ListenPort           func(childComplexity int) int
-		MaxConnec            func(childComplexity int) int
-		MaxConnecPerTorrent  func(childComplexity int) int
-		MaxUploads           func(childComplexity int) int
-		MaxUploadsPerTorrent func(childComplexity int) int
-		ProxyAuthEnabled     func(childComplexity int) int
-		ProxyBittorrent      func(childComplexity int) int
-		ProxyHostnameLookup  func(childComplexity int) int
-		ProxyIP              func(childComplexity int) int
-		ProxyMisc            func(childComplexity int) int
-		ProxyPeerConnections func(childComplexity int) int
-		ProxyPort            func(childComplexity int) int
-		ProxyRss             func(childComplexity int) int
-		ProxyType            func(childComplexity int) int
-		ProxyUsername        func(childComplexity int) int
-		Server               func(childComplexity int) int
-		Upnp                 func(childComplexity int) int
+		AnnounceIP                           func(childComplexity int) int
+		AnnouncePort                         func(childComplexity int) int
+		AnnounceToAllTiers                   func(childComplexity int) int
+		AnnounceToAllTrackers                func(childComplexity int) int
+		AppInstanceName                      func(childComplexity int) int
+		AsyncIoThreads                       func(childComplexity int) int
+		BannedIPs                            func(childComplexity int) int
+		BdecodeDepthLimit                    func(childComplexity int) int
+		BdecodeTokenLimit                    func(childComplexity int) int
+		BittorrentProtocol                   func(childComplexity int) int
+		BlockPeersOnPrivilegedPorts          func(childComplexity int) int
+		CheckingMemoryUse                    func(childComplexity int) int
+		ConfirmRemoveAllTags                 func(childComplexity int) int
+		ConfirmRemoveTrackerFromAllTorrents  func(childComplexity int) int
+		ConfirmTorrentRecheck                func(childComplexity int) int
+		ConnectionSpeed                      func(childComplexity int) int
+		CurrentInterfaceAddress              func(childComplexity int) int
+		CurrentNetworkInterface              func(childComplexity int) int
+		DhtBootstrapNodes                    func(childComplexity int) int
+		DiskIoReadMode                       func(childComplexity int) int
+		DiskIoType                           func(childComplexity int) int
+		DiskIoWriteMode                      func(childComplexity int) int
+		DiskQueueSize                        func(childComplexity int) int
+		EmbeddedTrackerPort                  func(childComplexity int) int
+		EmbeddedTrackerPortForwarding        func(childComplexity int) int
+		EnableEmbeddedTracker                func(childComplexity int) int
+		EnableMultiConnectionsFromSameIP     func(childComplexity int) int
+		EnableMultiConnectionsFromSamePeerID func(childComplexity int) int
+		EnablePieceExtentAffinity            func(childComplexity int) int
+		EnableUploadSuggestions              func(childComplexity int) int
+		FilePoolSize                         func(childComplexity int) int
+		HashingThreads                       func(childComplexity int) int
+		HostnameCacheTTL                     func(childComplexity int) int
+		I2pAddress                           func(childComplexity int) int
+		I2pEnabled                           func(childComplexity int) int
+		I2pInboundLength                     func(childComplexity int) int
+		I2pInboundLengthVariance             func(childComplexity int) int
+		I2pInboundQuantity                   func(childComplexity int) int
+		I2pMixedMode                         func(childComplexity int) int
+		I2pOutboundLength                    func(childComplexity int) int
+		I2pOutboundLengthVariance            func(childComplexity int) int
+		I2pOutboundQuantity                  func(childComplexity int) int
+		I2pPexEnabled                        func(childComplexity int) int
+		I2pPort                              func(childComplexity int) int
+		IPFilterEnabled                      func(childComplexity int) int
+		IPFilterPath                         func(childComplexity int) int
+		IPFilterTrackers                     func(childComplexity int) int
+		IdnSupportEnabled                    func(childComplexity int) int
+		IgnoreSslErrors                      func(childComplexity int) int
+		ListenPort                           func(childComplexity int) int
+		MaxConcurrentHTTPAnnounces           func(childComplexity int) int
+		MaxConnec                            func(childComplexity int) int
+		MaxConnecPerTorrent                  func(childComplexity int) int
+		MaxOutstandingBlockRequests          func(childComplexity int) int
+		MaxUploads                           func(childComplexity int) int
+		MaxUploadsPerTorrent                 func(childComplexity int) int
+		OutgoingPortsMax                     func(childComplexity int) int
+		OutgoingPortsMin                     func(childComplexity int) int
+		PeerTos                              func(childComplexity int) int
+		PeerTurnover                         func(childComplexity int) int
+		PeerTurnoverCutoff                   func(childComplexity int) int
+		PeerTurnoverInterval                 func(childComplexity int) int
+		ProxyAuthEnabled                     func(childComplexity int) int
+		ProxyBittorrent                      func(childComplexity int) int
+		ProxyHostnameLookup                  func(childComplexity int) int
+		ProxyIP                              func(childComplexity int) int
+		ProxyMisc                            func(childComplexity int) int
+		ProxyPeerConnections                 func(childComplexity int) int
+		ProxyPort                            func(childComplexity int) int
+		ProxyRss                             func(childComplexity int) int
+		ProxyType                            func(childComplexity int) int
+		ProxyUsername                        func(childComplexity int) int
+		PythonExecutablePath                 func(childComplexity int) int
+		ReannounceWhenAddressChanged         func(childComplexity int) int
+		RecheckCompletedTorrents             func(childComplexity int) int
+		RefreshInterval                      func(childComplexity int) int
+		RequestQueueSize                     func(childComplexity int) int
+		ResolvePeerCountries                 func(childComplexity int) int
+		ResolvePeerHostNames                 func(childComplexity int) int
+		ResumeDataStorageType                func(childComplexity int) int
+		SaveResumeDataInterval               func(childComplexity int) int
+		SaveStatisticsInterval               func(childComplexity int) int
+		SeedingOutgoingConnections           func(childComplexity int) int
+		SendBufferLowWatermark               func(childComplexity int) int
+		SendBufferWatermark                  func(childComplexity int) int
+		SendBufferWatermarkFactor            func(childComplexity int) int
+		Server                               func(childComplexity int) int
+		ShutdownTimeout                      func(childComplexity int) int
+		SocketBacklogSize                    func(childComplexity int) int
+		SocketReceiveBufferSize              func(childComplexity int) int
+		SocketSendBufferSize                 func(childComplexity int) int
+		SsrfMitigation                       func(childComplexity int) int
+		StartPaused                          func(childComplexity int) int
+		StopTrackerTimeout                   func(childComplexity int) int
+		TorrentContentRemoveOption           func(childComplexity int) int
+		TorrentFileSizeLimit                 func(childComplexity int) int
+		UploadChokingAlgorithm               func(childComplexity int) int
+		UploadSlotsBehavior                  func(childComplexity int) int
+		Upnp                                 func(childComplexity int) int
+		UpnpLeaseDuration                    func(childComplexity int) int
+		UtpTCPMixedMode                      func(childComplexity int) int
+		ValidateHTTPSTrackerCertificate      func(childComplexity int) int
+		WebtorrentStunServer                 func(childComplexity int) int
 	}
 
 	SyncApiResults struct {
@@ -835,18 +911,204 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.RssSettings.Server(childComplexity), true
 
+	case "ServerSettings.AnnounceIp":
+		if e.ComplexityRoot.ServerSettings.AnnounceIP == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.AnnounceIP(childComplexity), true
+	case "ServerSettings.AnnouncePort":
+		if e.ComplexityRoot.ServerSettings.AnnouncePort == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.AnnouncePort(childComplexity), true
+	case "ServerSettings.AnnounceToAllTiers":
+		if e.ComplexityRoot.ServerSettings.AnnounceToAllTiers == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.AnnounceToAllTiers(childComplexity), true
+	case "ServerSettings.AnnounceToAllTrackers":
+		if e.ComplexityRoot.ServerSettings.AnnounceToAllTrackers == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.AnnounceToAllTrackers(childComplexity), true
+	case "ServerSettings.AppInstanceName":
+		if e.ComplexityRoot.ServerSettings.AppInstanceName == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.AppInstanceName(childComplexity), true
+	case "ServerSettings.AsyncIoThreads":
+		if e.ComplexityRoot.ServerSettings.AsyncIoThreads == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.AsyncIoThreads(childComplexity), true
 	case "ServerSettings.BannedIPs":
 		if e.ComplexityRoot.ServerSettings.BannedIPs == nil {
 			break
 		}
 
 		return e.ComplexityRoot.ServerSettings.BannedIPs(childComplexity), true
+	case "ServerSettings.BdecodeDepthLimit":
+		if e.ComplexityRoot.ServerSettings.BdecodeDepthLimit == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.BdecodeDepthLimit(childComplexity), true
+	case "ServerSettings.BdecodeTokenLimit":
+		if e.ComplexityRoot.ServerSettings.BdecodeTokenLimit == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.BdecodeTokenLimit(childComplexity), true
 	case "ServerSettings.BittorrentProtocol":
 		if e.ComplexityRoot.ServerSettings.BittorrentProtocol == nil {
 			break
 		}
 
 		return e.ComplexityRoot.ServerSettings.BittorrentProtocol(childComplexity), true
+	case "ServerSettings.BlockPeersOnPrivilegedPorts":
+		if e.ComplexityRoot.ServerSettings.BlockPeersOnPrivilegedPorts == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.BlockPeersOnPrivilegedPorts(childComplexity), true
+	case "ServerSettings.CheckingMemoryUse":
+		if e.ComplexityRoot.ServerSettings.CheckingMemoryUse == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.CheckingMemoryUse(childComplexity), true
+	case "ServerSettings.ConfirmRemoveAllTags":
+		if e.ComplexityRoot.ServerSettings.ConfirmRemoveAllTags == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.ConfirmRemoveAllTags(childComplexity), true
+	case "ServerSettings.ConfirmRemoveTrackerFromAllTorrents":
+		if e.ComplexityRoot.ServerSettings.ConfirmRemoveTrackerFromAllTorrents == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.ConfirmRemoveTrackerFromAllTorrents(childComplexity), true
+	case "ServerSettings.ConfirmTorrentRecheck":
+		if e.ComplexityRoot.ServerSettings.ConfirmTorrentRecheck == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.ConfirmTorrentRecheck(childComplexity), true
+	case "ServerSettings.ConnectionSpeed":
+		if e.ComplexityRoot.ServerSettings.ConnectionSpeed == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.ConnectionSpeed(childComplexity), true
+	case "ServerSettings.CurrentInterfaceAddress":
+		if e.ComplexityRoot.ServerSettings.CurrentInterfaceAddress == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.CurrentInterfaceAddress(childComplexity), true
+	case "ServerSettings.CurrentNetworkInterface":
+		if e.ComplexityRoot.ServerSettings.CurrentNetworkInterface == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.CurrentNetworkInterface(childComplexity), true
+	case "ServerSettings.DhtBootstrapNodes":
+		if e.ComplexityRoot.ServerSettings.DhtBootstrapNodes == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.DhtBootstrapNodes(childComplexity), true
+	case "ServerSettings.DiskIoReadMode":
+		if e.ComplexityRoot.ServerSettings.DiskIoReadMode == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.DiskIoReadMode(childComplexity), true
+	case "ServerSettings.DiskIoType":
+		if e.ComplexityRoot.ServerSettings.DiskIoType == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.DiskIoType(childComplexity), true
+	case "ServerSettings.DiskIoWriteMode":
+		if e.ComplexityRoot.ServerSettings.DiskIoWriteMode == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.DiskIoWriteMode(childComplexity), true
+	case "ServerSettings.DiskQueueSize":
+		if e.ComplexityRoot.ServerSettings.DiskQueueSize == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.DiskQueueSize(childComplexity), true
+	case "ServerSettings.EmbeddedTrackerPort":
+		if e.ComplexityRoot.ServerSettings.EmbeddedTrackerPort == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.EmbeddedTrackerPort(childComplexity), true
+	case "ServerSettings.EmbeddedTrackerPortForwarding":
+		if e.ComplexityRoot.ServerSettings.EmbeddedTrackerPortForwarding == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.EmbeddedTrackerPortForwarding(childComplexity), true
+	case "ServerSettings.EnableEmbeddedTracker":
+		if e.ComplexityRoot.ServerSettings.EnableEmbeddedTracker == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.EnableEmbeddedTracker(childComplexity), true
+	case "ServerSettings.EnableMultiConnectionsFromSameIp":
+		if e.ComplexityRoot.ServerSettings.EnableMultiConnectionsFromSameIP == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.EnableMultiConnectionsFromSameIP(childComplexity), true
+	case "ServerSettings.EnableMultiConnectionsFromSamePeerId":
+		if e.ComplexityRoot.ServerSettings.EnableMultiConnectionsFromSamePeerID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.EnableMultiConnectionsFromSamePeerID(childComplexity), true
+	case "ServerSettings.EnablePieceExtentAffinity":
+		if e.ComplexityRoot.ServerSettings.EnablePieceExtentAffinity == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.EnablePieceExtentAffinity(childComplexity), true
+	case "ServerSettings.EnableUploadSuggestions":
+		if e.ComplexityRoot.ServerSettings.EnableUploadSuggestions == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.EnableUploadSuggestions(childComplexity), true
+	case "ServerSettings.FilePoolSize":
+		if e.ComplexityRoot.ServerSettings.FilePoolSize == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.FilePoolSize(childComplexity), true
+	case "ServerSettings.HashingThreads":
+		if e.ComplexityRoot.ServerSettings.HashingThreads == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.HashingThreads(childComplexity), true
+	case "ServerSettings.HostnameCacheTtl":
+		if e.ComplexityRoot.ServerSettings.HostnameCacheTTL == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.HostnameCacheTTL(childComplexity), true
 	case "ServerSettings.I2pAddress":
 		if e.ComplexityRoot.ServerSettings.I2pAddress == nil {
 			break
@@ -859,12 +1121,48 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.ServerSettings.I2pEnabled(childComplexity), true
+	case "ServerSettings.I2pInboundLength":
+		if e.ComplexityRoot.ServerSettings.I2pInboundLength == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.I2pInboundLength(childComplexity), true
+	case "ServerSettings.I2pInboundLengthVariance":
+		if e.ComplexityRoot.ServerSettings.I2pInboundLengthVariance == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.I2pInboundLengthVariance(childComplexity), true
+	case "ServerSettings.I2pInboundQuantity":
+		if e.ComplexityRoot.ServerSettings.I2pInboundQuantity == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.I2pInboundQuantity(childComplexity), true
 	case "ServerSettings.I2pMixedMode":
 		if e.ComplexityRoot.ServerSettings.I2pMixedMode == nil {
 			break
 		}
 
 		return e.ComplexityRoot.ServerSettings.I2pMixedMode(childComplexity), true
+	case "ServerSettings.I2pOutboundLength":
+		if e.ComplexityRoot.ServerSettings.I2pOutboundLength == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.I2pOutboundLength(childComplexity), true
+	case "ServerSettings.I2pOutboundLengthVariance":
+		if e.ComplexityRoot.ServerSettings.I2pOutboundLengthVariance == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.I2pOutboundLengthVariance(childComplexity), true
+	case "ServerSettings.I2pOutboundQuantity":
+		if e.ComplexityRoot.ServerSettings.I2pOutboundQuantity == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.I2pOutboundQuantity(childComplexity), true
 	case "ServerSettings.I2pPexEnabled":
 		if e.ComplexityRoot.ServerSettings.I2pPexEnabled == nil {
 			break
@@ -895,12 +1193,30 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.ServerSettings.IPFilterTrackers(childComplexity), true
+	case "ServerSettings.IdnSupportEnabled":
+		if e.ComplexityRoot.ServerSettings.IdnSupportEnabled == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.IdnSupportEnabled(childComplexity), true
+	case "ServerSettings.IgnoreSslErrors":
+		if e.ComplexityRoot.ServerSettings.IgnoreSslErrors == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.IgnoreSslErrors(childComplexity), true
 	case "ServerSettings.ListenPort":
 		if e.ComplexityRoot.ServerSettings.ListenPort == nil {
 			break
 		}
 
 		return e.ComplexityRoot.ServerSettings.ListenPort(childComplexity), true
+	case "ServerSettings.MaxConcurrentHttpAnnounces":
+		if e.ComplexityRoot.ServerSettings.MaxConcurrentHTTPAnnounces == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.MaxConcurrentHTTPAnnounces(childComplexity), true
 	case "ServerSettings.MaxConnec":
 		if e.ComplexityRoot.ServerSettings.MaxConnec == nil {
 			break
@@ -913,6 +1229,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.ServerSettings.MaxConnecPerTorrent(childComplexity), true
+	case "ServerSettings.MaxOutstandingBlockRequests":
+		if e.ComplexityRoot.ServerSettings.MaxOutstandingBlockRequests == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.MaxOutstandingBlockRequests(childComplexity), true
 	case "ServerSettings.MaxUploads":
 		if e.ComplexityRoot.ServerSettings.MaxUploads == nil {
 			break
@@ -925,6 +1247,42 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.ServerSettings.MaxUploadsPerTorrent(childComplexity), true
+	case "ServerSettings.OutgoingPortsMax":
+		if e.ComplexityRoot.ServerSettings.OutgoingPortsMax == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.OutgoingPortsMax(childComplexity), true
+	case "ServerSettings.OutgoingPortsMin":
+		if e.ComplexityRoot.ServerSettings.OutgoingPortsMin == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.OutgoingPortsMin(childComplexity), true
+	case "ServerSettings.PeerTos":
+		if e.ComplexityRoot.ServerSettings.PeerTos == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.PeerTos(childComplexity), true
+	case "ServerSettings.PeerTurnover":
+		if e.ComplexityRoot.ServerSettings.PeerTurnover == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.PeerTurnover(childComplexity), true
+	case "ServerSettings.PeerTurnoverCutoff":
+		if e.ComplexityRoot.ServerSettings.PeerTurnoverCutoff == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.PeerTurnoverCutoff(childComplexity), true
+	case "ServerSettings.PeerTurnoverInterval":
+		if e.ComplexityRoot.ServerSettings.PeerTurnoverInterval == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.PeerTurnoverInterval(childComplexity), true
 	case "ServerSettings.ProxyAuthEnabled":
 		if e.ComplexityRoot.ServerSettings.ProxyAuthEnabled == nil {
 			break
@@ -985,18 +1343,192 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.ServerSettings.ProxyUsername(childComplexity), true
+	case "ServerSettings.PythonExecutablePath":
+		if e.ComplexityRoot.ServerSettings.PythonExecutablePath == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.PythonExecutablePath(childComplexity), true
+	case "ServerSettings.ReannounceWhenAddressChanged":
+		if e.ComplexityRoot.ServerSettings.ReannounceWhenAddressChanged == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.ReannounceWhenAddressChanged(childComplexity), true
+	case "ServerSettings.RecheckCompletedTorrents":
+		if e.ComplexityRoot.ServerSettings.RecheckCompletedTorrents == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.RecheckCompletedTorrents(childComplexity), true
+	case "ServerSettings.RefreshInterval":
+		if e.ComplexityRoot.ServerSettings.RefreshInterval == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.RefreshInterval(childComplexity), true
+	case "ServerSettings.RequestQueueSize":
+		if e.ComplexityRoot.ServerSettings.RequestQueueSize == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.RequestQueueSize(childComplexity), true
+	case "ServerSettings.ResolvePeerCountries":
+		if e.ComplexityRoot.ServerSettings.ResolvePeerCountries == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.ResolvePeerCountries(childComplexity), true
+	case "ServerSettings.ResolvePeerHostNames":
+		if e.ComplexityRoot.ServerSettings.ResolvePeerHostNames == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.ResolvePeerHostNames(childComplexity), true
+	case "ServerSettings.ResumeDataStorageType":
+		if e.ComplexityRoot.ServerSettings.ResumeDataStorageType == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.ResumeDataStorageType(childComplexity), true
+	case "ServerSettings.SaveResumeDataInterval":
+		if e.ComplexityRoot.ServerSettings.SaveResumeDataInterval == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.SaveResumeDataInterval(childComplexity), true
+	case "ServerSettings.SaveStatisticsInterval":
+		if e.ComplexityRoot.ServerSettings.SaveStatisticsInterval == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.SaveStatisticsInterval(childComplexity), true
+	case "ServerSettings.SeedingOutgoingConnections":
+		if e.ComplexityRoot.ServerSettings.SeedingOutgoingConnections == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.SeedingOutgoingConnections(childComplexity), true
+	case "ServerSettings.SendBufferLowWatermark":
+		if e.ComplexityRoot.ServerSettings.SendBufferLowWatermark == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.SendBufferLowWatermark(childComplexity), true
+	case "ServerSettings.SendBufferWatermark":
+		if e.ComplexityRoot.ServerSettings.SendBufferWatermark == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.SendBufferWatermark(childComplexity), true
+	case "ServerSettings.SendBufferWatermarkFactor":
+		if e.ComplexityRoot.ServerSettings.SendBufferWatermarkFactor == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.SendBufferWatermarkFactor(childComplexity), true
 	case "ServerSettings.Server":
 		if e.ComplexityRoot.ServerSettings.Server == nil {
 			break
 		}
 
 		return e.ComplexityRoot.ServerSettings.Server(childComplexity), true
+	case "ServerSettings.ShutdownTimeout":
+		if e.ComplexityRoot.ServerSettings.ShutdownTimeout == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.ShutdownTimeout(childComplexity), true
+	case "ServerSettings.SocketBacklogSize":
+		if e.ComplexityRoot.ServerSettings.SocketBacklogSize == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.SocketBacklogSize(childComplexity), true
+	case "ServerSettings.SocketReceiveBufferSize":
+		if e.ComplexityRoot.ServerSettings.SocketReceiveBufferSize == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.SocketReceiveBufferSize(childComplexity), true
+	case "ServerSettings.SocketSendBufferSize":
+		if e.ComplexityRoot.ServerSettings.SocketSendBufferSize == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.SocketSendBufferSize(childComplexity), true
+	case "ServerSettings.SsrfMitigation":
+		if e.ComplexityRoot.ServerSettings.SsrfMitigation == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.SsrfMitigation(childComplexity), true
+	case "ServerSettings.StartPaused":
+		if e.ComplexityRoot.ServerSettings.StartPaused == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.StartPaused(childComplexity), true
+	case "ServerSettings.StopTrackerTimeout":
+		if e.ComplexityRoot.ServerSettings.StopTrackerTimeout == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.StopTrackerTimeout(childComplexity), true
+	case "ServerSettings.TorrentContentRemoveOption":
+		if e.ComplexityRoot.ServerSettings.TorrentContentRemoveOption == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.TorrentContentRemoveOption(childComplexity), true
+	case "ServerSettings.TorrentFileSizeLimit":
+		if e.ComplexityRoot.ServerSettings.TorrentFileSizeLimit == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.TorrentFileSizeLimit(childComplexity), true
+	case "ServerSettings.UploadChokingAlgorithm":
+		if e.ComplexityRoot.ServerSettings.UploadChokingAlgorithm == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.UploadChokingAlgorithm(childComplexity), true
+	case "ServerSettings.UploadSlotsBehavior":
+		if e.ComplexityRoot.ServerSettings.UploadSlotsBehavior == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.UploadSlotsBehavior(childComplexity), true
 	case "ServerSettings.Upnp":
 		if e.ComplexityRoot.ServerSettings.Upnp == nil {
 			break
 		}
 
 		return e.ComplexityRoot.ServerSettings.Upnp(childComplexity), true
+	case "ServerSettings.UpnpLeaseDuration":
+		if e.ComplexityRoot.ServerSettings.UpnpLeaseDuration == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.UpnpLeaseDuration(childComplexity), true
+	case "ServerSettings.UtpTcpMixedMode":
+		if e.ComplexityRoot.ServerSettings.UtpTCPMixedMode == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.UtpTCPMixedMode(childComplexity), true
+	case "ServerSettings.ValidateHttpsTrackerCertificate":
+		if e.ComplexityRoot.ServerSettings.ValidateHTTPSTrackerCertificate == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.ValidateHTTPSTrackerCertificate(childComplexity), true
+	case "ServerSettings.WebtorrentStunServer":
+		if e.ComplexityRoot.ServerSettings.WebtorrentStunServer == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ServerSettings.WebtorrentStunServer(childComplexity), true
 
 	case "SyncApiResults.Categories":
 		if e.ComplexityRoot.SyncApiResults.Categories == nil {
@@ -1382,7 +1914,7 @@ extend type Mutation {
     setRssSettings(server: String!, processingEnabled: Boolean, autoDownloadingEnabled: Boolean, refreshIntervalMinutes: Int): Boolean!
 }
 `, BuiltIn: false},
-	{Name: "../../graph/serverSettings.graphqls", Input: `# One Server's Server settings (qBittorrent's WebUI Connection tab). Field names are qBittorrent's preference keys in
+	{Name: "../../graph/serverSettings.graphqls", Input: `# One Server's Server settings (qBittorrent's WebUI Connection and Advanced tabs). Field names are qBittorrent's preference keys in
 # PascalCase. Every setting is nullable: null means the Server did not report it (not supported). The proxy password
 # is write-only and never read.
 type ServerSettings {
@@ -1413,6 +1945,82 @@ type ServerSettings {
     IpFilterPath: String
     IpFilterTrackers: Boolean
     BannedIPs: String
+    ResumeDataStorageType: String
+    TorrentContentRemoveOption: String
+    CurrentNetworkInterface: String
+    CurrentInterfaceAddress: String
+    SaveResumeDataInterval: Int
+    SaveStatisticsInterval: Int
+    TorrentFileSizeLimit: Int
+    ConfirmTorrentRecheck: Boolean
+    RecheckCompletedTorrents: Boolean
+    AppInstanceName: String
+    RefreshInterval: Int
+    ResolvePeerHostNames: Boolean
+    ResolvePeerCountries: Boolean
+    ConfirmRemoveAllTags: Boolean
+    ConfirmRemoveTrackerFromAllTorrents: Boolean
+    ReannounceWhenAddressChanged: Boolean
+    EnableEmbeddedTracker: Boolean
+    EmbeddedTrackerPort: Int
+    EmbeddedTrackerPortForwarding: Boolean
+    IgnoreSslErrors: Boolean
+    PythonExecutablePath: String
+    StartPaused: Boolean
+    ShutdownTimeout: Int
+    BdecodeDepthLimit: Int
+    BdecodeTokenLimit: Int
+    AsyncIoThreads: Int
+    HashingThreads: Int
+    FilePoolSize: Int
+    CheckingMemoryUse: Int
+    DiskQueueSize: Int
+    DiskIoType: Int
+    DiskIoReadMode: Int
+    DiskIoWriteMode: Int
+    EnablePieceExtentAffinity: Boolean
+    EnableUploadSuggestions: Boolean
+    SendBufferWatermark: Int
+    SendBufferLowWatermark: Int
+    SendBufferWatermarkFactor: Int
+    ConnectionSpeed: Int
+    SeedingOutgoingConnections: Boolean
+    SocketSendBufferSize: Int
+    SocketReceiveBufferSize: Int
+    SocketBacklogSize: Int
+    OutgoingPortsMin: Int
+    OutgoingPortsMax: Int
+    UpnpLeaseDuration: Int
+    PeerTos: Int
+    UtpTcpMixedMode: Int
+    HostnameCacheTtl: Int
+    IdnSupportEnabled: Boolean
+    EnableMultiConnectionsFromSameIp: Boolean
+    EnableMultiConnectionsFromSamePeerId: Boolean
+    ValidateHttpsTrackerCertificate: Boolean
+    SsrfMitigation: Boolean
+    BlockPeersOnPrivilegedPorts: Boolean
+    UploadSlotsBehavior: Int
+    UploadChokingAlgorithm: Int
+    AnnounceToAllTrackers: Boolean
+    AnnounceToAllTiers: Boolean
+    AnnounceIp: String
+    AnnouncePort: Int
+    MaxConcurrentHttpAnnounces: Int
+    StopTrackerTimeout: Int
+    PeerTurnover: Int
+    PeerTurnoverCutoff: Int
+    PeerTurnoverInterval: Int
+    RequestQueueSize: Int
+    MaxOutstandingBlockRequests: Int
+    DhtBootstrapNodes: String
+    WebtorrentStunServer: String
+    I2pInboundQuantity: Int
+    I2pOutboundQuantity: Int
+    I2pInboundLength: Int
+    I2pOutboundLength: Int
+    I2pInboundLengthVariance: Int
+    I2pOutboundLengthVariance: Int
 }
 
 extend type Query {
@@ -1449,6 +2057,82 @@ input ServerSettingsInput {
     IpFilterPath: String
     IpFilterTrackers: Boolean
     BannedIPs: String
+    ResumeDataStorageType: String
+    TorrentContentRemoveOption: String
+    CurrentNetworkInterface: String
+    CurrentInterfaceAddress: String
+    SaveResumeDataInterval: Int
+    SaveStatisticsInterval: Int
+    TorrentFileSizeLimit: Int
+    ConfirmTorrentRecheck: Boolean
+    RecheckCompletedTorrents: Boolean
+    AppInstanceName: String
+    RefreshInterval: Int
+    ResolvePeerHostNames: Boolean
+    ResolvePeerCountries: Boolean
+    ConfirmRemoveAllTags: Boolean
+    ConfirmRemoveTrackerFromAllTorrents: Boolean
+    ReannounceWhenAddressChanged: Boolean
+    EnableEmbeddedTracker: Boolean
+    EmbeddedTrackerPort: Int
+    EmbeddedTrackerPortForwarding: Boolean
+    IgnoreSslErrors: Boolean
+    PythonExecutablePath: String
+    StartPaused: Boolean
+    ShutdownTimeout: Int
+    BdecodeDepthLimit: Int
+    BdecodeTokenLimit: Int
+    AsyncIoThreads: Int
+    HashingThreads: Int
+    FilePoolSize: Int
+    CheckingMemoryUse: Int
+    DiskQueueSize: Int
+    DiskIoType: Int
+    DiskIoReadMode: Int
+    DiskIoWriteMode: Int
+    EnablePieceExtentAffinity: Boolean
+    EnableUploadSuggestions: Boolean
+    SendBufferWatermark: Int
+    SendBufferLowWatermark: Int
+    SendBufferWatermarkFactor: Int
+    ConnectionSpeed: Int
+    SeedingOutgoingConnections: Boolean
+    SocketSendBufferSize: Int
+    SocketReceiveBufferSize: Int
+    SocketBacklogSize: Int
+    OutgoingPortsMin: Int
+    OutgoingPortsMax: Int
+    UpnpLeaseDuration: Int
+    PeerTos: Int
+    UtpTcpMixedMode: Int
+    HostnameCacheTtl: Int
+    IdnSupportEnabled: Boolean
+    EnableMultiConnectionsFromSameIp: Boolean
+    EnableMultiConnectionsFromSamePeerId: Boolean
+    ValidateHttpsTrackerCertificate: Boolean
+    SsrfMitigation: Boolean
+    BlockPeersOnPrivilegedPorts: Boolean
+    UploadSlotsBehavior: Int
+    UploadChokingAlgorithm: Int
+    AnnounceToAllTrackers: Boolean
+    AnnounceToAllTiers: Boolean
+    AnnounceIp: String
+    AnnouncePort: Int
+    MaxConcurrentHttpAnnounces: Int
+    StopTrackerTimeout: Int
+    PeerTurnover: Int
+    PeerTurnoverCutoff: Int
+    PeerTurnoverInterval: Int
+    RequestQueueSize: Int
+    MaxOutstandingBlockRequests: Int
+    DhtBootstrapNodes: String
+    WebtorrentStunServer: String
+    I2pInboundQuantity: Int
+    I2pOutboundQuantity: Int
+    I2pInboundLength: Int
+    I2pOutboundLength: Int
+    I2pInboundLengthVariance: Int
+    I2pOutboundLengthVariance: Int
     ProxyPassword: String
 }
 
@@ -1780,6 +2464,158 @@ func (ec *executionContext) childFields_ServerSettings(ctx context.Context, fiel
 		return ec.fieldContext_ServerSettings_IpFilterTrackers(ctx, field)
 	case "BannedIPs":
 		return ec.fieldContext_ServerSettings_BannedIPs(ctx, field)
+	case "ResumeDataStorageType":
+		return ec.fieldContext_ServerSettings_ResumeDataStorageType(ctx, field)
+	case "TorrentContentRemoveOption":
+		return ec.fieldContext_ServerSettings_TorrentContentRemoveOption(ctx, field)
+	case "CurrentNetworkInterface":
+		return ec.fieldContext_ServerSettings_CurrentNetworkInterface(ctx, field)
+	case "CurrentInterfaceAddress":
+		return ec.fieldContext_ServerSettings_CurrentInterfaceAddress(ctx, field)
+	case "SaveResumeDataInterval":
+		return ec.fieldContext_ServerSettings_SaveResumeDataInterval(ctx, field)
+	case "SaveStatisticsInterval":
+		return ec.fieldContext_ServerSettings_SaveStatisticsInterval(ctx, field)
+	case "TorrentFileSizeLimit":
+		return ec.fieldContext_ServerSettings_TorrentFileSizeLimit(ctx, field)
+	case "ConfirmTorrentRecheck":
+		return ec.fieldContext_ServerSettings_ConfirmTorrentRecheck(ctx, field)
+	case "RecheckCompletedTorrents":
+		return ec.fieldContext_ServerSettings_RecheckCompletedTorrents(ctx, field)
+	case "AppInstanceName":
+		return ec.fieldContext_ServerSettings_AppInstanceName(ctx, field)
+	case "RefreshInterval":
+		return ec.fieldContext_ServerSettings_RefreshInterval(ctx, field)
+	case "ResolvePeerHostNames":
+		return ec.fieldContext_ServerSettings_ResolvePeerHostNames(ctx, field)
+	case "ResolvePeerCountries":
+		return ec.fieldContext_ServerSettings_ResolvePeerCountries(ctx, field)
+	case "ConfirmRemoveAllTags":
+		return ec.fieldContext_ServerSettings_ConfirmRemoveAllTags(ctx, field)
+	case "ConfirmRemoveTrackerFromAllTorrents":
+		return ec.fieldContext_ServerSettings_ConfirmRemoveTrackerFromAllTorrents(ctx, field)
+	case "ReannounceWhenAddressChanged":
+		return ec.fieldContext_ServerSettings_ReannounceWhenAddressChanged(ctx, field)
+	case "EnableEmbeddedTracker":
+		return ec.fieldContext_ServerSettings_EnableEmbeddedTracker(ctx, field)
+	case "EmbeddedTrackerPort":
+		return ec.fieldContext_ServerSettings_EmbeddedTrackerPort(ctx, field)
+	case "EmbeddedTrackerPortForwarding":
+		return ec.fieldContext_ServerSettings_EmbeddedTrackerPortForwarding(ctx, field)
+	case "IgnoreSslErrors":
+		return ec.fieldContext_ServerSettings_IgnoreSslErrors(ctx, field)
+	case "PythonExecutablePath":
+		return ec.fieldContext_ServerSettings_PythonExecutablePath(ctx, field)
+	case "StartPaused":
+		return ec.fieldContext_ServerSettings_StartPaused(ctx, field)
+	case "ShutdownTimeout":
+		return ec.fieldContext_ServerSettings_ShutdownTimeout(ctx, field)
+	case "BdecodeDepthLimit":
+		return ec.fieldContext_ServerSettings_BdecodeDepthLimit(ctx, field)
+	case "BdecodeTokenLimit":
+		return ec.fieldContext_ServerSettings_BdecodeTokenLimit(ctx, field)
+	case "AsyncIoThreads":
+		return ec.fieldContext_ServerSettings_AsyncIoThreads(ctx, field)
+	case "HashingThreads":
+		return ec.fieldContext_ServerSettings_HashingThreads(ctx, field)
+	case "FilePoolSize":
+		return ec.fieldContext_ServerSettings_FilePoolSize(ctx, field)
+	case "CheckingMemoryUse":
+		return ec.fieldContext_ServerSettings_CheckingMemoryUse(ctx, field)
+	case "DiskQueueSize":
+		return ec.fieldContext_ServerSettings_DiskQueueSize(ctx, field)
+	case "DiskIoType":
+		return ec.fieldContext_ServerSettings_DiskIoType(ctx, field)
+	case "DiskIoReadMode":
+		return ec.fieldContext_ServerSettings_DiskIoReadMode(ctx, field)
+	case "DiskIoWriteMode":
+		return ec.fieldContext_ServerSettings_DiskIoWriteMode(ctx, field)
+	case "EnablePieceExtentAffinity":
+		return ec.fieldContext_ServerSettings_EnablePieceExtentAffinity(ctx, field)
+	case "EnableUploadSuggestions":
+		return ec.fieldContext_ServerSettings_EnableUploadSuggestions(ctx, field)
+	case "SendBufferWatermark":
+		return ec.fieldContext_ServerSettings_SendBufferWatermark(ctx, field)
+	case "SendBufferLowWatermark":
+		return ec.fieldContext_ServerSettings_SendBufferLowWatermark(ctx, field)
+	case "SendBufferWatermarkFactor":
+		return ec.fieldContext_ServerSettings_SendBufferWatermarkFactor(ctx, field)
+	case "ConnectionSpeed":
+		return ec.fieldContext_ServerSettings_ConnectionSpeed(ctx, field)
+	case "SeedingOutgoingConnections":
+		return ec.fieldContext_ServerSettings_SeedingOutgoingConnections(ctx, field)
+	case "SocketSendBufferSize":
+		return ec.fieldContext_ServerSettings_SocketSendBufferSize(ctx, field)
+	case "SocketReceiveBufferSize":
+		return ec.fieldContext_ServerSettings_SocketReceiveBufferSize(ctx, field)
+	case "SocketBacklogSize":
+		return ec.fieldContext_ServerSettings_SocketBacklogSize(ctx, field)
+	case "OutgoingPortsMin":
+		return ec.fieldContext_ServerSettings_OutgoingPortsMin(ctx, field)
+	case "OutgoingPortsMax":
+		return ec.fieldContext_ServerSettings_OutgoingPortsMax(ctx, field)
+	case "UpnpLeaseDuration":
+		return ec.fieldContext_ServerSettings_UpnpLeaseDuration(ctx, field)
+	case "PeerTos":
+		return ec.fieldContext_ServerSettings_PeerTos(ctx, field)
+	case "UtpTcpMixedMode":
+		return ec.fieldContext_ServerSettings_UtpTcpMixedMode(ctx, field)
+	case "HostnameCacheTtl":
+		return ec.fieldContext_ServerSettings_HostnameCacheTtl(ctx, field)
+	case "IdnSupportEnabled":
+		return ec.fieldContext_ServerSettings_IdnSupportEnabled(ctx, field)
+	case "EnableMultiConnectionsFromSameIp":
+		return ec.fieldContext_ServerSettings_EnableMultiConnectionsFromSameIp(ctx, field)
+	case "EnableMultiConnectionsFromSamePeerId":
+		return ec.fieldContext_ServerSettings_EnableMultiConnectionsFromSamePeerId(ctx, field)
+	case "ValidateHttpsTrackerCertificate":
+		return ec.fieldContext_ServerSettings_ValidateHttpsTrackerCertificate(ctx, field)
+	case "SsrfMitigation":
+		return ec.fieldContext_ServerSettings_SsrfMitigation(ctx, field)
+	case "BlockPeersOnPrivilegedPorts":
+		return ec.fieldContext_ServerSettings_BlockPeersOnPrivilegedPorts(ctx, field)
+	case "UploadSlotsBehavior":
+		return ec.fieldContext_ServerSettings_UploadSlotsBehavior(ctx, field)
+	case "UploadChokingAlgorithm":
+		return ec.fieldContext_ServerSettings_UploadChokingAlgorithm(ctx, field)
+	case "AnnounceToAllTrackers":
+		return ec.fieldContext_ServerSettings_AnnounceToAllTrackers(ctx, field)
+	case "AnnounceToAllTiers":
+		return ec.fieldContext_ServerSettings_AnnounceToAllTiers(ctx, field)
+	case "AnnounceIp":
+		return ec.fieldContext_ServerSettings_AnnounceIp(ctx, field)
+	case "AnnouncePort":
+		return ec.fieldContext_ServerSettings_AnnouncePort(ctx, field)
+	case "MaxConcurrentHttpAnnounces":
+		return ec.fieldContext_ServerSettings_MaxConcurrentHttpAnnounces(ctx, field)
+	case "StopTrackerTimeout":
+		return ec.fieldContext_ServerSettings_StopTrackerTimeout(ctx, field)
+	case "PeerTurnover":
+		return ec.fieldContext_ServerSettings_PeerTurnover(ctx, field)
+	case "PeerTurnoverCutoff":
+		return ec.fieldContext_ServerSettings_PeerTurnoverCutoff(ctx, field)
+	case "PeerTurnoverInterval":
+		return ec.fieldContext_ServerSettings_PeerTurnoverInterval(ctx, field)
+	case "RequestQueueSize":
+		return ec.fieldContext_ServerSettings_RequestQueueSize(ctx, field)
+	case "MaxOutstandingBlockRequests":
+		return ec.fieldContext_ServerSettings_MaxOutstandingBlockRequests(ctx, field)
+	case "DhtBootstrapNodes":
+		return ec.fieldContext_ServerSettings_DhtBootstrapNodes(ctx, field)
+	case "WebtorrentStunServer":
+		return ec.fieldContext_ServerSettings_WebtorrentStunServer(ctx, field)
+	case "I2pInboundQuantity":
+		return ec.fieldContext_ServerSettings_I2pInboundQuantity(ctx, field)
+	case "I2pOutboundQuantity":
+		return ec.fieldContext_ServerSettings_I2pOutboundQuantity(ctx, field)
+	case "I2pInboundLength":
+		return ec.fieldContext_ServerSettings_I2pInboundLength(ctx, field)
+	case "I2pOutboundLength":
+		return ec.fieldContext_ServerSettings_I2pOutboundLength(ctx, field)
+	case "I2pInboundLengthVariance":
+		return ec.fieldContext_ServerSettings_I2pInboundLengthVariance(ctx, field)
+	case "I2pOutboundLengthVariance":
+		return ec.fieldContext_ServerSettings_I2pOutboundLengthVariance(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type ServerSettings", field.Name)
 }
@@ -5328,6 +6164,1754 @@ func (ec *executionContext) fieldContext_ServerSettings_BannedIPs(_ context.Cont
 	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "String")
 }
 
+func (ec *executionContext) _ServerSettings_ResumeDataStorageType(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_ResumeDataStorageType(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ResumeDataStorageType, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_ResumeDataStorageType(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "String")
+}
+
+func (ec *executionContext) _ServerSettings_TorrentContentRemoveOption(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_TorrentContentRemoveOption(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.TorrentContentRemoveOption, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_TorrentContentRemoveOption(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "String")
+}
+
+func (ec *executionContext) _ServerSettings_CurrentNetworkInterface(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_CurrentNetworkInterface(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.CurrentNetworkInterface, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_CurrentNetworkInterface(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "String")
+}
+
+func (ec *executionContext) _ServerSettings_CurrentInterfaceAddress(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_CurrentInterfaceAddress(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.CurrentInterfaceAddress, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_CurrentInterfaceAddress(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "String")
+}
+
+func (ec *executionContext) _ServerSettings_SaveResumeDataInterval(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_SaveResumeDataInterval(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SaveResumeDataInterval, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_SaveResumeDataInterval(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_SaveStatisticsInterval(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_SaveStatisticsInterval(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SaveStatisticsInterval, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_SaveStatisticsInterval(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_TorrentFileSizeLimit(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_TorrentFileSizeLimit(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.TorrentFileSizeLimit, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_TorrentFileSizeLimit(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_ConfirmTorrentRecheck(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_ConfirmTorrentRecheck(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ConfirmTorrentRecheck, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_ConfirmTorrentRecheck(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_RecheckCompletedTorrents(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_RecheckCompletedTorrents(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RecheckCompletedTorrents, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_RecheckCompletedTorrents(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_AppInstanceName(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_AppInstanceName(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AppInstanceName, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_AppInstanceName(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "String")
+}
+
+func (ec *executionContext) _ServerSettings_RefreshInterval(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_RefreshInterval(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RefreshInterval, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_RefreshInterval(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_ResolvePeerHostNames(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_ResolvePeerHostNames(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ResolvePeerHostNames, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_ResolvePeerHostNames(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_ResolvePeerCountries(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_ResolvePeerCountries(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ResolvePeerCountries, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_ResolvePeerCountries(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_ConfirmRemoveAllTags(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_ConfirmRemoveAllTags(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ConfirmRemoveAllTags, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_ConfirmRemoveAllTags(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_ConfirmRemoveTrackerFromAllTorrents(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_ConfirmRemoveTrackerFromAllTorrents(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ConfirmRemoveTrackerFromAllTorrents, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_ConfirmRemoveTrackerFromAllTorrents(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_ReannounceWhenAddressChanged(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_ReannounceWhenAddressChanged(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ReannounceWhenAddressChanged, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_ReannounceWhenAddressChanged(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_EnableEmbeddedTracker(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_EnableEmbeddedTracker(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EnableEmbeddedTracker, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_EnableEmbeddedTracker(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_EmbeddedTrackerPort(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_EmbeddedTrackerPort(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EmbeddedTrackerPort, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_EmbeddedTrackerPort(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_EmbeddedTrackerPortForwarding(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_EmbeddedTrackerPortForwarding(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EmbeddedTrackerPortForwarding, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_EmbeddedTrackerPortForwarding(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_IgnoreSslErrors(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_IgnoreSslErrors(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.IgnoreSslErrors, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_IgnoreSslErrors(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_PythonExecutablePath(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_PythonExecutablePath(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PythonExecutablePath, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_PythonExecutablePath(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "String")
+}
+
+func (ec *executionContext) _ServerSettings_StartPaused(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_StartPaused(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.StartPaused, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_StartPaused(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_ShutdownTimeout(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_ShutdownTimeout(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ShutdownTimeout, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_ShutdownTimeout(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_BdecodeDepthLimit(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_BdecodeDepthLimit(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.BdecodeDepthLimit, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_BdecodeDepthLimit(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_BdecodeTokenLimit(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_BdecodeTokenLimit(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.BdecodeTokenLimit, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_BdecodeTokenLimit(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_AsyncIoThreads(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_AsyncIoThreads(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AsyncIoThreads, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_AsyncIoThreads(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_HashingThreads(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_HashingThreads(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.HashingThreads, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_HashingThreads(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_FilePoolSize(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_FilePoolSize(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.FilePoolSize, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_FilePoolSize(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_CheckingMemoryUse(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_CheckingMemoryUse(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.CheckingMemoryUse, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_CheckingMemoryUse(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_DiskQueueSize(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_DiskQueueSize(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.DiskQueueSize, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_DiskQueueSize(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_DiskIoType(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_DiskIoType(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.DiskIoType, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_DiskIoType(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_DiskIoReadMode(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_DiskIoReadMode(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.DiskIoReadMode, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_DiskIoReadMode(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_DiskIoWriteMode(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_DiskIoWriteMode(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.DiskIoWriteMode, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_DiskIoWriteMode(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_EnablePieceExtentAffinity(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_EnablePieceExtentAffinity(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EnablePieceExtentAffinity, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_EnablePieceExtentAffinity(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_EnableUploadSuggestions(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_EnableUploadSuggestions(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EnableUploadSuggestions, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_EnableUploadSuggestions(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_SendBufferWatermark(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_SendBufferWatermark(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SendBufferWatermark, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_SendBufferWatermark(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_SendBufferLowWatermark(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_SendBufferLowWatermark(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SendBufferLowWatermark, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_SendBufferLowWatermark(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_SendBufferWatermarkFactor(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_SendBufferWatermarkFactor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SendBufferWatermarkFactor, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_SendBufferWatermarkFactor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_ConnectionSpeed(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_ConnectionSpeed(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ConnectionSpeed, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_ConnectionSpeed(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_SeedingOutgoingConnections(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_SeedingOutgoingConnections(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SeedingOutgoingConnections, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_SeedingOutgoingConnections(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_SocketSendBufferSize(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_SocketSendBufferSize(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SocketSendBufferSize, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_SocketSendBufferSize(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_SocketReceiveBufferSize(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_SocketReceiveBufferSize(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SocketReceiveBufferSize, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_SocketReceiveBufferSize(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_SocketBacklogSize(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_SocketBacklogSize(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SocketBacklogSize, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_SocketBacklogSize(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_OutgoingPortsMin(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_OutgoingPortsMin(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.OutgoingPortsMin, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_OutgoingPortsMin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_OutgoingPortsMax(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_OutgoingPortsMax(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.OutgoingPortsMax, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_OutgoingPortsMax(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_UpnpLeaseDuration(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_UpnpLeaseDuration(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.UpnpLeaseDuration, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_UpnpLeaseDuration(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_PeerTos(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_PeerTos(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PeerTos, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_PeerTos(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_UtpTcpMixedMode(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_UtpTcpMixedMode(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.UtpTCPMixedMode, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_UtpTcpMixedMode(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_HostnameCacheTtl(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_HostnameCacheTtl(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.HostnameCacheTTL, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_HostnameCacheTtl(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_IdnSupportEnabled(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_IdnSupportEnabled(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.IdnSupportEnabled, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_IdnSupportEnabled(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_EnableMultiConnectionsFromSameIp(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_EnableMultiConnectionsFromSameIp(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EnableMultiConnectionsFromSameIP, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_EnableMultiConnectionsFromSameIp(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_EnableMultiConnectionsFromSamePeerId(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_EnableMultiConnectionsFromSamePeerId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EnableMultiConnectionsFromSamePeerID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_EnableMultiConnectionsFromSamePeerId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_ValidateHttpsTrackerCertificate(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_ValidateHttpsTrackerCertificate(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ValidateHTTPSTrackerCertificate, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_ValidateHttpsTrackerCertificate(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_SsrfMitigation(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_SsrfMitigation(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SsrfMitigation, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_SsrfMitigation(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_BlockPeersOnPrivilegedPorts(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_BlockPeersOnPrivilegedPorts(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.BlockPeersOnPrivilegedPorts, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_BlockPeersOnPrivilegedPorts(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_UploadSlotsBehavior(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_UploadSlotsBehavior(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.UploadSlotsBehavior, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_UploadSlotsBehavior(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_UploadChokingAlgorithm(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_UploadChokingAlgorithm(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.UploadChokingAlgorithm, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_UploadChokingAlgorithm(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_AnnounceToAllTrackers(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_AnnounceToAllTrackers(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AnnounceToAllTrackers, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_AnnounceToAllTrackers(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_AnnounceToAllTiers(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_AnnounceToAllTiers(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AnnounceToAllTiers, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *bool) graphql.Marshaler {
+			return ec.marshalOBoolean2ᚖbool(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_AnnounceToAllTiers(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ServerSettings_AnnounceIp(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_AnnounceIp(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AnnounceIP, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_AnnounceIp(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "String")
+}
+
+func (ec *executionContext) _ServerSettings_AnnouncePort(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_AnnouncePort(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AnnouncePort, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_AnnouncePort(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_MaxConcurrentHttpAnnounces(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_MaxConcurrentHttpAnnounces(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.MaxConcurrentHTTPAnnounces, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_MaxConcurrentHttpAnnounces(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_StopTrackerTimeout(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_StopTrackerTimeout(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.StopTrackerTimeout, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_StopTrackerTimeout(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_PeerTurnover(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_PeerTurnover(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PeerTurnover, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_PeerTurnover(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_PeerTurnoverCutoff(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_PeerTurnoverCutoff(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PeerTurnoverCutoff, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_PeerTurnoverCutoff(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_PeerTurnoverInterval(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_PeerTurnoverInterval(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PeerTurnoverInterval, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_PeerTurnoverInterval(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_RequestQueueSize(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_RequestQueueSize(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RequestQueueSize, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_RequestQueueSize(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_MaxOutstandingBlockRequests(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_MaxOutstandingBlockRequests(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.MaxOutstandingBlockRequests, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_MaxOutstandingBlockRequests(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_DhtBootstrapNodes(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_DhtBootstrapNodes(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.DhtBootstrapNodes, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_DhtBootstrapNodes(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "String")
+}
+
+func (ec *executionContext) _ServerSettings_WebtorrentStunServer(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_WebtorrentStunServer(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.WebtorrentStunServer, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_WebtorrentStunServer(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "String")
+}
+
+func (ec *executionContext) _ServerSettings_I2pInboundQuantity(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_I2pInboundQuantity(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.I2pInboundQuantity, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_I2pInboundQuantity(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_I2pOutboundQuantity(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_I2pOutboundQuantity(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.I2pOutboundQuantity, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_I2pOutboundQuantity(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_I2pInboundLength(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_I2pInboundLength(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.I2pInboundLength, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_I2pInboundLength(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_I2pOutboundLength(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_I2pOutboundLength(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.I2pOutboundLength, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_I2pOutboundLength(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_I2pInboundLengthVariance(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_I2pInboundLengthVariance(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.I2pInboundLengthVariance, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_I2pInboundLengthVariance(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
+func (ec *executionContext) _ServerSettings_I2pOutboundLengthVariance(ctx context.Context, field graphql.CollectedField, obj *ServerSettings) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ServerSettings_I2pOutboundLengthVariance(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.I2pOutboundLengthVariance, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ServerSettings_I2pOutboundLengthVariance(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ServerSettings", field, false, false, "Int")
+}
+
 func (ec *executionContext) _SyncApiResults_Categories(ctx context.Context, field graphql.CollectedField, obj *SyncAPIResults) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -7575,7 +10159,7 @@ func (ec *executionContext) unmarshalInputServerSettingsInput(ctx context.Contex
 		asMap[k] = v
 	}
 
-	fieldsInOrder := [...]string{"BittorrentProtocol", "ListenPort", "Upnp", "MaxConnec", "MaxConnecPerTorrent", "MaxUploads", "MaxUploadsPerTorrent", "I2pEnabled", "I2pAddress", "I2pPort", "I2pMixedMode", "I2pPexEnabled", "ProxyType", "ProxyIp", "ProxyPort", "ProxyAuthEnabled", "ProxyUsername", "ProxyHostnameLookup", "ProxyBittorrent", "ProxyPeerConnections", "ProxyRss", "ProxyMisc", "IpFilterEnabled", "IpFilterPath", "IpFilterTrackers", "BannedIPs", "ProxyPassword"}
+	fieldsInOrder := [...]string{"BittorrentProtocol", "ListenPort", "Upnp", "MaxConnec", "MaxConnecPerTorrent", "MaxUploads", "MaxUploadsPerTorrent", "I2pEnabled", "I2pAddress", "I2pPort", "I2pMixedMode", "I2pPexEnabled", "ProxyType", "ProxyIp", "ProxyPort", "ProxyAuthEnabled", "ProxyUsername", "ProxyHostnameLookup", "ProxyBittorrent", "ProxyPeerConnections", "ProxyRss", "ProxyMisc", "IpFilterEnabled", "IpFilterPath", "IpFilterTrackers", "BannedIPs", "ResumeDataStorageType", "TorrentContentRemoveOption", "CurrentNetworkInterface", "CurrentInterfaceAddress", "SaveResumeDataInterval", "SaveStatisticsInterval", "TorrentFileSizeLimit", "ConfirmTorrentRecheck", "RecheckCompletedTorrents", "AppInstanceName", "RefreshInterval", "ResolvePeerHostNames", "ResolvePeerCountries", "ConfirmRemoveAllTags", "ConfirmRemoveTrackerFromAllTorrents", "ReannounceWhenAddressChanged", "EnableEmbeddedTracker", "EmbeddedTrackerPort", "EmbeddedTrackerPortForwarding", "IgnoreSslErrors", "PythonExecutablePath", "StartPaused", "ShutdownTimeout", "BdecodeDepthLimit", "BdecodeTokenLimit", "AsyncIoThreads", "HashingThreads", "FilePoolSize", "CheckingMemoryUse", "DiskQueueSize", "DiskIoType", "DiskIoReadMode", "DiskIoWriteMode", "EnablePieceExtentAffinity", "EnableUploadSuggestions", "SendBufferWatermark", "SendBufferLowWatermark", "SendBufferWatermarkFactor", "ConnectionSpeed", "SeedingOutgoingConnections", "SocketSendBufferSize", "SocketReceiveBufferSize", "SocketBacklogSize", "OutgoingPortsMin", "OutgoingPortsMax", "UpnpLeaseDuration", "PeerTos", "UtpTcpMixedMode", "HostnameCacheTtl", "IdnSupportEnabled", "EnableMultiConnectionsFromSameIp", "EnableMultiConnectionsFromSamePeerId", "ValidateHttpsTrackerCertificate", "SsrfMitigation", "BlockPeersOnPrivilegedPorts", "UploadSlotsBehavior", "UploadChokingAlgorithm", "AnnounceToAllTrackers", "AnnounceToAllTiers", "AnnounceIp", "AnnouncePort", "MaxConcurrentHttpAnnounces", "StopTrackerTimeout", "PeerTurnover", "PeerTurnoverCutoff", "PeerTurnoverInterval", "RequestQueueSize", "MaxOutstandingBlockRequests", "DhtBootstrapNodes", "WebtorrentStunServer", "I2pInboundQuantity", "I2pOutboundQuantity", "I2pInboundLength", "I2pOutboundLength", "I2pInboundLengthVariance", "I2pOutboundLengthVariance", "ProxyPassword"}
 	for _, k := range fieldsInOrder {
 		v, ok := asMap[k]
 		if !ok {
@@ -7764,6 +10348,538 @@ func (ec *executionContext) unmarshalInputServerSettingsInput(ctx context.Contex
 				return it, err
 			}
 			it.BannedIPs = data
+		case "ResumeDataStorageType":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ResumeDataStorageType"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ResumeDataStorageType = data
+		case "TorrentContentRemoveOption":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("TorrentContentRemoveOption"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TorrentContentRemoveOption = data
+		case "CurrentNetworkInterface":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("CurrentNetworkInterface"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CurrentNetworkInterface = data
+		case "CurrentInterfaceAddress":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("CurrentInterfaceAddress"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CurrentInterfaceAddress = data
+		case "SaveResumeDataInterval":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("SaveResumeDataInterval"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SaveResumeDataInterval = data
+		case "SaveStatisticsInterval":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("SaveStatisticsInterval"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SaveStatisticsInterval = data
+		case "TorrentFileSizeLimit":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("TorrentFileSizeLimit"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TorrentFileSizeLimit = data
+		case "ConfirmTorrentRecheck":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ConfirmTorrentRecheck"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ConfirmTorrentRecheck = data
+		case "RecheckCompletedTorrents":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("RecheckCompletedTorrents"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.RecheckCompletedTorrents = data
+		case "AppInstanceName":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("AppInstanceName"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AppInstanceName = data
+		case "RefreshInterval":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("RefreshInterval"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.RefreshInterval = data
+		case "ResolvePeerHostNames":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ResolvePeerHostNames"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ResolvePeerHostNames = data
+		case "ResolvePeerCountries":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ResolvePeerCountries"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ResolvePeerCountries = data
+		case "ConfirmRemoveAllTags":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ConfirmRemoveAllTags"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ConfirmRemoveAllTags = data
+		case "ConfirmRemoveTrackerFromAllTorrents":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ConfirmRemoveTrackerFromAllTorrents"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ConfirmRemoveTrackerFromAllTorrents = data
+		case "ReannounceWhenAddressChanged":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ReannounceWhenAddressChanged"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ReannounceWhenAddressChanged = data
+		case "EnableEmbeddedTracker":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("EnableEmbeddedTracker"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.EnableEmbeddedTracker = data
+		case "EmbeddedTrackerPort":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("EmbeddedTrackerPort"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.EmbeddedTrackerPort = data
+		case "EmbeddedTrackerPortForwarding":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("EmbeddedTrackerPortForwarding"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.EmbeddedTrackerPortForwarding = data
+		case "IgnoreSslErrors":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("IgnoreSslErrors"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.IgnoreSslErrors = data
+		case "PythonExecutablePath":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("PythonExecutablePath"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PythonExecutablePath = data
+		case "StartPaused":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("StartPaused"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.StartPaused = data
+		case "ShutdownTimeout":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ShutdownTimeout"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ShutdownTimeout = data
+		case "BdecodeDepthLimit":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("BdecodeDepthLimit"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.BdecodeDepthLimit = data
+		case "BdecodeTokenLimit":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("BdecodeTokenLimit"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.BdecodeTokenLimit = data
+		case "AsyncIoThreads":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("AsyncIoThreads"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AsyncIoThreads = data
+		case "HashingThreads":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("HashingThreads"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.HashingThreads = data
+		case "FilePoolSize":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("FilePoolSize"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.FilePoolSize = data
+		case "CheckingMemoryUse":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("CheckingMemoryUse"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CheckingMemoryUse = data
+		case "DiskQueueSize":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("DiskQueueSize"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.DiskQueueSize = data
+		case "DiskIoType":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("DiskIoType"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.DiskIoType = data
+		case "DiskIoReadMode":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("DiskIoReadMode"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.DiskIoReadMode = data
+		case "DiskIoWriteMode":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("DiskIoWriteMode"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.DiskIoWriteMode = data
+		case "EnablePieceExtentAffinity":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("EnablePieceExtentAffinity"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.EnablePieceExtentAffinity = data
+		case "EnableUploadSuggestions":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("EnableUploadSuggestions"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.EnableUploadSuggestions = data
+		case "SendBufferWatermark":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("SendBufferWatermark"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SendBufferWatermark = data
+		case "SendBufferLowWatermark":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("SendBufferLowWatermark"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SendBufferLowWatermark = data
+		case "SendBufferWatermarkFactor":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("SendBufferWatermarkFactor"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SendBufferWatermarkFactor = data
+		case "ConnectionSpeed":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ConnectionSpeed"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ConnectionSpeed = data
+		case "SeedingOutgoingConnections":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("SeedingOutgoingConnections"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SeedingOutgoingConnections = data
+		case "SocketSendBufferSize":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("SocketSendBufferSize"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SocketSendBufferSize = data
+		case "SocketReceiveBufferSize":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("SocketReceiveBufferSize"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SocketReceiveBufferSize = data
+		case "SocketBacklogSize":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("SocketBacklogSize"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SocketBacklogSize = data
+		case "OutgoingPortsMin":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("OutgoingPortsMin"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.OutgoingPortsMin = data
+		case "OutgoingPortsMax":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("OutgoingPortsMax"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.OutgoingPortsMax = data
+		case "UpnpLeaseDuration":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("UpnpLeaseDuration"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.UpnpLeaseDuration = data
+		case "PeerTos":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("PeerTos"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PeerTos = data
+		case "UtpTcpMixedMode":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("UtpTcpMixedMode"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.UtpTCPMixedMode = data
+		case "HostnameCacheTtl":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("HostnameCacheTtl"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.HostnameCacheTTL = data
+		case "IdnSupportEnabled":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("IdnSupportEnabled"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.IdnSupportEnabled = data
+		case "EnableMultiConnectionsFromSameIp":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("EnableMultiConnectionsFromSameIp"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.EnableMultiConnectionsFromSameIP = data
+		case "EnableMultiConnectionsFromSamePeerId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("EnableMultiConnectionsFromSamePeerId"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.EnableMultiConnectionsFromSamePeerID = data
+		case "ValidateHttpsTrackerCertificate":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ValidateHttpsTrackerCertificate"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ValidateHTTPSTrackerCertificate = data
+		case "SsrfMitigation":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("SsrfMitigation"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SsrfMitigation = data
+		case "BlockPeersOnPrivilegedPorts":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("BlockPeersOnPrivilegedPorts"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.BlockPeersOnPrivilegedPorts = data
+		case "UploadSlotsBehavior":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("UploadSlotsBehavior"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.UploadSlotsBehavior = data
+		case "UploadChokingAlgorithm":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("UploadChokingAlgorithm"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.UploadChokingAlgorithm = data
+		case "AnnounceToAllTrackers":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("AnnounceToAllTrackers"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AnnounceToAllTrackers = data
+		case "AnnounceToAllTiers":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("AnnounceToAllTiers"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AnnounceToAllTiers = data
+		case "AnnounceIp":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("AnnounceIp"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AnnounceIP = data
+		case "AnnouncePort":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("AnnouncePort"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AnnouncePort = data
+		case "MaxConcurrentHttpAnnounces":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("MaxConcurrentHttpAnnounces"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.MaxConcurrentHTTPAnnounces = data
+		case "StopTrackerTimeout":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("StopTrackerTimeout"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.StopTrackerTimeout = data
+		case "PeerTurnover":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("PeerTurnover"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PeerTurnover = data
+		case "PeerTurnoverCutoff":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("PeerTurnoverCutoff"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PeerTurnoverCutoff = data
+		case "PeerTurnoverInterval":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("PeerTurnoverInterval"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PeerTurnoverInterval = data
+		case "RequestQueueSize":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("RequestQueueSize"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.RequestQueueSize = data
+		case "MaxOutstandingBlockRequests":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("MaxOutstandingBlockRequests"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.MaxOutstandingBlockRequests = data
+		case "DhtBootstrapNodes":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("DhtBootstrapNodes"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.DhtBootstrapNodes = data
+		case "WebtorrentStunServer":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("WebtorrentStunServer"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.WebtorrentStunServer = data
+		case "I2pInboundQuantity":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("I2pInboundQuantity"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.I2pInboundQuantity = data
+		case "I2pOutboundQuantity":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("I2pOutboundQuantity"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.I2pOutboundQuantity = data
+		case "I2pInboundLength":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("I2pInboundLength"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.I2pInboundLength = data
+		case "I2pOutboundLength":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("I2pOutboundLength"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.I2pOutboundLength = data
+		case "I2pInboundLengthVariance":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("I2pInboundLengthVariance"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.I2pInboundLengthVariance = data
+		case "I2pOutboundLengthVariance":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("I2pOutboundLengthVariance"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.I2pOutboundLengthVariance = data
 		case "ProxyPassword":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ProxyPassword"))
 			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
@@ -8808,6 +11924,386 @@ func (ec *executionContext) _ServerSettings(ctx context.Context, sel ast.Selecti
 			}
 		case "BannedIPs":
 			out.Values[i] = ec._ServerSettings_BannedIPs(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "ResumeDataStorageType":
+			out.Values[i] = ec._ServerSettings_ResumeDataStorageType(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "TorrentContentRemoveOption":
+			out.Values[i] = ec._ServerSettings_TorrentContentRemoveOption(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "CurrentNetworkInterface":
+			out.Values[i] = ec._ServerSettings_CurrentNetworkInterface(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "CurrentInterfaceAddress":
+			out.Values[i] = ec._ServerSettings_CurrentInterfaceAddress(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "SaveResumeDataInterval":
+			out.Values[i] = ec._ServerSettings_SaveResumeDataInterval(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "SaveStatisticsInterval":
+			out.Values[i] = ec._ServerSettings_SaveStatisticsInterval(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "TorrentFileSizeLimit":
+			out.Values[i] = ec._ServerSettings_TorrentFileSizeLimit(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "ConfirmTorrentRecheck":
+			out.Values[i] = ec._ServerSettings_ConfirmTorrentRecheck(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "RecheckCompletedTorrents":
+			out.Values[i] = ec._ServerSettings_RecheckCompletedTorrents(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "AppInstanceName":
+			out.Values[i] = ec._ServerSettings_AppInstanceName(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "RefreshInterval":
+			out.Values[i] = ec._ServerSettings_RefreshInterval(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "ResolvePeerHostNames":
+			out.Values[i] = ec._ServerSettings_ResolvePeerHostNames(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "ResolvePeerCountries":
+			out.Values[i] = ec._ServerSettings_ResolvePeerCountries(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "ConfirmRemoveAllTags":
+			out.Values[i] = ec._ServerSettings_ConfirmRemoveAllTags(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "ConfirmRemoveTrackerFromAllTorrents":
+			out.Values[i] = ec._ServerSettings_ConfirmRemoveTrackerFromAllTorrents(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "ReannounceWhenAddressChanged":
+			out.Values[i] = ec._ServerSettings_ReannounceWhenAddressChanged(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "EnableEmbeddedTracker":
+			out.Values[i] = ec._ServerSettings_EnableEmbeddedTracker(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "EmbeddedTrackerPort":
+			out.Values[i] = ec._ServerSettings_EmbeddedTrackerPort(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "EmbeddedTrackerPortForwarding":
+			out.Values[i] = ec._ServerSettings_EmbeddedTrackerPortForwarding(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "IgnoreSslErrors":
+			out.Values[i] = ec._ServerSettings_IgnoreSslErrors(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "PythonExecutablePath":
+			out.Values[i] = ec._ServerSettings_PythonExecutablePath(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "StartPaused":
+			out.Values[i] = ec._ServerSettings_StartPaused(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "ShutdownTimeout":
+			out.Values[i] = ec._ServerSettings_ShutdownTimeout(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "BdecodeDepthLimit":
+			out.Values[i] = ec._ServerSettings_BdecodeDepthLimit(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "BdecodeTokenLimit":
+			out.Values[i] = ec._ServerSettings_BdecodeTokenLimit(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "AsyncIoThreads":
+			out.Values[i] = ec._ServerSettings_AsyncIoThreads(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "HashingThreads":
+			out.Values[i] = ec._ServerSettings_HashingThreads(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "FilePoolSize":
+			out.Values[i] = ec._ServerSettings_FilePoolSize(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "CheckingMemoryUse":
+			out.Values[i] = ec._ServerSettings_CheckingMemoryUse(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "DiskQueueSize":
+			out.Values[i] = ec._ServerSettings_DiskQueueSize(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "DiskIoType":
+			out.Values[i] = ec._ServerSettings_DiskIoType(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "DiskIoReadMode":
+			out.Values[i] = ec._ServerSettings_DiskIoReadMode(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "DiskIoWriteMode":
+			out.Values[i] = ec._ServerSettings_DiskIoWriteMode(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "EnablePieceExtentAffinity":
+			out.Values[i] = ec._ServerSettings_EnablePieceExtentAffinity(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "EnableUploadSuggestions":
+			out.Values[i] = ec._ServerSettings_EnableUploadSuggestions(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "SendBufferWatermark":
+			out.Values[i] = ec._ServerSettings_SendBufferWatermark(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "SendBufferLowWatermark":
+			out.Values[i] = ec._ServerSettings_SendBufferLowWatermark(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "SendBufferWatermarkFactor":
+			out.Values[i] = ec._ServerSettings_SendBufferWatermarkFactor(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "ConnectionSpeed":
+			out.Values[i] = ec._ServerSettings_ConnectionSpeed(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "SeedingOutgoingConnections":
+			out.Values[i] = ec._ServerSettings_SeedingOutgoingConnections(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "SocketSendBufferSize":
+			out.Values[i] = ec._ServerSettings_SocketSendBufferSize(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "SocketReceiveBufferSize":
+			out.Values[i] = ec._ServerSettings_SocketReceiveBufferSize(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "SocketBacklogSize":
+			out.Values[i] = ec._ServerSettings_SocketBacklogSize(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "OutgoingPortsMin":
+			out.Values[i] = ec._ServerSettings_OutgoingPortsMin(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "OutgoingPortsMax":
+			out.Values[i] = ec._ServerSettings_OutgoingPortsMax(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "UpnpLeaseDuration":
+			out.Values[i] = ec._ServerSettings_UpnpLeaseDuration(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "PeerTos":
+			out.Values[i] = ec._ServerSettings_PeerTos(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "UtpTcpMixedMode":
+			out.Values[i] = ec._ServerSettings_UtpTcpMixedMode(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "HostnameCacheTtl":
+			out.Values[i] = ec._ServerSettings_HostnameCacheTtl(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "IdnSupportEnabled":
+			out.Values[i] = ec._ServerSettings_IdnSupportEnabled(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "EnableMultiConnectionsFromSameIp":
+			out.Values[i] = ec._ServerSettings_EnableMultiConnectionsFromSameIp(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "EnableMultiConnectionsFromSamePeerId":
+			out.Values[i] = ec._ServerSettings_EnableMultiConnectionsFromSamePeerId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "ValidateHttpsTrackerCertificate":
+			out.Values[i] = ec._ServerSettings_ValidateHttpsTrackerCertificate(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "SsrfMitigation":
+			out.Values[i] = ec._ServerSettings_SsrfMitigation(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "BlockPeersOnPrivilegedPorts":
+			out.Values[i] = ec._ServerSettings_BlockPeersOnPrivilegedPorts(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "UploadSlotsBehavior":
+			out.Values[i] = ec._ServerSettings_UploadSlotsBehavior(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "UploadChokingAlgorithm":
+			out.Values[i] = ec._ServerSettings_UploadChokingAlgorithm(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "AnnounceToAllTrackers":
+			out.Values[i] = ec._ServerSettings_AnnounceToAllTrackers(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "AnnounceToAllTiers":
+			out.Values[i] = ec._ServerSettings_AnnounceToAllTiers(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "AnnounceIp":
+			out.Values[i] = ec._ServerSettings_AnnounceIp(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "AnnouncePort":
+			out.Values[i] = ec._ServerSettings_AnnouncePort(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "MaxConcurrentHttpAnnounces":
+			out.Values[i] = ec._ServerSettings_MaxConcurrentHttpAnnounces(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "StopTrackerTimeout":
+			out.Values[i] = ec._ServerSettings_StopTrackerTimeout(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "PeerTurnover":
+			out.Values[i] = ec._ServerSettings_PeerTurnover(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "PeerTurnoverCutoff":
+			out.Values[i] = ec._ServerSettings_PeerTurnoverCutoff(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "PeerTurnoverInterval":
+			out.Values[i] = ec._ServerSettings_PeerTurnoverInterval(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "RequestQueueSize":
+			out.Values[i] = ec._ServerSettings_RequestQueueSize(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "MaxOutstandingBlockRequests":
+			out.Values[i] = ec._ServerSettings_MaxOutstandingBlockRequests(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "DhtBootstrapNodes":
+			out.Values[i] = ec._ServerSettings_DhtBootstrapNodes(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "WebtorrentStunServer":
+			out.Values[i] = ec._ServerSettings_WebtorrentStunServer(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "I2pInboundQuantity":
+			out.Values[i] = ec._ServerSettings_I2pInboundQuantity(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "I2pOutboundQuantity":
+			out.Values[i] = ec._ServerSettings_I2pOutboundQuantity(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "I2pInboundLength":
+			out.Values[i] = ec._ServerSettings_I2pInboundLength(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "I2pOutboundLength":
+			out.Values[i] = ec._ServerSettings_I2pOutboundLength(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "I2pInboundLengthVariance":
+			out.Values[i] = ec._ServerSettings_I2pInboundLengthVariance(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "I2pOutboundLengthVariance":
+			out.Values[i] = ec._ServerSettings_I2pOutboundLengthVariance(ctx, field, obj)
 			if out.Values[i] == graphql.RequiredNull {
 				out.Invalids++
 			}

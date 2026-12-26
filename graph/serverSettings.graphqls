@@ -1,4 +1,4 @@
-# One Server's Server settings (qBittorrent's WebUI Connection tab). Field names are qBittorrent's preference keys in
+# One Server's Server settings (qBittorrent's WebUI Connection and Advanced tabs). Field names are qBittorrent's preference keys in
 # PascalCase. Every setting is nullable: null means the Server did not report it (not supported). The proxy password
 # is write-only and never read.
 type ServerSettings {
@@ -29,6 +29,82 @@ type ServerSettings {
     IpFilterPath: String
     IpFilterTrackers: Boolean
     BannedIPs: String
+    ResumeDataStorageType: String
+    TorrentContentRemoveOption: String
+    CurrentNetworkInterface: String
+    CurrentInterfaceAddress: String
+    SaveResumeDataInterval: Int
+    SaveStatisticsInterval: Int
+    TorrentFileSizeLimit: Int
+    ConfirmTorrentRecheck: Boolean
+    RecheckCompletedTorrents: Boolean
+    AppInstanceName: String
+    RefreshInterval: Int
+    ResolvePeerHostNames: Boolean
+    ResolvePeerCountries: Boolean
+    ConfirmRemoveAllTags: Boolean
+    ConfirmRemoveTrackerFromAllTorrents: Boolean
+    ReannounceWhenAddressChanged: Boolean
+    EnableEmbeddedTracker: Boolean
+    EmbeddedTrackerPort: Int
+    EmbeddedTrackerPortForwarding: Boolean
+    IgnoreSslErrors: Boolean
+    PythonExecutablePath: String
+    StartPaused: Boolean
+    ShutdownTimeout: Int
+    BdecodeDepthLimit: Int
+    BdecodeTokenLimit: Int
+    AsyncIoThreads: Int
+    HashingThreads: Int
+    FilePoolSize: Int
+    CheckingMemoryUse: Int
+    DiskQueueSize: Int
+    DiskIoType: Int
+    DiskIoReadMode: Int
+    DiskIoWriteMode: Int
+    EnablePieceExtentAffinity: Boolean
+    EnableUploadSuggestions: Boolean
+    SendBufferWatermark: Int
+    SendBufferLowWatermark: Int
+    SendBufferWatermarkFactor: Int
+    ConnectionSpeed: Int
+    SeedingOutgoingConnections: Boolean
+    SocketSendBufferSize: Int
+    SocketReceiveBufferSize: Int
+    SocketBacklogSize: Int
+    OutgoingPortsMin: Int
+    OutgoingPortsMax: Int
+    UpnpLeaseDuration: Int
+    PeerTos: Int
+    UtpTcpMixedMode: Int
+    HostnameCacheTtl: Int
+    IdnSupportEnabled: Boolean
+    EnableMultiConnectionsFromSameIp: Boolean
+    EnableMultiConnectionsFromSamePeerId: Boolean
+    ValidateHttpsTrackerCertificate: Boolean
+    SsrfMitigation: Boolean
+    BlockPeersOnPrivilegedPorts: Boolean
+    UploadSlotsBehavior: Int
+    UploadChokingAlgorithm: Int
+    AnnounceToAllTrackers: Boolean
+    AnnounceToAllTiers: Boolean
+    AnnounceIp: String
+    AnnouncePort: Int
+    MaxConcurrentHttpAnnounces: Int
+    StopTrackerTimeout: Int
+    PeerTurnover: Int
+    PeerTurnoverCutoff: Int
+    PeerTurnoverInterval: Int
+    RequestQueueSize: Int
+    MaxOutstandingBlockRequests: Int
+    DhtBootstrapNodes: String
+    WebtorrentStunServer: String
+    I2pInboundQuantity: Int
+    I2pOutboundQuantity: Int
+    I2pInboundLength: Int
+    I2pOutboundLength: Int
+    I2pInboundLengthVariance: Int
+    I2pOutboundLengthVariance: Int
 }
 
 extend type Query {
@@ -65,6 +141,82 @@ input ServerSettingsInput {
     IpFilterPath: String
     IpFilterTrackers: Boolean
     BannedIPs: String
+    ResumeDataStorageType: String
+    TorrentContentRemoveOption: String
+    CurrentNetworkInterface: String
+    CurrentInterfaceAddress: String
+    SaveResumeDataInterval: Int
+    SaveStatisticsInterval: Int
+    TorrentFileSizeLimit: Int
+    ConfirmTorrentRecheck: Boolean
+    RecheckCompletedTorrents: Boolean
+    AppInstanceName: String
+    RefreshInterval: Int
+    ResolvePeerHostNames: Boolean
+    ResolvePeerCountries: Boolean
+    ConfirmRemoveAllTags: Boolean
+    ConfirmRemoveTrackerFromAllTorrents: Boolean
+    ReannounceWhenAddressChanged: Boolean
+    EnableEmbeddedTracker: Boolean
+    EmbeddedTrackerPort: Int
+    EmbeddedTrackerPortForwarding: Boolean
+    IgnoreSslErrors: Boolean
+    PythonExecutablePath: String
+    StartPaused: Boolean
+    ShutdownTimeout: Int
+    BdecodeDepthLimit: Int
+    BdecodeTokenLimit: Int
+    AsyncIoThreads: Int
+    HashingThreads: Int
+    FilePoolSize: Int
+    CheckingMemoryUse: Int
+    DiskQueueSize: Int
+    DiskIoType: Int
+    DiskIoReadMode: Int
+    DiskIoWriteMode: Int
+    EnablePieceExtentAffinity: Boolean
+    EnableUploadSuggestions: Boolean
+    SendBufferWatermark: Int
+    SendBufferLowWatermark: Int
+    SendBufferWatermarkFactor: Int
+    ConnectionSpeed: Int
+    SeedingOutgoingConnections: Boolean
+    SocketSendBufferSize: Int
+    SocketReceiveBufferSize: Int
+    SocketBacklogSize: Int
+    OutgoingPortsMin: Int
+    OutgoingPortsMax: Int
+    UpnpLeaseDuration: Int
+    PeerTos: Int
+    UtpTcpMixedMode: Int
+    HostnameCacheTtl: Int
+    IdnSupportEnabled: Boolean
+    EnableMultiConnectionsFromSameIp: Boolean
+    EnableMultiConnectionsFromSamePeerId: Boolean
+    ValidateHttpsTrackerCertificate: Boolean
+    SsrfMitigation: Boolean
+    BlockPeersOnPrivilegedPorts: Boolean
+    UploadSlotsBehavior: Int
+    UploadChokingAlgorithm: Int
+    AnnounceToAllTrackers: Boolean
+    AnnounceToAllTiers: Boolean
+    AnnounceIp: String
+    AnnouncePort: Int
+    MaxConcurrentHttpAnnounces: Int
+    StopTrackerTimeout: Int
+    PeerTurnover: Int
+    PeerTurnoverCutoff: Int
+    PeerTurnoverInterval: Int
+    RequestQueueSize: Int
+    MaxOutstandingBlockRequests: Int
+    DhtBootstrapNodes: String
+    WebtorrentStunServer: String
+    I2pInboundQuantity: Int
+    I2pOutboundQuantity: Int
+    I2pInboundLength: Int
+    I2pOutboundLength: Int
+    I2pInboundLengthVariance: Int
+    I2pOutboundLengthVariance: Int
     ProxyPassword: String
 }
 

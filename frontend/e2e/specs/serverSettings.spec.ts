@@ -176,3 +176,29 @@ test("copying one Server's values to another makes the Connection tab match, exc
 		await resetConnectionSettings(request);
 	}
 });
+
+test("an Advanced setting edited in KiB is stored by the Server in bytes", async ({ page, request }) => {
+	const DISK_QUEUE = "Disk queue size";
+	const original = (await getServerSettings(request, SERVER_ONE)).disk_queue_size as number;
+	await setServerSettings(request, SERVER_ONE, { disk_queue_size: 1048576 });
+	try {
+		const settings = new ServerSettingsPage(page);
+		await settings.open();
+		await settings.openSection("libtorrent");
+		await expect(await settings.cell(DISK_QUEUE, SERVER_ONE.url)).toContainText("1024 KiB");
+
+		await settings.typeValue(DISK_QUEUE, SERVER_ONE.url, "4096");
+		await settings.reviewAndApply.click();
+		const plan = settings.planFor(SERVER_ONE.url);
+		await expect(plan).toContainText(`${DISK_QUEUE}1024 KiB → 4096 KiB`);
+		await settings.confirmation.getByRole("button", { name: "Apply", exact: true }).click();
+
+		await expect(plan).toContainText("Applied");
+		await expect(plan).not.toContainText("Unapplied change");
+		await settings.confirmation.getByRole("button", { name: "Close", exact: true }).click();
+		expect((await getServerSettings(request, SERVER_ONE)).disk_queue_size).toBe(4194304);
+		await expect(await settings.cell(DISK_QUEUE, SERVER_ONE.url)).toContainText("4096 KiB");
+	} finally {
+		await setServerSettings(request, SERVER_ONE, { disk_queue_size: original });
+	}
+});

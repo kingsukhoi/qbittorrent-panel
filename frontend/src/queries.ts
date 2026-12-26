@@ -1,4 +1,4 @@
-import { CONNECTION_SETTINGS, graphqlField } from "./lib/serverSettings";
+import { SERVER_SETTINGS, graphqlField } from "./lib/serverSettings";
 
 export const GET_TORRENTS = `
     query GetTorrents($categories: [String!], $servers: [String!]) {
@@ -225,7 +225,7 @@ export const GET_SERVER_SETTINGS = `
     query GetServerSettings($servers: [String!]) {
         ServerSettings(servers: $servers) {
             Server
-${CONNECTION_SETTINGS.filter((def) => def.kind.type !== "password")
+${SERVER_SETTINGS.filter((def) => def.kind.type !== "password")
 	.map((def) => `            ${graphqlField(def.key)}`)
 	.join("\n")}
         }

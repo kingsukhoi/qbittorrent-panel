@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
 import { type GraphQLErrorEntry, graphqlClient } from "../lib/graphqlClient";
 import {
-	CONNECTION_SETTINGS,
+	SERVER_SETTINGS,
 	graphqlField,
 	type ServerColumn,
 	type ServerPlan,
@@ -43,7 +43,7 @@ export function useServerSettings() {
 			const columns: ServerColumn[] = [
 				...entries.map((entry) => ({
 					server: entry.Server,
-					values: toServerValues(CONNECTION_SETTINGS, entry),
+					values: toServerValues(SERVER_SETTINGS, entry),
 				})),
 				...unavailableServers(errors).map((u) => ({
 					server: u.Server,
@@ -72,7 +72,7 @@ export function useApplyServerSettings() {
 				const { entries } = await readServerSettings([server]);
 				const entry = entries.find((e) => e.Server === server);
 				if (!entry) return null;
-				const values = toServerValues(CONNECTION_SETTINGS, entry);
+				const values = toServerValues(SERVER_SETTINGS, entry);
 				queryClient.setQueryData<ServerColumn[]>(QUERY_KEY, (columns) =>
 					columns?.map((c) => (c.server === server ? { server, values } : c)),
 				);

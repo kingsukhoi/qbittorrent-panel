@@ -1,15 +1,18 @@
 import { describe, expect, it } from "vitest";
 import {
+	ADVANCED_SETTINGS,
 	buildApplyPlan,
 	buildSections,
 	copyServerValues,
 	draftOnEveryServer,
 	draftSummary,
 	formatValue,
+	fromInputValue,
 	reconcile,
 	type ServerPlan,
 	type SettingDef,
 	setDraft,
+	toInputValue,
 	undoDraft,
 } from "./serverSettings";
 
@@ -20,6 +23,13 @@ const upnp: SettingDef = {
 	section: "Listening port",
 	kind: { type: "bool" },
 };
+
+/** An Advanced setting's real definition. */
+function advanced(key: string): SettingDef {
+	const def = ADVANCED_SETTINGS.find((d) => d.key === key);
+	if (!def) throw new Error(`No Advanced setting ${key}`);
+	return def;
+}
 
 describe("buildSections", () => {
 	it("marks the cell that differs from the majority value", () => {
@@ -184,6 +194,96 @@ describe("formatValue", () => {
 		};
 
 		expect(formatValue(protocol, 1)).toBe("TCP");
+	});
+
+	it("shows a byte-based setting in KiB, as qBittorrent's WebUI does", () => {
+		expect(formatValue(advanced("disk_queue_size"), 1048576)).toBe("1024 KiB");
+	});
+
+	it("shows the .torrent file size limit in MiB", () => {
+		expect(formatValue(advanced("torrent_file_size_limit"), 104857600)).toBe(
+			"100 MiB",
+		);
+	});
+
+	it("rounds a byte value that is not a whole KiB to two decimals", () => {
+		expect(formatValue(advanced("socket_send_buffer_size"), 1000)).toBe(
+			"0.98 KiB",
+		);
+	});
+
+	it("labels special values the way qBittorrent's WebUI does", () => {
+		expect([
+			formatValue(advanced("shutdown_timeout"), -1),
+			formatValue(advanced("shutdown_timeout"), 30),
+			formatValue(advanced("outgoing_ports_min"), 0),
+			formatValue(advanced("outgoing_ports_max"), 0),
+			formatValue(advanced("upnp_lease_duration"), 0),
+			formatValue(advanced("announce_port"), 0),
+			formatValue(advanced("announce_port"), 6881),
+			formatValue(advanced("socket_receive_buffer_size"), 0),
+			formatValue(advanced("stop_tracker_timeout"), 0),
+			formatValue(advanced("save_resume_data_interval"), 0),
+		]).toEqual([
+			"unlimited",
+			"30 s",
+			"disabled",
+			"disabled",
+			"permanent lease",
+			"use the listening port",
+			"6881",
+			"system default",
+			"disabled",
+			"disabled",
+		]);
+	});
+
+	it("leaves settings the API already gives in KiB or MiB unconverted", () => {
+		expect([
+			formatValue(advanced("send_buffer_watermark"), 500),
+			formatValue(advanced("checking_memory_use"), 32),
+		]).toEqual(["500 KiB", "32 MiB"]);
+	});
+});
+
+describe("editing a value", () => {
+	it("edits a byte-based setting in KiB and sends it as bytes", () => {
+		const def = advanced("disk_queue_size");
+		expect(toInputValue(def, 1048576)).toBe("1024");
+		expect(fromInputValue(def, "2048")).toBe(2097152);
+	});
+
+	it("edits the .torrent file size limit in MiB and sends it as bytes", () => {
+		const def = advanced("torrent_file_size_limit");
+		expect(toInputValue(def, 104857600)).toBe("100");
+		expect(fromInputValue(def, "1.5")).toBe(1572864);
+	});
+
+	it("rounds a typed value to whole bytes", () => {
+		expect(fromInputValue(advanced("socket_send_buffer_size"), "0.0001")).toBe(
+			0,
+		);
+		expect(fromInputValue(advanced("disk_queue_size"), "1.0005")).toBe(1025);
+	});
+
+	it("offers the exact value for editing, so keeping it as is gives back the same bytes", () => {
+		const def = advanced("socket_receive_buffer_size");
+		expect(fromInputValue(def, toInputValue(def, 1000))).toBe(1000);
+	});
+
+	it("rejects a number field left empty or not a number", () => {
+		const def = advanced("disk_queue_size");
+		expect([fromInputValue(def, ""), fromInputValue(def, "abc")]).toEqual([
+			null,
+			null,
+		]);
+	});
+
+	it("keeps unconverted numbers and text as typed", () => {
+		expect(fromInputValue(advanced("send_buffer_watermark"), "500")).toBe(500);
+		expect(fromInputValue(advanced("announce_ip"), " 10.0.0.1")).toBe(
+			" 10.0.0.1",
+		);
 	});
 });
 

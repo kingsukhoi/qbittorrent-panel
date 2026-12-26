@@ -12,7 +12,19 @@ export type ServerValues = Partial<Record<string, SettingValue>>;
 export type SettingKind =
 	| { type: "bool" }
 	| { type: "enum"; options: { value: SettingValue; label: string }[] }
-	| { type: "number"; unit?: string; zeroOrLessIsUnlimited?: boolean }
+	| {
+			type: "number";
+			unit?: string;
+			/**
+			 * How many of qBittorrent's API units make one shown unit, e.g. 1024
+			 * for a byte-based setting shown in KiB. Values stay in API units;
+			 * only showing and typing them converts.
+			 */
+			scale?: number;
+			/** Values with their own meaning, shown by label instead of number, e.g. 0 = "disabled". */
+			specials?: { value: number; label: string }[];
+			zeroOrLessIsUnlimited?: boolean;
+	  }
 	| { type: "text" }
 	| { type: "password" };
 
@@ -146,9 +158,54 @@ export function formatValue(def: SettingDef, value: SettingValue): string {
 			) {
 				return "unlimited";
 			}
-			return kind.unit ? `${value} ${kind.unit}` : String(value);
+			{
+				const special = kind.specials?.find((sp) => sp.value === value);
+				if (special) return special.label;
+				const shown =
+					kind.scale && typeof value === "number"
+						? Math.round((value / kind.scale) * 100) / 100
+						: value;
+				return kind.unit ? `${shown} ${kind.unit}` : String(shown);
+			}
 		default:
 			return String(value);
+	}
+}
+
+/**
+ * A Reported value as a number, text or password input offers it for editing,
+ * in the unit the page shows. Exact, not rounded, so keeping it unchanged
+ * gives back the same value.
+ */
+export function toInputValue(def: SettingDef, value: SettingValue): string {
+	const { kind } = def;
+	if (kind.type === "number" && kind.scale && typeof value === "number") {
+		return String(value / kind.scale);
+	}
+	return String(value);
+}
+
+/**
+ * What a number, text or password input holds, as the value to draft: a
+ * number in the page's unit becomes qBittorrent's API unit, rounded to whole
+ * bytes. null when there is nothing to draft: a number field that is empty or
+ * not a number, or an empty password.
+ */
+export function fromInputValue(
+	def: SettingDef,
+	typed: string,
+): SettingValue | null {
+	const { kind } = def;
+	switch (kind.type) {
+		case "number": {
+			const n = Number(typed);
+			if (typed.trim() === "" || !Number.isFinite(n)) return null;
+			return kind.scale ? Math.round(n * kind.scale) : n;
+		}
+		case "password":
+			return typed === "" ? null : typed;
+		default:
+			return typed;
 	}
 }
 
@@ -296,6 +353,262 @@ export const CONNECTION_SETTINGS: SettingDef[] = [
 	),
 	bool("ip_filter_trackers", "Apply to trackers", "IP filtering"),
 	text("banned_IPs", "Manually banned IP addresses", "IP filtering"),
+];
+
+const KIB = 1024;
+const MIB = 1024 * 1024;
+
+const enumOf = (
+	key: string,
+	label: string,
+	section: string,
+	options: [SettingValue, string][],
+): SettingDef => ({
+	key,
+	label,
+	tab: "Connection",
+	section,
+	kind: {
+		type: "enum",
+		options: options.map(([value, label]) => ({ value, label })),
+	},
+});
+
+const QBT = "qBittorrent";
+const LT = "libtorrent";
+const DISK_IO_MODES: [SettingValue, string][] = [
+	[0, "Disable OS cache"],
+	[1, "Enable OS cache"],
+];
+
+/**
+ * The settings of qBittorrent 5.3.1's WebUI Advanced tab, in its order. Rows
+ * the WebUI hides with libtorrent 2.1 on Linux are left out: disk_cache,
+ * disk_cache_ttl, enable_coalesce_read_write, memory_working_set_limit and
+ * mark_of_the_web. See "Field list (verified)" in .scratch/server-settings/spec.md.
+ */
+export const ADVANCED_SETTINGS: SettingDef[] = [
+	enumOf("resume_data_storage_type", "Resume data storage type", QBT, [
+		["Legacy", "Fastresume files"],
+		["SQLite", "SQLite database (experimental)"],
+	]),
+	enumOf(
+		"torrent_content_remove_option",
+		"Torrent content removing mode",
+		QBT,
+		[
+			["Delete", "Delete files permanently"],
+			["MoveToTrash", "Move files to trash (if possible)"],
+		],
+	),
+	serverSpecific(text("current_network_interface", "Network interface", QBT)),
+	serverSpecific(
+		text("current_interface_address", "Optional IP address to bind to", QBT),
+	),
+	number("save_resume_data_interval", "Save resume data interval", QBT, {
+		unit: "min",
+		specials: [{ value: 0, label: "disabled" }],
+	}),
+	number("save_statistics_interval", "Save statistics interval", QBT, {
+		unit: "min",
+		specials: [{ value: 0, label: "disabled" }],
+	}),
+	number("torrent_file_size_limit", ".torrent file size limit", QBT, {
+		unit: "MiB",
+		scale: MIB,
+	}),
+	bool("confirm_torrent_recheck", "Confirm torrent recheck", QBT),
+	bool("recheck_completed_torrents", "Recheck torrents on completion", QBT),
+	serverSpecific(
+		text("app_instance_name", "Customize application instance name", QBT),
+	),
+	number("refresh_interval", "Refresh interval", QBT, { unit: "ms" }),
+	bool("resolve_peer_host_names", "Resolve peer host names", QBT),
+	bool("resolve_peer_countries", "Resolve peer countries", QBT),
+	bool("confirm_remove_all_tags", "Confirm removal of all tags", QBT),
+	bool(
+		"confirm_remove_tracker_from_all_torrents",
+		"Confirm removal of tracker from all torrents",
+		QBT,
+	),
+	bool(
+		"reannounce_when_address_changed",
+		"Reannounce to all trackers when IP or port changed",
+		QBT,
+	),
+	bool("enable_embedded_tracker", "Enable embedded tracker", QBT),
+	serverSpecific(number("embedded_tracker_port", "Embedded tracker port", QBT)),
+	bool(
+		"embedded_tracker_port_forwarding",
+		"Enable port forwarding for embedded tracker",
+		QBT,
+	),
+	bool("ignore_ssl_errors", "Ignore SSL errors", QBT),
+	text("python_executable_path", "Python executable path", QBT),
+	bool("start_paused", "Start BitTorrent session in paused state", QBT),
+	number("shutdown_timeout", "BitTorrent session shutdown timeout", QBT, {
+		unit: "s",
+		specials: [{ value: -1, label: "unlimited" }],
+	}),
+
+	number("bdecode_depth_limit", "Bdecode depth limit", LT),
+	number("bdecode_token_limit", "Bdecode token limit", LT),
+	number("async_io_threads", "Asynchronous I/O threads", LT),
+	number("hashing_threads", "Hashing threads", LT),
+	number("file_pool_size", "File pool size", LT),
+	number(
+		"checking_memory_use",
+		"Outstanding memory when checking torrents",
+		LT,
+		{
+			unit: "MiB",
+		},
+	),
+	number("disk_queue_size", "Disk queue size", LT, { unit: "KiB", scale: KIB }),
+	enumOf("disk_io_type", "Disk IO type", LT, [
+		[0, "Default"],
+		[1, "Memory mapped files"],
+		[2, "POSIX-compliant"],
+		[3, "Simple pread/pwrite"],
+		[4, "Pread/pwrite"],
+	]),
+	enumOf("disk_io_read_mode", "Disk IO read mode", LT, DISK_IO_MODES),
+	enumOf("disk_io_write_mode", "Disk IO write mode", LT, [
+		...DISK_IO_MODES,
+		[2, "Write-through"],
+	]),
+	bool("enable_piece_extent_affinity", "Use piece extent affinity", LT),
+	bool("enable_upload_suggestions", "Send upload piece suggestions", LT),
+	number("send_buffer_watermark", "Send buffer watermark", LT, { unit: "KiB" }),
+	number("send_buffer_low_watermark", "Send buffer low watermark", LT, {
+		unit: "KiB",
+	}),
+	number("send_buffer_watermark_factor", "Send buffer watermark factor", LT, {
+		unit: "%",
+	}),
+	number("connection_speed", "Outgoing connections per second", LT),
+	bool(
+		"seeding_outgoing_connections",
+		"Make outgoing connections for seeding torrents",
+		LT,
+	),
+	number("socket_send_buffer_size", "Socket send buffer size", LT, {
+		unit: "KiB",
+		scale: KIB,
+		specials: [{ value: 0, label: "system default" }],
+	}),
+	number("socket_receive_buffer_size", "Socket receive buffer size", LT, {
+		unit: "KiB",
+		scale: KIB,
+		specials: [{ value: 0, label: "system default" }],
+	}),
+	number("socket_backlog_size", "Socket backlog size", LT),
+	number("outgoing_ports_min", "Outgoing ports (Min)", LT, {
+		specials: [{ value: 0, label: "disabled" }],
+	}),
+	number("outgoing_ports_max", "Outgoing ports (Max)", LT, {
+		specials: [{ value: 0, label: "disabled" }],
+	}),
+	number("upnp_lease_duration", "UPnP lease duration", LT, {
+		unit: "s",
+		specials: [{ value: 0, label: "permanent lease" }],
+	}),
+	number("peer_tos", "Differentiated Services Code Point (DSCP)", LT),
+	enumOf("utp_tcp_mixed_mode", "μTP-TCP mixed mode algorithm", LT, [
+		[0, "Prefer TCP"],
+		[1, "Peer proportional (throttles TCP)"],
+	]),
+	number(
+		"hostname_cache_ttl",
+		"Internal hostname resolver cache expiry interval",
+		LT,
+		{ unit: "s" },
+	),
+	bool(
+		"idn_support_enabled",
+		"Support internationalized domain name (IDN)",
+		LT,
+	),
+	bool(
+		"enable_multi_connections_from_same_ip",
+		"Allow multiple connections from the same IP address",
+		LT,
+	),
+	bool(
+		"enable_multi_connections_from_same_peer_id",
+		"Allow multiple connections from the same peer ID",
+		LT,
+	),
+	bool(
+		"validate_https_tracker_certificate",
+		"Validate HTTPS tracker certificates",
+		LT,
+	),
+	bool("ssrf_mitigation", "Server-side request forgery (SSRF) mitigation", LT),
+	bool(
+		"block_peers_on_privileged_ports",
+		"Disallow connection to peers on privileged ports",
+		LT,
+	),
+	enumOf("upload_slots_behavior", "Upload slots behavior", LT, [
+		[0, "Fixed slots"],
+		[1, "Upload rate based"],
+	]),
+	enumOf("upload_choking_algorithm", "Upload choking algorithm", LT, [
+		[0, "Round-robin"],
+		[1, "Fastest upload"],
+		[2, "Anti-leech"],
+	]),
+	bool(
+		"announce_to_all_trackers",
+		"Always announce to all trackers in a tier",
+		LT,
+	),
+	bool("announce_to_all_tiers", "Always announce to all tiers", LT),
+	serverSpecific(text("announce_ip", "IP address reported to trackers", LT)),
+	serverSpecific(
+		number("announce_port", "Port reported to trackers", LT, {
+			specials: [{ value: 0, label: "use the listening port" }],
+		}),
+	),
+	number("max_concurrent_http_announces", "Max concurrent HTTP announces", LT),
+	number("stop_tracker_timeout", "Stop tracker timeout", LT, {
+		unit: "s",
+		specials: [{ value: 0, label: "disabled" }],
+	}),
+	number("peer_turnover", "Peer turnover disconnect percentage", LT, {
+		unit: "%",
+	}),
+	number("peer_turnover_cutoff", "Peer turnover threshold percentage", LT, {
+		unit: "%",
+	}),
+	number("peer_turnover_interval", "Peer turnover disconnect interval", LT, {
+		unit: "s",
+	}),
+	number(
+		"request_queue_size",
+		"Maximum outstanding requests to a single peer",
+		LT,
+	),
+	number(
+		"max_outstanding_block_requests",
+		"Maximum outstanding block requests",
+		LT,
+	),
+	text("dht_bootstrap_nodes", "DHT bootstrap nodes", LT),
+	text("webtorrent_stun_server", "WebTorrent STUN server", LT),
+	number("i2p_inbound_quantity", "I2P inbound quantity", LT),
+	number("i2p_outbound_quantity", "I2P outbound quantity", LT),
+	number("i2p_inbound_length", "I2P inbound length", LT),
+	number("i2p_outbound_length", "I2P outbound length", LT),
+	number("i2p_inbound_length_variance", "I2P inbound length variance", LT),
+	number("i2p_outbound_length_variance", "I2P outbound length variance", LT),
+].map((def) => ({ ...def, tab: "Advanced" }));
+
+/** Every Server setting the page shows: the Connection tab, then the Advanced tab. */
+export const SERVER_SETTINGS: SettingDef[] = [
+	...CONNECTION_SETTINGS,
+	...ADVANCED_SETTINGS,
 ];
 
 /**

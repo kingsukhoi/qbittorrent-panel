@@ -23,12 +23,13 @@ import {
 	buildApplyPlan,
 	buildSections,
 	type Cell,
-	CONNECTION_SETTINGS,
+	SERVER_SETTINGS,
 	copyServerValues,
 	type Drafts,
 	draftOnEveryServer,
 	draftSummary,
 	formatValue,
+	fromInputValue,
 	isCopyable,
 	type Row,
 	type Section,
@@ -37,6 +38,7 @@ import {
 	type SettingDef,
 	type SettingValue,
 	setDraft,
+	toInputValue,
 	undoDraft,
 } from "../lib/serverSettings";
 
@@ -74,7 +76,7 @@ export default function ServerSettingsPage() {
 		// is unavailable, as on the Torrents and RSS pages.
 		body = <InitialLoadStatus query={query} />;
 	} else {
-		const sections = buildSections(CONNECTION_SETTINGS, columns);
+		const sections = buildSections(SERVER_SETTINGS, columns);
 		const tabs = [...new Set(sections.map((s) => s.tab))];
 		const tableWidth = `${SETTING_COLUMN_REM + SERVER_COLUMN_REM * columns.length}rem`;
 		body = (
@@ -152,8 +154,7 @@ export default function ServerSettingsPage() {
 				<button
 					type="button"
 					onClick={() =>
-						columns &&
-						setPlan(buildApplyPlan(CONNECTION_SETTINGS, columns, drafts))
+						columns && setPlan(buildApplyPlan(SERVER_SETTINGS, columns, drafts))
 					}
 					disabled={summary.changes === 0}
 					className="px-3 py-1 text-sm rounded bg-(--qbt-accent) hover:bg-(--qbt-accent)/80 text-white disabled:opacity-50 disabled:cursor-not-allowed"
@@ -175,13 +176,7 @@ export default function ServerSettingsPage() {
 					if (columns && copySource !== null) {
 						const source = copySource;
 						setDrafts((d) =>
-							copyServerValues(
-								d,
-								CONNECTION_SETTINGS,
-								columns,
-								source,
-								targets,
-							),
+							copyServerValues(d, SERVER_SETTINGS, columns, source, targets),
 						);
 					}
 					setCopySource(null);
@@ -540,18 +535,16 @@ function EditableCell({
 			<CellInput
 				def={def}
 				name={name}
-				initial={kind.type === "password" ? "" : String(value ?? "")}
+				initial={
+					kind.type === "password" || value === undefined
+						? ""
+						: toInputValue(def, value)
+				}
 				onDone={(typed) => {
 					setEditing(false);
 					if (typed === null) return;
-					if (kind.type === "password") {
-						if (typed !== "") onSet(typed);
-					} else if (kind.type === "number") {
-						if (typed.trim() !== "" && Number.isFinite(Number(typed)))
-							onSet(Number(typed));
-					} else {
-						onSet(typed);
-					}
+					const next = fromInputValue(def, typed);
+					if (next !== null) onSet(next);
 				}}
 			/>
 		);
