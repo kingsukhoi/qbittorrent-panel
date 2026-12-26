@@ -102,9 +102,9 @@
     "semantic_hash": "1dd403b831f0398e845b6019eb709915"
   },
   "frontend/src/queries.ts": {
-    "mtime": 1798243159.6943552,
-    "seen": 1798243256.402688,
-    "ast_hash": "523932c286b136b2dcd3435eb51d0b70",
+    "mtime": 1798280301.6671314,
+    "seen": 1798280317.109366,
+    "ast_hash": "89991c40b3f9fe55db39eff9ee639dbf",
     "semantic_hash": ""
   },
   "frontend/src/types.ts": {
@@ -174,15 +174,15 @@
     "semantic_hash": "9aa92dbf2049f9f73306209cef92579e"
   },
   "pkg/gqlGenerated/exec.go": {
-    "mtime": 1798242934.213759,
-    "seen": 1798243256.402696,
-    "ast_hash": "9f2643f2da77b6394f50d995b28f3ce3",
+    "mtime": 1798280280.7906122,
+    "seen": 1798280317.109375,
+    "ast_hash": "6db07834c868bc921d6ca6f5b10e9377",
     "semantic_hash": ""
   },
   "pkg/gqlGenerated/models_gen.go": {
-    "mtime": 1798242933.9252055,
-    "seen": 1798243256.402696,
-    "ast_hash": "2efc8a4e688a322009afb1554106d9db",
+    "mtime": 1798280280.5310683,
+    "seen": 1798280317.109375,
+    "ast_hash": "5e22198e553b635c47fc9757be8a2d29",
     "semantic_hash": ""
   },
   "pkg/gqlResolvers/listTorrents.resolvers.go": {
@@ -1044,33 +1044,33 @@
     "semantic_hash": ""
   },
   "frontend/e2e/specs/serverSettings.spec.ts": {
-    "mtime": 1798279771.0598712,
-    "seen": 1798279931.095124,
-    "ast_hash": "e91c80b22139c2a890ed44cd33a24191",
+    "mtime": 1798280413.030502,
+    "seen": 1798280454.880128,
+    "ast_hash": "167ba7d7d9de17c784be37986977e7ad",
     "semantic_hash": ""
   },
   "frontend/src/hooks/useServerSettings.ts": {
-    "mtime": 1798243159.6965814,
-    "seen": 1798243256.402678,
-    "ast_hash": "6b0ed41548b4d9c8f9c6b8cdf2a32785",
+    "mtime": 1798280301.666704,
+    "seen": 1798280317.109354,
+    "ast_hash": "04896230e5140d52a2256d6605622f6e",
     "semantic_hash": ""
   },
   "frontend/src/lib/serverSettings.test.ts": {
-    "mtime": 1798279918.492272,
-    "seen": 1798279931.095155,
-    "ast_hash": "44fb96089e472555ef24aad84fc5e589",
+    "mtime": 1798280207.7269003,
+    "seen": 1798280317.109362,
+    "ast_hash": "6019215ae23ce39a246d82c8b1eb953a",
     "semantic_hash": ""
   },
   "frontend/src/lib/serverSettings.ts": {
-    "mtime": 1798279668.0528991,
-    "seen": 1798279931.095156,
-    "ast_hash": "b503d3550a31b00ac2f96063a88d6e9f",
+    "mtime": 1798280215.722839,
+    "seen": 1798280317.1093628,
+    "ast_hash": "d0a7d0ba7aec789aa8e15b6f6f1d8076",
     "semantic_hash": ""
   },
   "frontend/src/pages/ServerSettingsPage.tsx": {
-    "mtime": 1798279918.492785,
-    "seen": 1798279931.095158,
-    "ast_hash": "2e2f293213a58818ffc1f81dea71a563",
+    "mtime": 1798280307.052166,
+    "seen": 1798280317.109364,
+    "ast_hash": "88ee6fa5ca9de3f459f6e77573475b08",
     "semantic_hash": ""
   },
   "pkg/gqlResolvers/serverClients.go": {
@@ -1080,15 +1080,15 @@
     "semantic_hash": ""
   },
   "pkg/gqlResolvers/serverSettings.resolvers.go": {
-    "mtime": 1798242940.1985958,
-    "seen": 1798243256.402699,
-    "ast_hash": "a131a514afc4c92428c9b95919d551f4",
+    "mtime": 1798280292.2270663,
+    "seen": 1798280317.109378,
+    "ast_hash": "61c1225e85e0831caf302aa532c37017",
     "semantic_hash": ""
   },
   "pkg/qbClient/qbServerSettings.go": {
-    "mtime": 1798242929.0485353,
-    "seen": 1798243256.402708,
-    "ast_hash": "1385677aa2372186695065639796951c",
+    "mtime": 1798280292.2266467,
+    "seen": 1798280317.109389,
+    "ast_hash": "69338d65d42047048dd5d4040c61b84f",
     "semantic_hash": ""
   },
   "qa/manual/server-settings/ss1-navigation-and-sections.manual.md": {
