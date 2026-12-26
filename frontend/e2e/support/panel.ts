@@ -297,6 +297,16 @@ export class ServerSettingsPage {
 		return this.page.getByRole("button", { name: "Review & apply", exact: true });
 	}
 
+	/** The "Copy this server's values to…" button in a Server's column header (the first section's). */
+	copyValuesButton(serverUrl: string): Locator {
+		return this.page.getByRole("button", { name: `Copy ${serverUrl}'s values to…`, exact: true }).first();
+	}
+
+	/** The target picker that copyValuesButton() opens. */
+	get copyPicker(): Locator {
+		return this.page.getByRole("dialog", { name: /^Copy .*'s values$/ });
+	}
+
 	/** The Review & apply confirmation dialog. */
 	get confirmation(): Locator {
 		return this.page.getByRole("dialog", { name: "Review & apply" });

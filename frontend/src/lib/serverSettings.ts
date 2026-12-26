@@ -349,6 +349,68 @@ export function undoDraft(drafts: Drafts, server: string, key: string): Drafts {
 	return Object.keys(rest).length > 0 ? { ...others, [server]: rest } : others;
 }
 
+/**
+ * True when a bulk action may draft the setting on other Servers. A
+ * Server-specific setting is never copied; the proxy password is never read,
+ * so there is no value to copy.
+ */
+export function isCopyable(def: SettingDef): boolean {
+	return !def.serverSpecific && def.kind.type !== "password";
+}
+
+/**
+ * "Use this value on every server": drafts the value on every Server in the
+ * row. A Server that does not report the setting is skipped; an Unavailable
+ * server's values are unknown, so it gets the Draft.
+ */
+export function draftOnEveryServer(
+	drafts: Drafts,
+	def: SettingDef,
+	columns: ServerColumn[],
+	value: SettingValue,
+): Drafts {
+	if (!isCopyable(def)) return drafts;
+	let next = drafts;
+	for (const { server, values } of columns) {
+		const reported = values?.[def.key];
+		if (values !== null && reported === undefined) continue;
+		next = setDraft(next, server, def.key, value, reported);
+	}
+	return next;
+}
+
+/**
+ * "Copy this server's values to…": drafts the source Server's values, as its
+ * column shows them (its Drafts, else its Reported values), on each target,
+ * for the settings where they differ. A setting that is not
+ * copyable, or that the source or a target does not report, is skipped. An
+ * Unavailable server's values are unknown, so it gets every copyable value.
+ */
+export function copyServerValues(
+	drafts: Drafts,
+	defs: SettingDef[],
+	columns: ServerColumn[],
+	source: string,
+	targets: string[],
+): Drafts {
+	const sourceValues = columns.find((c) => c.server === source)?.values;
+	if (!sourceValues) return drafts;
+	let next = drafts;
+	for (const { server, values } of columns) {
+		if (server === source || !targets.includes(server)) continue;
+		for (const def of defs) {
+			if (!isCopyable(def)) continue;
+			const sourceReported = sourceValues[def.key];
+			if (sourceReported === undefined) continue;
+			const value = drafts[source]?.[def.key] ?? sourceReported;
+			const reported = values?.[def.key];
+			if (values !== null && reported === undefined) continue;
+			next = setDraft(next, server, def.key, value, reported);
+		}
+	}
+	return next;
+}
+
 /** The toolbar's "N changes on M servers". */
 export function draftSummary(drafts: Drafts): {
 	changes: number;

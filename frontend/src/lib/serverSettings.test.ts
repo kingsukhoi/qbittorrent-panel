@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
 	buildApplyPlan,
 	buildSections,
+	copyServerValues,
+	draftOnEveryServer,
 	draftSummary,
 	formatValue,
 	reconcile,
@@ -203,6 +205,163 @@ describe("Drafts", () => {
 
 		expect(drafts).toEqual({});
 		expect(draftSummary(drafts)).toEqual({ changes: 0, servers: 0 });
+	});
+});
+
+describe("draftOnEveryServer", () => {
+	it("drafts the value on every other Server, skipping one that does not support the setting", () => {
+		const drafts = draftOnEveryServer(
+			{},
+			upnp,
+			[
+				{ server: "http://a", values: { upnp: false } },
+				{ server: "http://b", values: { upnp: true } },
+				{ server: "http://old", values: {} },
+				{ server: "http://down", values: null },
+			],
+			false,
+		);
+
+		expect(drafts).toEqual({
+			"http://b": { upnp: false },
+			"http://down": { upnp: false },
+		});
+	});
+
+	it("drafts nothing for a Server-specific setting or the write-only proxy password", () => {
+		const listenPort: SettingDef = {
+			key: "listen_port",
+			label: "Port used for incoming connections",
+			tab: "Connection",
+			section: "Listening port",
+			kind: { type: "number" },
+			serverSpecific: true,
+		};
+		const password: SettingDef = {
+			key: "proxy_password",
+			label: "Password",
+			tab: "Connection",
+			section: "Proxy server",
+			kind: { type: "password" },
+		};
+		const columns = [
+			{ server: "http://a", values: { listen_port: 6881 } },
+			{ server: "http://b", values: { listen_port: 6882 } },
+			{ server: "http://down", values: null },
+		];
+
+		expect(draftOnEveryServer({}, listenPort, columns, 6881)).toEqual({});
+		expect(draftOnEveryServer({}, password, columns, "s3cret")).toEqual({});
+	});
+});
+
+describe("copyServerValues", () => {
+	const maxConnec: SettingDef = {
+		key: "max_connec",
+		label: "Global maximum number of connections",
+		tab: "Connection",
+		section: "Connections limits",
+		kind: { type: "number", zeroOrLessIsUnlimited: true },
+	};
+	const proxyRss: SettingDef = {
+		key: "proxy_rss",
+		label: "Use proxy for RSS purposes",
+		tab: "Connection",
+		section: "Proxy server",
+		kind: { type: "bool" },
+	};
+
+	it("drafts on each target only the values that differ, skipping a setting the target does not support", () => {
+		const drafts = copyServerValues(
+			{},
+			[upnp, maxConnec, proxyRss],
+			[
+				{
+					server: "http://a",
+					values: { upnp: false, max_connec: 100, proxy_rss: true },
+				},
+				{
+					server: "http://b",
+					values: { upnp: true, max_connec: 100, proxy_rss: false },
+				},
+				{ server: "http://old", values: { upnp: false, max_connec: 500 } },
+				{ server: "http://untouched", values: { upnp: true } },
+			],
+			"http://a",
+			["http://b", "http://old"],
+		);
+
+		expect(drafts).toEqual({
+			"http://b": { upnp: false, proxy_rss: true },
+			"http://old": { max_connec: 100 },
+		});
+	});
+
+	it("does not copy a Server-specific setting", () => {
+		const listenPort: SettingDef = {
+			key: "listen_port",
+			label: "Port used for incoming connections",
+			tab: "Connection",
+			section: "Listening port",
+			kind: { type: "number" },
+			serverSpecific: true,
+		};
+		const drafts = copyServerValues(
+			{},
+			[upnp, listenPort],
+			[
+				{ server: "http://a", values: { upnp: false, listen_port: 6881 } },
+				{ server: "http://b", values: { upnp: true, listen_port: 6882 } },
+			],
+			"http://a",
+			["http://b"],
+		);
+
+		expect(drafts).toEqual({ "http://b": { upnp: false } });
+	});
+
+	it("drafts every copyable setting on an Unavailable server, whose values are unknown", () => {
+		const drafts = copyServerValues(
+			{},
+			[upnp, maxConnec],
+			[
+				{ server: "http://a", values: { upnp: false, max_connec: 100 } },
+				{ server: "http://down", values: null },
+			],
+			"http://a",
+			["http://down"],
+		);
+
+		expect(drafts).toEqual({
+			"http://down": { upnp: false, max_connec: 100 },
+		});
+	});
+
+	it("copies the values the source shows, its Drafts included, and keeps the other Drafts as undoable Drafts", () => {
+		const columns = [
+			{ server: "http://a", values: { upnp: true, max_connec: 100 } },
+			{ server: "http://b", values: { upnp: true, max_connec: 500 } },
+		];
+		const handMade = {
+			"http://a": { upnp: false },
+			"http://b": { proxy_rss: true },
+		};
+
+		let drafts = copyServerValues(
+			handMade,
+			[upnp, maxConnec],
+			columns,
+			"http://a",
+			["http://b"],
+		);
+
+		expect(drafts).toEqual({
+			"http://a": { upnp: false },
+			"http://b": { proxy_rss: true, upnp: false, max_connec: 100 },
+		});
+		expect(draftSummary(drafts)).toEqual({ changes: 4, servers: 2 });
+		drafts = undoDraft(drafts, "http://b", "max_connec");
+		expect(drafts["http://b"]).toEqual({ proxy_rss: true, upnp: false });
 	});
 });
 

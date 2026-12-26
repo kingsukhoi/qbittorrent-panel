@@ -9,11 +9,14 @@ import {
 	Check,
 	ChevronDown,
 	ChevronRight,
+	Copy,
 	Lock,
+	MoveHorizontal,
 	Undo2,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import ApplyServerSettingsModal from "../components/ApplyServerSettingsModal";
+import CopyServerValuesModal from "../components/CopyServerValuesModal";
 import InitialLoadStatus from "../components/InitialLoadStatus";
 import { useServerSettings } from "../hooks/useServerSettings";
 import {
@@ -21,9 +24,12 @@ import {
 	buildSections,
 	type Cell,
 	CONNECTION_SETTINGS,
+	copyServerValues,
 	type Drafts,
+	draftOnEveryServer,
 	draftSummary,
 	formatValue,
+	isCopyable,
 	type Row,
 	type Section,
 	type ServerColumn,
@@ -48,12 +54,18 @@ export default function ServerSettingsPage() {
 	const [drafts, setDrafts] = useState<Drafts>({});
 	// The apply plan, fixed when the confirmation opens; null while it is closed.
 	const [plan, setPlan] = useState<ServerPlan[] | null>(null);
+	// The Server whose values the copy picker copies; null while it is closed.
+	const [copySource, setCopySource] = useState<string | null>(null);
 	const summary = draftSummary(drafts);
 	const draftActions: DraftActions = {
 		drafts,
+		bulk: (columns?.length ?? 0) > 1,
 		set: (server, key, value, reported) =>
 			setDrafts((d) => setDraft(d, server, key, value, reported)),
 		undo: (server, key) => setDrafts((d) => undoDraft(d, server, key)),
+		everyServer: (def, value) =>
+			columns && setDrafts((d) => draftOnEveryServer(d, def, columns, value)),
+		copyFrom: setCopySource,
 	};
 
 	let body: React.ReactNode;
@@ -155,6 +167,26 @@ export default function ServerSettingsPage() {
 				onClose={() => setPlan(null)}
 				onReconciled={(reconcile) => setDrafts(reconcile)}
 			/>
+			<CopyServerValuesModal
+				source={copySource}
+				columns={columns ?? []}
+				onClose={() => setCopySource(null)}
+				onCopy={(targets) => {
+					if (columns && copySource !== null) {
+						const source = copySource;
+						setDrafts((d) =>
+							copyServerValues(
+								d,
+								CONNECTION_SETTINGS,
+								columns,
+								source,
+								targets,
+							),
+						);
+					}
+					setCopySource(null);
+				}}
+			/>
 		</main>
 	);
 }
@@ -227,7 +259,11 @@ function SettingsSection({
 							Setting
 						</th>
 						{columns.map((c) => (
-							<ServerHeader key={c.server} column={c} />
+							<ServerHeader
+								key={c.server}
+								column={c}
+								draftActions={draftActions}
+							/>
 						))}
 					</tr>
 				</thead>
@@ -245,7 +281,13 @@ function SettingsSection({
 	);
 }
 
-function ServerHeader({ column }: { column: ServerColumn }) {
+function ServerHeader({
+	column,
+	draftActions,
+}: {
+	column: ServerColumn;
+	draftActions: DraftActions;
+}) {
 	return (
 		<th
 			scope="col"
@@ -260,6 +302,17 @@ function ServerHeader({ column }: { column: ServerColumn }) {
 						<AlertTriangle size={12} aria-hidden="true" />
 						unavailable
 					</span>
+				)}
+				{draftActions.bulk && column.values !== null && (
+					<button
+						type="button"
+						aria-label={`Copy ${column.server}'s values to…`}
+						title="Copy this server's values to…"
+						onClick={() => draftActions.copyFrom(column.server)}
+						className="shrink-0 ms-auto p-0.5 rounded font-normal text-(--qbt-text-secondary) hover:text-(--qbt-text-primary) hover:bg-(--qbt-bg-tertiary)"
+					>
+						<Copy size={14} aria-hidden="true" />
+					</button>
 				)}
 			</span>
 		</th>
@@ -303,7 +356,7 @@ function SettingRow({
 				return (
 					<td
 						key={cell.server}
-						className={`px-3 py-1.5 break-words ${
+						className={`group/cell px-3 py-1.5 break-words ${
 							draft !== undefined
 								? "bg-sky-500/15 shadow-[inset_0_0_0_1px_#0ea5e9]"
 								: ""
@@ -322,6 +375,13 @@ function SettingRow({
 								)
 							}
 							onUndo={() => draftActions.undo(cell.server, row.def.key)}
+							onEveryServer={
+								draftActions.bulk &&
+								isCopyable(row.def) &&
+								cell.state === "value"
+									? (value) => draftActions.everyServer(row.def, value)
+									: undefined
+							}
 						/>
 					</td>
 				);
@@ -379,12 +439,19 @@ interface DraftActions {
 		reported: SettingValue | undefined,
 	) => void;
 	undo: (server: string, key: string) => void;
+	/** True when there are Servers to copy to, so the bulk actions are offered. */
+	bulk: boolean;
+	/** "Use this value on every server" for a row. */
+	everyServer: (def: SettingDef, value: SettingValue) => void;
+	/** Opens "copy this server's values to…" for a column. */
+	copyFrom: (server: string) => void;
 }
 
 /**
  * A cell that edits in place. Booleans and enums change with one click;
  * numbers, text and the password open an input. A Draft shows its value with
- * an Undo. "Not supported" cells cannot be edited.
+ * an Undo. "Not supported" cells cannot be edited. onEveryServer, when given,
+ * offers "use this value on every server".
  */
 function EditableCell({
 	def,
@@ -392,12 +459,14 @@ function EditableCell({
 	draft,
 	onSet,
 	onUndo,
+	onEveryServer,
 }: {
 	def: SettingDef;
 	cell: Cell;
 	draft: SettingValue | undefined;
 	onSet: (value: SettingValue) => void;
 	onUndo: () => void;
+	onEveryServer?: (value: SettingValue) => void;
 }) {
 	const [editing, setEditing] = useState(false);
 	if (cell.state === "unsupported") return <CellValue def={def} cell={cell} />;
@@ -521,6 +590,18 @@ function EditableCell({
 	return (
 		<span className="flex items-center gap-1 min-w-0">
 			<span className="min-w-0">{control}</span>
+			{onEveryServer && value !== undefined && (
+				// Shown on hover or focus, and always where there is no hover.
+				<button
+					type="button"
+					aria-label={`Use ${formatValue(def, value)} on every server for ${def.label}`}
+					title="Use this value on every server"
+					onClick={() => onEveryServer(value)}
+					className="shrink-0 ms-auto p-0.5 rounded text-(--qbt-text-secondary) hover:text-(--qbt-text-primary) hover:bg-(--qbt-bg-tertiary) opacity-0 group-hover/cell:opacity-100 group-focus-within/cell:opacity-100 [@media(hover:none)]:opacity-100"
+				>
+					<MoveHorizontal size={14} aria-hidden="true" />
+				</button>
+			)}
 			{draft !== undefined && (
 				<>
 					<span className="sr-only"> (draft)</span>
@@ -529,7 +610,7 @@ function EditableCell({
 						aria-label={`Undo ${name}`}
 						title="Undo this Draft"
 						onClick={onUndo}
-						className="shrink-0 ms-auto p-0.5 rounded text-sky-300 hover:bg-(--qbt-bg-tertiary)"
+						className={`shrink-0 p-0.5 rounded text-sky-300 hover:bg-(--qbt-bg-tertiary) ${onEveryServer && value !== undefined ? "" : "ms-auto"}`}
 					>
 						<Undo2 size={14} aria-hidden="true" />
 					</button>

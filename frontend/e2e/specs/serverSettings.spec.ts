@@ -129,3 +129,50 @@ test("applying with the Unavailable server targeted fails there and succeeds on 
 	await expect(settings.draftSummary).toHaveText("1 change on 1 server");
 	await resetConnectionSettings(request);
 });
+
+test("copying one Server's values to another makes the Connection tab match, except Server-specific rows", async ({
+	page,
+	request,
+}) => {
+	await resetConnectionSettings(request);
+	await setServerSettings(request, SERVER_ONE, {
+		bittorrent_protocol: 1,
+		upnp: false,
+		max_connec: 300,
+		max_uploads: 7,
+		proxy_rss: false,
+	});
+	// Server-specific: it must stay as it is on SERVER_TWO.
+	await setServerSettings(request, SERVER_TWO, { i2p_port: 7657 });
+	try {
+		const settings = new ServerSettingsPage(page);
+		await settings.open();
+
+		await settings.copyValuesButton(SERVER_ONE.url).click();
+		await settings.copyPicker.getByRole("checkbox", { name: SERVER_TWO.url, exact: true }).check();
+		await settings.copyPicker.getByRole("button", { name: "Copy", exact: true }).click();
+		await expect(settings.copyPicker).toBeHidden();
+		await expect(settings.draftSummary).toHaveText("5 changes on 1 server");
+
+		await settings.reviewAndApply.click();
+		await expect(settings.planFor(SERVER_ONE.url)).toHaveCount(0);
+		await settings.confirmation.getByRole("button", { name: "Apply", exact: true }).click();
+		await expect(settings.planFor(SERVER_TWO.url)).toContainText("Applied");
+		await settings.confirmation.getByRole("button", { name: "Close", exact: true }).click();
+
+		for (const name of ["Connections limits", "Proxy server", "IP filtering"]) {
+			await expect(settings.summary(name)).toContainText("all match");
+		}
+		// What still differs is Server-specific: the listen port (each container
+		// has its own) and the I2P port set above.
+		await expect(settings.summary("Listening port")).toContainText("1 differ");
+		await expect(settings.summary("I2P")).toContainText("1 differ");
+		await settings.differencesOnly.check();
+		await expect(settings.page.getByRole("rowheader")).toHaveCount(2);
+		await expect(settings.serverSpecificMarker("Port used for incoming connections")).toBeVisible();
+		await expect(settings.section("I2P").getByText("server-specific", { exact: true })).toBeVisible();
+		expect((await getServerSettings(request, SERVER_TWO)).i2p_port).toBe(7657);
+	} finally {
+		await resetConnectionSettings(request);
+	}
+});
