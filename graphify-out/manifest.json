@@ -684,9 +684,9 @@
     "semantic_hash": "f85b035b52e86a061d6e91bb7a5a8653"
   },
   "frontend/e2e/support/panel.ts": {
-    "mtime": 1798278970.9339857,
-    "seen": 1798279258.004971,
-    "ast_hash": "7d8ad106c0e27684be91a96d8110e31f",
+    "mtime": 1798279697.1760948,
+    "seen": 1798279931.095127,
+    "ast_hash": "089b7d2c029a0ea2897c12b73c4eae67",
     "semantic_hash": ""
   },
   "frontend/e2e/support/servers.ts": {
@@ -1044,9 +1044,9 @@
     "semantic_hash": ""
   },
   "frontend/e2e/specs/serverSettings.spec.ts": {
-    "mtime": 1798278970.9340885,
-    "seen": 1798279258.004967,
-    "ast_hash": "c6e7fdb4c9c331ccef8619677d76eea0",
+    "mtime": 1798279771.0598712,
+    "seen": 1798279931.095124,
+    "ast_hash": "e91c80b22139c2a890ed44cd33a24191",
     "semantic_hash": ""
   },
   "frontend/src/hooks/useServerSettings.ts": {
@@ -1056,21 +1056,21 @@
     "semantic_hash": ""
   },
   "frontend/src/lib/serverSettings.test.ts": {
-    "mtime": 1798243243.6489005,
-    "seen": 1798243256.402685,
-    "ast_hash": "0419159ae6fd976f29424b38dd703de7",
+    "mtime": 1798279918.492272,
+    "seen": 1798279931.095155,
+    "ast_hash": "44fb96089e472555ef24aad84fc5e589",
     "semantic_hash": ""
   },
   "frontend/src/lib/serverSettings.ts": {
-    "mtime": 1798243243.6486194,
-    "seen": 1798243256.402685,
-    "ast_hash": "6bde078a2b20a45ea3b15af12fa5b742",
+    "mtime": 1798279668.0528991,
+    "seen": 1798279931.095156,
+    "ast_hash": "b503d3550a31b00ac2f96063a88d6e9f",
     "semantic_hash": ""
   },
   "frontend/src/pages/ServerSettingsPage.tsx": {
-    "mtime": 1798278971.0394013,
-    "seen": 1798279258.005007,
-    "ast_hash": "4d055a388602ecd8d6d5827c2c8dc936",
+    "mtime": 1798279918.492785,
+    "seen": 1798279931.095158,
+    "ast_hash": "2e2f293213a58818ffc1f81dea71a563",
     "semantic_hash": ""
   },
   "pkg/gqlResolvers/serverClients.go": {
@@ -1203,6 +1203,12 @@
     "mtime": 1798243236.535937,
     "seen": 1798243256.402666,
     "ast_hash": "ad9086b89dc47052c1fd52abb1fc0906",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/CopyServerValuesModal.tsx": {
+    "mtime": 1798279631.003726,
+    "seen": 1798279931.095135,
+    "ast_hash": "276f387f9e012f0221c34e80a028d446",
     "semantic_hash": ""
   },
   "frontend/pnpm-lock.yaml": {
