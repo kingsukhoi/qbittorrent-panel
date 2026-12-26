@@ -13,6 +13,49 @@ import (
 	"github.com/kingsukhoi/qbitorrent-panel/pkg/qbClient"
 )
 
+// SetServerSettings is the resolver for the setServerSettings field.
+func (r *mutationResolver) SetServerSettings(ctx context.Context, server string, settings gqlGenerated.ServerSettingsInput) (bool, error) {
+	client, err := serverClient(server)
+	if err != nil {
+		return false, err
+	}
+	patch := qbClient.ServerSettingsPatch{
+		ServerSettings: qbClient.ServerSettings{
+			BittorrentProtocol:   settings.BittorrentProtocol,
+			ListenPort:           settings.ListenPort,
+			Upnp:                 settings.Upnp,
+			MaxConnec:            settings.MaxConnec,
+			MaxConnecPerTorrent:  settings.MaxConnecPerTorrent,
+			MaxUploads:           settings.MaxUploads,
+			MaxUploadsPerTorrent: settings.MaxUploadsPerTorrent,
+			I2pEnabled:           settings.I2pEnabled,
+			I2pAddress:           settings.I2pAddress,
+			I2pPort:              settings.I2pPort,
+			I2pMixedMode:         settings.I2pMixedMode,
+			I2pPexEnabled:        settings.I2pPexEnabled,
+			ProxyType:            settings.ProxyType,
+			ProxyIP:              settings.ProxyIP,
+			ProxyPort:            settings.ProxyPort,
+			ProxyAuthEnabled:     settings.ProxyAuthEnabled,
+			ProxyUsername:        settings.ProxyUsername,
+			ProxyHostnameLookup:  settings.ProxyHostnameLookup,
+			ProxyBittorrent:      settings.ProxyBittorrent,
+			ProxyPeerConnections: settings.ProxyPeerConnections,
+			ProxyRss:             settings.ProxyRss,
+			ProxyMisc:            settings.ProxyMisc,
+			IPFilterEnabled:      settings.IPFilterEnabled,
+			IPFilterPath:         settings.IPFilterPath,
+			IPFilterTrackers:     settings.IPFilterTrackers,
+			BannedIPs:            settings.BannedIPs,
+		},
+		ProxyPassword: settings.ProxyPassword,
+	}
+	if err = client.SetServerSettings(ctx, patch); err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
 // ServerSettings is the resolver for the ServerSettings field.
 func (r *queryResolver) ServerSettings(ctx context.Context, servers []string) ([]gqlGenerated.ServerSettings, error) {
 	clients, err := serverClients(servers)

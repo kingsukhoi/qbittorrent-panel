@@ -231,3 +231,9 @@ ${CONNECTION_SETTINGS.filter((def) => def.kind.type !== "password")
         }
     }
 `;
+
+export const SET_SERVER_SETTINGS = `
+    mutation SetServerSettings($server: String!, $settings: ServerSettingsInput!) {
+        setServerSettings(server: $server, settings: $settings)
+    }
+`;

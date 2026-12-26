@@ -217,6 +217,18 @@ export async function setServerSettings(
 	}
 }
 
+/** A Server's settings as qBittorrent itself reports them, read past the panel. */
+export async function getServerSettings(
+	request: APIRequestContext,
+	server: TestServer,
+): Promise<Record<string, unknown>> {
+	const res = await request.get(`${server.url}/api/v2/app/preferences`, { headers: auth(server) });
+	if (!res.ok()) {
+		throw new Error(`Reading the settings of ${server.url} failed: ${res.status()}`);
+	}
+	return res.json();
+}
+
 /**
  * qBittorrent 5.3.1's defaults for every shared Connection setting (all but the
  * Server-specific ones). Set on both Servers, every Connection section but

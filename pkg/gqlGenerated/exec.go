@@ -62,18 +62,19 @@ type ComplexityRoot struct {
 	}
 
 	Mutation struct {
-		AddRssFeed      func(childComplexity int, server string, url string, path *string) int
-		CreateCategory  func(childComplexity int, args CreateCategoryArgs) int
-		DeleteTorrents  func(childComplexity int, args DeleteTorrentsArgs) int
-		MarkRssRead     func(childComplexity int, server string, path string, articleID *string) int
-		PauseTorrents   func(childComplexity int, args PauseTorrentsArgs) int
-		RecheckTorrents func(childComplexity int, args RecheckTorrentsArgs) int
-		RefreshRssFeed  func(childComplexity int, server string, path string) int
-		RemoveRssFeed   func(childComplexity int, server string, path string) int
-		RemoveRssRule   func(childComplexity int, server string, name string) int
-		ResumeTorrents  func(childComplexity int, args ResumeTorrentsArgs) int
-		SetRssRule      func(childComplexity int, server string, name string, rule RssRuleInput) int
-		SetRssSettings  func(childComplexity int, server string, processingEnabled *bool, autoDownloadingEnabled *bool, refreshIntervalMinutes *int) int
+		AddRssFeed        func(childComplexity int, server string, url string, path *string) int
+		CreateCategory    func(childComplexity int, args CreateCategoryArgs) int
+		DeleteTorrents    func(childComplexity int, args DeleteTorrentsArgs) int
+		MarkRssRead       func(childComplexity int, server string, path string, articleID *string) int
+		PauseTorrents     func(childComplexity int, args PauseTorrentsArgs) int
+		RecheckTorrents   func(childComplexity int, args RecheckTorrentsArgs) int
+		RefreshRssFeed    func(childComplexity int, server string, path string) int
+		RemoveRssFeed     func(childComplexity int, server string, path string) int
+		RemoveRssRule     func(childComplexity int, server string, name string) int
+		ResumeTorrents    func(childComplexity int, args ResumeTorrentsArgs) int
+		SetRssRule        func(childComplexity int, server string, name string, rule RssRuleInput) int
+		SetRssSettings    func(childComplexity int, server string, processingEnabled *bool, autoDownloadingEnabled *bool, refreshIntervalMinutes *int) int
+		SetServerSettings func(childComplexity int, server string, settings ServerSettingsInput) int
 	}
 
 	PauseTorrentsResults struct {
@@ -233,6 +234,7 @@ type MutationResolver interface {
 	SetRssRule(ctx context.Context, server string, name string, rule RssRuleInput) (bool, error)
 	RemoveRssRule(ctx context.Context, server string, name string) (bool, error)
 	SetRssSettings(ctx context.Context, server string, processingEnabled *bool, autoDownloadingEnabled *bool, refreshIntervalMinutes *int) (bool, error)
+	SetServerSettings(ctx context.Context, server string, settings ServerSettingsInput) (bool, error)
 }
 type QueryResolver interface {
 	Torrents(ctx context.Context, categories []string, servers []string) ([]Torrent, error)
@@ -483,6 +485,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.SetRssSettings(childComplexity, args["server"].(string), args["processingEnabled"].(*bool), args["autoDownloadingEnabled"].(*bool), args["refreshIntervalMinutes"].(*int)), true
+	case "Mutation.setServerSettings":
+		if e.ComplexityRoot.Mutation.SetServerSettings == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_setServerSettings_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.SetServerSettings(childComplexity, args["server"].(string), args["settings"].(ServerSettingsInput)), true
 
 	case "PauseTorrentsResults.Success":
 		if e.ComplexityRoot.PauseTorrentsResults.Success == nil {
@@ -1157,6 +1170,7 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 			graphql.NewInputUnmarshaler("ResumeTorrentInfo", ec.unmarshalInputResumeTorrentInfo),
 			graphql.NewInputUnmarshaler("ResumeTorrentsArgs", ec.unmarshalInputResumeTorrentsArgs),
 			graphql.NewInputUnmarshaler("RssRuleInput", ec.unmarshalInputRssRuleInput),
+			graphql.NewInputUnmarshaler("ServerSettingsInput", ec.unmarshalInputServerSettingsInput),
 			graphql.NewInputUnmarshaler("TorrentSyncApiArgs", ec.unmarshalInputTorrentSyncApiArgs),
 		)
 	}
@@ -1404,6 +1418,43 @@ type ServerSettings {
 extend type Query {
     # One entry per available Server. Unavailable servers are partial errors (docs/adr/0001).
     ServerSettings(servers: [String!]): [ServerSettings!]!
+}
+
+# A write to one Server's Server settings: only the fields given are sent. ProxyPassword is write-only: send it only
+# to set a new password.
+input ServerSettingsInput {
+    BittorrentProtocol: Int
+    ListenPort: Int
+    Upnp: Boolean
+    MaxConnec: Int
+    MaxConnecPerTorrent: Int
+    MaxUploads: Int
+    MaxUploadsPerTorrent: Int
+    I2pEnabled: Boolean
+    I2pAddress: String
+    I2pPort: Int
+    I2pMixedMode: Boolean
+    I2pPexEnabled: Boolean
+    ProxyType: String
+    ProxyIp: String
+    ProxyPort: Int
+    ProxyAuthEnabled: Boolean
+    ProxyUsername: String
+    ProxyHostnameLookup: Boolean
+    ProxyBittorrent: Boolean
+    ProxyPeerConnections: Boolean
+    ProxyRss: Boolean
+    ProxyMisc: Boolean
+    IpFilterEnabled: Boolean
+    IpFilterPath: String
+    IpFilterTrackers: Boolean
+    BannedIPs: String
+    ProxyPassword: String
+}
+
+extend type Mutation {
+    # Writes only the given settings to one Server. Returns true, or an error for that Server. It does not re-read.
+    setServerSettings(server: String!, settings: ServerSettingsInput!): Boolean!
 }
 `, BuiltIn: false},
 	{Name: "../../graph/syncApi.graphqls", Input: `input TorrentSyncApiArgs{
@@ -2178,6 +2229,28 @@ func (ec *executionContext) field_Mutation_setRssSettings_args(ctx context.Conte
 		return nil, err
 	}
 	args["refreshIntervalMinutes"] = arg3
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_setServerSettings_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "server",
+		func(ctx context.Context, v any) (string, error) {
+			return ec.unmarshalNString2string(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["server"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "settings",
+		func(ctx context.Context, v any) (ServerSettingsInput, error) {
+			return ec.unmarshalNServerSettingsInput2githubᚗcomᚋkingsukhoiᚋqbitorrentᚑpanelᚋpkgᚋgqlGeneratedᚐServerSettingsInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["settings"] = arg1
 	return args, nil
 }
 
@@ -3218,6 +3291,50 @@ func (ec *executionContext) fieldContext_Mutation_setRssSettings(ctx context.Con
 	}()
 	ctx = graphql.WithFieldContext(ctx, fc)
 	if fc.Args, err = ec.field_Mutation_setRssSettings_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_setServerSettings(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_setServerSettings(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().SetServerSettings(ctx, fc.Args["server"].(string), fc.Args["settings"].(ServerSettingsInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_setServerSettings(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type Boolean does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_setServerSettings_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
 		ec.Error(ctx, err)
 		return fc, err
 	}
@@ -7447,6 +7564,230 @@ func UnmarshalRssRuleInput(ctx context.Context, raw any) (RssRuleInput, error) {
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputServerSettingsInput(ctx context.Context, obj any) (ServerSettingsInput, error) {
+	var it ServerSettingsInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"BittorrentProtocol", "ListenPort", "Upnp", "MaxConnec", "MaxConnecPerTorrent", "MaxUploads", "MaxUploadsPerTorrent", "I2pEnabled", "I2pAddress", "I2pPort", "I2pMixedMode", "I2pPexEnabled", "ProxyType", "ProxyIp", "ProxyPort", "ProxyAuthEnabled", "ProxyUsername", "ProxyHostnameLookup", "ProxyBittorrent", "ProxyPeerConnections", "ProxyRss", "ProxyMisc", "IpFilterEnabled", "IpFilterPath", "IpFilterTrackers", "BannedIPs", "ProxyPassword"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "BittorrentProtocol":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("BittorrentProtocol"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.BittorrentProtocol = data
+		case "ListenPort":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ListenPort"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ListenPort = data
+		case "Upnp":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("Upnp"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Upnp = data
+		case "MaxConnec":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("MaxConnec"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.MaxConnec = data
+		case "MaxConnecPerTorrent":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("MaxConnecPerTorrent"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.MaxConnecPerTorrent = data
+		case "MaxUploads":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("MaxUploads"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.MaxUploads = data
+		case "MaxUploadsPerTorrent":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("MaxUploadsPerTorrent"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.MaxUploadsPerTorrent = data
+		case "I2pEnabled":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("I2pEnabled"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.I2pEnabled = data
+		case "I2pAddress":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("I2pAddress"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.I2pAddress = data
+		case "I2pPort":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("I2pPort"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.I2pPort = data
+		case "I2pMixedMode":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("I2pMixedMode"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.I2pMixedMode = data
+		case "I2pPexEnabled":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("I2pPexEnabled"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.I2pPexEnabled = data
+		case "ProxyType":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ProxyType"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ProxyType = data
+		case "ProxyIp":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ProxyIp"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ProxyIP = data
+		case "ProxyPort":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ProxyPort"))
+			data, err := ec.unmarshalOInt2ᚖint(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ProxyPort = data
+		case "ProxyAuthEnabled":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ProxyAuthEnabled"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ProxyAuthEnabled = data
+		case "ProxyUsername":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ProxyUsername"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ProxyUsername = data
+		case "ProxyHostnameLookup":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ProxyHostnameLookup"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ProxyHostnameLookup = data
+		case "ProxyBittorrent":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ProxyBittorrent"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ProxyBittorrent = data
+		case "ProxyPeerConnections":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ProxyPeerConnections"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ProxyPeerConnections = data
+		case "ProxyRss":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ProxyRss"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ProxyRss = data
+		case "ProxyMisc":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ProxyMisc"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ProxyMisc = data
+		case "IpFilterEnabled":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("IpFilterEnabled"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.IPFilterEnabled = data
+		case "IpFilterPath":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("IpFilterPath"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.IPFilterPath = data
+		case "IpFilterTrackers":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("IpFilterTrackers"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.IPFilterTrackers = data
+		case "BannedIPs":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("BannedIPs"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.BannedIPs = data
+		case "ProxyPassword":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("ProxyPassword"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ProxyPassword = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalServerSettingsInput unmarshals raw into the ServerSettingsInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalServerSettingsInput(ctx context.Context, raw any) (ServerSettingsInput, error) {
+	var out ServerSettingsInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "ServerSettingsInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputTorrentSyncApiArgs(ctx context.Context, obj any) (TorrentSyncAPIArgs, error) {
 	var it TorrentSyncAPIArgs
 	if obj == nil {
@@ -7773,6 +8114,13 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 		case "setRssSettings":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_setRssSettings(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "setServerSettings":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_setServerSettings(ctx, field)
 			})
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
@@ -9422,6 +9770,11 @@ func (ec *executionContext) marshalNServerSettings2ᚕgithubᚗcomᚋkingsukhoi�
 	}
 
 	return ret
+}
+
+func (ec *executionContext) unmarshalNServerSettingsInput2githubᚗcomᚋkingsukhoiᚋqbitorrentᚑpanelᚋpkgᚋgqlGeneratedᚐServerSettingsInput(ctx context.Context, v any) (ServerSettingsInput, error) {
+	res, err := ec.unmarshalInputServerSettingsInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
 }
 
 func (ec *executionContext) unmarshalNString2string(ctx context.Context, v any) (string, error) {

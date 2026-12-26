@@ -243,4 +243,67 @@ export class ServerSettingsPage {
 	scrollAreaWidths(): Promise<[number, number]> {
 		return this.scrollArea.evaluate((e) => [e.scrollWidth, e.clientWidth] as [number, number]);
 	}
+
+	/**
+	 * A cell's in-place control, named "<label> on <server>": the checkbox of a
+	 * boolean, or the input that Edit opens. Give the
+	 * section when the label is not unique on the page, e.g. "Port".
+	 */
+	control(label: string, serverUrl: string, section?: string): Locator {
+		return this.settingRow(label, section).getByLabel(`${label} on ${serverUrl}`, { exact: true });
+	}
+
+	/** Picks a value for an enum setting, or a boolean whose value is unknown (Unavailable server), as a Draft. */
+	async choose(label: string, serverUrl: string, option: string, section?: string): Promise<void> {
+		await this.settingRow(label, section)
+			.getByRole("button", { name: new RegExp(`^${escape(`${label} on ${serverUrl}`)}:`) })
+			.click();
+		await this.page.getByRole("option", { name: option, exact: true }).click();
+	}
+
+	/** Types a new value for a number or text setting on one Server, as a Draft. */
+	async typeValue(label: string, serverUrl: string, value: string, section?: string): Promise<void> {
+		await this.settingRow(label, section)
+			.getByRole("button", { name: `Edit ${label} on ${serverUrl}`, exact: true })
+			.click();
+		const input = this.control(label, serverUrl, section);
+		await input.fill(value);
+		await input.press("Enter");
+	}
+
+	/** row(label), within one section when given. */
+	private settingRow(label: string, section?: string): Locator {
+		const row = this.row(label);
+		return section ? this.section(section).locator(row) : row;
+	}
+
+	/** The "Undo" button of one Draft. */
+	undo(label: string, serverUrl: string): Locator {
+		return this.page.getByRole("button", { name: `Undo ${label} on ${serverUrl}`, exact: true });
+	}
+
+	/** The toolbar's "N changes on M servers". */
+	get draftSummary(): Locator {
+		return this.page.getByText(/\d+ changes? on \d+ servers?/);
+	}
+
+	/** The toolbar's Discard button (all Drafts). */
+	get discard(): Locator {
+		return this.page.getByRole("button", { name: "Discard", exact: true });
+	}
+
+	/** The toolbar's "Review & apply" button. */
+	get reviewAndApply(): Locator {
+		return this.page.getByRole("button", { name: "Review & apply", exact: true });
+	}
+
+	/** The Review & apply confirmation dialog. */
+	get confirmation(): Locator {
+		return this.page.getByRole("dialog", { name: "Review & apply" });
+	}
+
+	/** The confirmation's list for one Server: its old → new changes, then its result after Apply. */
+	planFor(serverUrl: string): Locator {
+		return this.confirmation.getByRole("listitem").filter({ has: this.page.getByRole("heading", { name: serverUrl, exact: true }) });
+	}
 }

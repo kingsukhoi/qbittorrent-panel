@@ -1,6 +1,8 @@
 import { expect } from "@playwright/test";
 import { ServerSettingsPage } from "../support/panel";
 import {
+	getServerSettings,
+	resetConnectionSettings,
 	SERVER_ONE,
 	SERVER_TWO,
 	setServerSettings,
@@ -32,4 +34,98 @@ test("a Connection setting changed on one Server is highlighted, and the Unavail
 	} finally {
 		await setServerSettings(request, SERVER_ONE, { max_uploads: 20 });
 	}
+});
+
+const UPLOAD_SLOTS = "Global maximum number of upload slots";
+const UPNP = "Use UPnP / NAT-PMP port forwarding from my router";
+const PROXY_PORT = "Port";
+
+test("a Draft applied to one Server changes only that Server", async ({ page, request }) => {
+	await resetConnectionSettings(request);
+	const settings = new ServerSettingsPage(page);
+	await settings.open();
+	await settings.openSection("Connections limits");
+
+	await settings.typeValue(UPLOAD_SLOTS, SERVER_ONE.url, "7");
+	await expect(settings.undo(UPLOAD_SLOTS, SERVER_ONE.url)).toBeVisible();
+	await expect(settings.draftSummary).toHaveText("1 change on 1 server");
+
+	await settings.reviewAndApply.click();
+	const plan = settings.planFor(SERVER_ONE.url);
+	await expect(plan).toContainText(`${UPLOAD_SLOTS}20 → 7`);
+	await expect(settings.planFor(SERVER_TWO.url)).toHaveCount(0);
+	await settings.confirmation.getByRole("button", { name: "Apply", exact: true }).click();
+
+	await expect(plan).toContainText("Applied");
+	await settings.confirmation.getByRole("button", { name: "Close", exact: true }).click();
+	expect((await getServerSettings(request, SERVER_ONE)).max_uploads).toBe(7);
+	expect((await getServerSettings(request, SERVER_TWO)).max_uploads).toBe(20);
+	await expect(await settings.cell(UPLOAD_SLOTS, SERVER_ONE.url)).toContainText("7");
+	await expect(settings.undo(UPLOAD_SLOTS, SERVER_ONE.url)).toHaveCount(0);
+	await expect(settings.draftSummary).toHaveCount(0);
+});
+
+test("Drafts on both Servers are applied to both", async ({ page, request }) => {
+	await resetConnectionSettings(request);
+	const settings = new ServerSettingsPage(page);
+	await settings.open();
+	await settings.openSection("Listening port");
+
+	await settings.control(UPNP, SERVER_ONE.url).uncheck();
+	await settings.control(UPNP, SERVER_TWO.url).uncheck();
+	await expect(settings.draftSummary).toHaveText("2 changes on 2 servers");
+
+	await settings.reviewAndApply.click();
+	await expect(settings.planFor(SERVER_ONE.url)).toContainText(`${UPNP}On → Off`);
+	await expect(settings.planFor(SERVER_TWO.url)).toContainText(`${UPNP}On → Off`);
+	await settings.confirmation.getByRole("button", { name: "Apply", exact: true }).click();
+
+	await expect(settings.planFor(SERVER_ONE.url)).toContainText("Applied");
+	await expect(settings.planFor(SERVER_TWO.url)).toContainText("Applied");
+	expect((await getServerSettings(request, SERVER_ONE)).upnp).toBe(false);
+	expect((await getServerSettings(request, SERVER_TWO)).upnp).toBe(false);
+	await resetConnectionSettings(request);
+});
+
+test("a value qBittorrent does not keep as sent shows as an Unapplied change", async ({ page, request }) => {
+	await resetConnectionSettings(request);
+	const settings = new ServerSettingsPage(page);
+	await settings.open();
+	await settings.openSection("Proxy server");
+
+	// The proxy port is 16-bit in qBittorrent: a larger number does not stay as sent.
+	await settings.typeValue(PROXY_PORT, SERVER_ONE.url, "70000", "Proxy server");
+	await settings.reviewAndApply.click();
+	await settings.confirmation.getByRole("button", { name: "Apply", exact: true }).click();
+
+	const plan = settings.planFor(SERVER_ONE.url);
+	await expect(plan).toContainText("Applied");
+	const reported = (await getServerSettings(request, SERVER_ONE)).proxy_port;
+	expect(reported).not.toBe(70000);
+	await expect(plan).toContainText(`Unapplied change: ${PROXY_PORT} sent 70000, server reports ${reported}`);
+	await resetConnectionSettings(request);
+});
+
+test("applying with the Unavailable server targeted fails there and succeeds on the others", async ({ page, request }) => {
+	await resetConnectionSettings(request);
+	const settings = new ServerSettingsPage(page);
+	await settings.open();
+	await settings.openSection("Listening port");
+
+	await settings.control(UPNP, SERVER_ONE.url).uncheck();
+	await settings.choose(UPNP, UNAVAILABLE_SERVER_URL, "Off");
+	await settings.reviewAndApply.click();
+	await settings.confirmation.getByRole("button", { name: "Apply", exact: true }).click();
+
+	await expect(settings.planFor(SERVER_ONE.url)).toContainText("Applied");
+	const failed = settings.planFor(UNAVAILABLE_SERVER_URL);
+	await expect(failed).toContainText("Failed");
+	await expect(failed.getByRole("button", { name: "Retry", exact: true })).toBeVisible();
+	await settings.confirmation.getByRole("button", { name: "Close", exact: true }).click();
+
+	// The failed Server keeps its Draft for a retry; the applied one's is cleared.
+	await expect(settings.undo(UPNP, UNAVAILABLE_SERVER_URL)).toBeVisible();
+	await expect(settings.undo(UPNP, SERVER_ONE.url)).toHaveCount(0);
+	await expect(settings.draftSummary).toHaveText("1 change on 1 server");
+	await resetConnectionSettings(request);
 });

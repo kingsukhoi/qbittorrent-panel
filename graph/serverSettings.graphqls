@@ -35,3 +35,40 @@ extend type Query {
     # One entry per available Server. Unavailable servers are partial errors (docs/adr/0001).
     ServerSettings(servers: [String!]): [ServerSettings!]!
 }
+
+# A write to one Server's Server settings: only the fields given are sent. ProxyPassword is write-only: send it only
+# to set a new password.
+input ServerSettingsInput {
+    BittorrentProtocol: Int
+    ListenPort: Int
+    Upnp: Boolean
+    MaxConnec: Int
+    MaxConnecPerTorrent: Int
+    MaxUploads: Int
+    MaxUploadsPerTorrent: Int
+    I2pEnabled: Boolean
+    I2pAddress: String
+    I2pPort: Int
+    I2pMixedMode: Boolean
+    I2pPexEnabled: Boolean
+    ProxyType: String
+    ProxyIp: String
+    ProxyPort: Int
+    ProxyAuthEnabled: Boolean
+    ProxyUsername: String
+    ProxyHostnameLookup: Boolean
+    ProxyBittorrent: Boolean
+    ProxyPeerConnections: Boolean
+    ProxyRss: Boolean
+    ProxyMisc: Boolean
+    IpFilterEnabled: Boolean
+    IpFilterPath: String
+    IpFilterTrackers: Boolean
+    BannedIPs: String
+    ProxyPassword: String
+}
+
+extend type Mutation {
+    # Writes only the given settings to one Server. Returns true, or an error for that Server. It does not re-read.
+    setServerSettings(server: String!, settings: ServerSettingsInput!): Boolean!
+}

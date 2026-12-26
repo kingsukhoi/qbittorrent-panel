@@ -1,15 +1,37 @@
-import { AlertTriangle, ChevronRight, Lock } from "lucide-react";
-import { useState } from "react";
+import {
+	Listbox,
+	ListboxButton,
+	ListboxOption,
+	ListboxOptions,
+} from "@headlessui/react";
+import {
+	AlertTriangle,
+	Check,
+	ChevronDown,
+	ChevronRight,
+	Lock,
+	Undo2,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import ApplyServerSettingsModal from "../components/ApplyServerSettingsModal";
 import InitialLoadStatus from "../components/InitialLoadStatus";
 import { useServerSettings } from "../hooks/useServerSettings";
 import {
+	buildApplyPlan,
 	buildSections,
 	type Cell,
 	CONNECTION_SETTINGS,
+	type Drafts,
+	draftSummary,
 	formatValue,
 	type Row,
 	type Section,
 	type ServerColumn,
+	type ServerPlan,
+	type SettingDef,
+	type SettingValue,
+	setDraft,
+	undoDraft,
 } from "../lib/serverSettings";
 
 // Fixed column widths, so the tables of every section line up.
@@ -23,6 +45,16 @@ export default function ServerSettingsPage() {
 	// Sections the user opened or closed. The others follow the default:
 	// open when they contain differences.
 	const [toggled, setToggled] = useState<Record<string, boolean>>({});
+	const [drafts, setDrafts] = useState<Drafts>({});
+	// The apply plan, fixed when the confirmation opens; null while it is closed.
+	const [plan, setPlan] = useState<ServerPlan[] | null>(null);
+	const summary = draftSummary(drafts);
+	const draftActions: DraftActions = {
+		drafts,
+		set: (server, key, value, reported) =>
+			setDrafts((d) => setDraft(d, server, key, value, reported)),
+		undo: (server, key) => setDrafts((d) => undoDraft(d, server, key)),
+	};
 
 	let body: React.ReactNode;
 	if (!columns) {
@@ -63,6 +95,7 @@ export default function ServerSettingsPage() {
 											columns={columns}
 											width={tableWidth}
 											differencesOnly={differencesOnly}
+											draftActions={draftActions}
 											open={toggled[key] ?? section.differCount > 0}
 											onToggle={(open) =>
 												setToggled((t) => ({ ...t, [key]: open }))
@@ -90,8 +123,38 @@ export default function ServerSettingsPage() {
 					/>
 					Differences only
 				</label>
+				{summary.changes > 0 && (
+					<span className="text-sm text-(--qbt-text-secondary)">
+						{summary.changes} change{summary.changes > 1 ? "s" : ""} on{" "}
+						{summary.servers} server{summary.servers > 1 ? "s" : ""}
+					</span>
+				)}
+				<button
+					type="button"
+					onClick={() => setDrafts({})}
+					disabled={summary.changes === 0}
+					className="px-3 py-1 text-sm rounded bg-(--qbt-bg-tertiary) hover:bg-(--qbt-bg-primary) disabled:opacity-50 disabled:cursor-not-allowed"
+				>
+					Discard
+				</button>
+				<button
+					type="button"
+					onClick={() =>
+						columns &&
+						setPlan(buildApplyPlan(CONNECTION_SETTINGS, columns, drafts))
+					}
+					disabled={summary.changes === 0}
+					className="px-3 py-1 text-sm rounded bg-(--qbt-accent) hover:bg-(--qbt-accent)/80 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+				>
+					Review &amp; apply
+				</button>
 			</div>
 			{body}
+			<ApplyServerSettingsModal
+				plan={plan}
+				onClose={() => setPlan(null)}
+				onReconciled={(reconcile) => setDrafts(reconcile)}
+			/>
 		</main>
 	);
 }
@@ -101,6 +164,7 @@ function SettingsSection({
 	columns,
 	width,
 	differencesOnly,
+	draftActions,
 	open,
 	onToggle,
 }: {
@@ -108,6 +172,7 @@ function SettingsSection({
 	columns: ServerColumn[];
 	width: string;
 	differencesOnly: boolean;
+	draftActions: DraftActions;
 	open: boolean;
 	onToggle: (open: boolean) => void;
 }) {
@@ -168,7 +233,11 @@ function SettingsSection({
 				</thead>
 				<tbody>
 					{rows.map((row) => (
-						<SettingRow key={row.def.key} row={row} />
+						<SettingRow
+							key={row.def.key}
+							row={row}
+							draftActions={draftActions}
+						/>
 					))}
 				</tbody>
 			</table>
@@ -197,7 +266,13 @@ function ServerHeader({ column }: { column: ServerColumn }) {
 	);
 }
 
-function SettingRow({ row }: { row: Row }) {
+function SettingRow({
+	row,
+	draftActions,
+}: {
+	row: Row;
+	draftActions: DraftActions;
+}) {
 	return (
 		<tr
 			className={`border-t border-(--qbt-border)/60 ${row.differs ? "bg-amber-500/8" : ""}`}
@@ -223,16 +298,39 @@ function SettingRow({ row }: { row: Row }) {
 					)}
 				</span>
 			</th>
-			{row.cells.map((cell) => (
-				<td key={cell.server} className="px-3 py-1.5 break-words">
-					<CellValue row={row} cell={cell} />
-				</td>
-			))}
+			{row.cells.map((cell) => {
+				const draft = draftActions.drafts[cell.server]?.[row.def.key];
+				return (
+					<td
+						key={cell.server}
+						className={`px-3 py-1.5 break-words ${
+							draft !== undefined
+								? "bg-sky-500/15 shadow-[inset_0_0_0_1px_#0ea5e9]"
+								: ""
+						}`}
+					>
+						<EditableCell
+							def={row.def}
+							cell={cell}
+							draft={draft}
+							onSet={(value) =>
+								draftActions.set(
+									cell.server,
+									row.def.key,
+									value,
+									cell.state === "value" ? cell.value : undefined,
+								)
+							}
+							onUndo={() => draftActions.undo(cell.server, row.def.key)}
+						/>
+					</td>
+				);
+			})}
 		</tr>
 	);
 }
 
-function CellValue({ row, cell }: { row: Row; cell: Cell }) {
+function CellValue({ def, cell }: { def: SettingDef; cell: Cell }) {
 	switch (cell.state) {
 		case "unavailable":
 			return (
@@ -254,7 +352,7 @@ function CellValue({ row, cell }: { row: Row; cell: Cell }) {
 				</span>
 			);
 		case "value": {
-			const text = formatValue(row.def, cell.value);
+			const text = formatValue(def, cell.value);
 			return (
 				<span className={cell.differs ? "font-semibold text-amber-200" : ""}>
 					{text === "" ? (
@@ -269,4 +367,257 @@ function CellValue({ row, cell }: { row: Row; cell: Cell }) {
 			);
 		}
 	}
+}
+
+/** The page's Drafts and the actions on them, passed down to every cell. */
+interface DraftActions {
+	drafts: Drafts;
+	set: (
+		server: string,
+		key: string,
+		value: SettingValue,
+		reported: SettingValue | undefined,
+	) => void;
+	undo: (server: string, key: string) => void;
+}
+
+/**
+ * A cell that edits in place. Booleans and enums change with one click;
+ * numbers, text and the password open an input. A Draft shows its value with
+ * an Undo. "Not supported" cells cannot be edited.
+ */
+function EditableCell({
+	def,
+	cell,
+	draft,
+	onSet,
+	onUndo,
+}: {
+	def: SettingDef;
+	cell: Cell;
+	draft: SettingValue | undefined;
+	onSet: (value: SettingValue) => void;
+	onUndo: () => void;
+}) {
+	const [editing, setEditing] = useState(false);
+	if (cell.state === "unsupported") return <CellValue def={def} cell={cell} />;
+
+	const name = `${def.label} on ${cell.server}`;
+	const reported = cell.state === "value" ? cell.value : undefined;
+	const value = draft ?? reported;
+	const { kind } = def;
+
+	let control: React.ReactNode;
+	if (kind.type === "bool" && value !== undefined) {
+		control = (
+			<label className="inline-flex items-center gap-2 cursor-pointer">
+				<input
+					type="checkbox"
+					aria-label={name}
+					checked={value === true}
+					onChange={(e) => onSet(e.target.checked)}
+					className="accent-(--qbt-accent)"
+				/>
+				<span aria-hidden="true">{formatValue(def, value)}</span>
+			</label>
+		);
+	} else if (kind.type === "bool" || kind.type === "enum") {
+		// A Listbox, not a <select>: closed, the cell holds only the current
+		// value (or "—" when unknown), never every option's text.
+		const options =
+			kind.type === "enum"
+				? kind.options
+				: [
+						{ value: true, label: "On" },
+						{ value: false, label: "Off" },
+					];
+		control = (
+			<Listbox value={value ?? null} onChange={(v) => v !== null && onSet(v)}>
+				<ListboxButton
+					// The name carries the value, which aria-label would otherwise hide.
+					aria-label={`${name}: ${value === undefined ? "unknown" : formatValue(def, value)}`}
+					className="inline-flex max-w-full items-center gap-1 rounded px-1 -mx-1 text-left hover:bg-(--qbt-bg-tertiary) data-open:bg-(--qbt-bg-tertiary)"
+				>
+					<DisplayValue def={def} cell={cell} draft={draft} />
+					<ChevronDown
+						size={12}
+						aria-hidden="true"
+						className="shrink-0 text-(--qbt-text-secondary)"
+					/>
+				</ListboxButton>
+				<ListboxOptions
+					anchor="bottom start"
+					className="z-30 min-w-(--button-width) rounded border border-(--qbt-border) bg-(--qbt-bg-secondary) py-1 shadow-xl text-sm focus:outline-none"
+				>
+					{options.map((o) => (
+						<ListboxOption
+							key={String(o.value)}
+							value={o.value}
+							className="flex items-center gap-2 px-2 py-1 cursor-pointer data-focus:bg-(--qbt-bg-tertiary)"
+						>
+							<Check
+								size={12}
+								aria-hidden="true"
+								className="invisible in-data-selected:visible"
+							/>
+							{o.label}
+						</ListboxOption>
+					))}
+				</ListboxOptions>
+			</Listbox>
+		);
+	} else if (editing) {
+		control = (
+			<CellInput
+				def={def}
+				name={name}
+				initial={kind.type === "password" ? "" : String(value ?? "")}
+				onDone={(typed) => {
+					setEditing(false);
+					if (typed === null) return;
+					if (kind.type === "password") {
+						if (typed !== "") onSet(typed);
+					} else if (kind.type === "number") {
+						if (typed.trim() !== "" && Number.isFinite(Number(typed)))
+							onSet(Number(typed));
+					} else {
+						onSet(typed);
+					}
+				}}
+			/>
+		);
+	} else if (kind.type === "password") {
+		// The password stays hidden; the button beside it sets a new one.
+		control = (
+			<span className="flex flex-wrap items-center gap-x-2">
+				{draft !== undefined ? (
+					<span>new password set</span>
+				) : (
+					<CellValue def={def} cell={cell} />
+				)}
+				<button
+					type="button"
+					aria-label={`Set new ${name}`}
+					onClick={() => setEditing(true)}
+					className="text-xs rounded px-1 text-(--qbt-accent) hover:bg-(--qbt-bg-tertiary)"
+				>
+					Set new password
+				</button>
+			</span>
+		);
+	} else {
+		control = (
+			<button
+				type="button"
+				aria-label={`Edit ${name}`}
+				onClick={() => setEditing(true)}
+				className="max-w-full text-left rounded px-1 -mx-1 hover:bg-(--qbt-bg-tertiary) cursor-text"
+			>
+				<DisplayValue def={def} cell={cell} draft={draft} />
+			</button>
+		);
+	}
+
+	return (
+		<span className="flex items-center gap-1 min-w-0">
+			<span className="min-w-0">{control}</span>
+			{draft !== undefined && (
+				<>
+					<span className="sr-only"> (draft)</span>
+					<button
+						type="button"
+						aria-label={`Undo ${name}`}
+						title="Undo this Draft"
+						onClick={onUndo}
+						className="shrink-0 ms-auto p-0.5 rounded text-sky-300 hover:bg-(--qbt-bg-tertiary)"
+					>
+						<Undo2 size={14} aria-hidden="true" />
+					</button>
+				</>
+			)}
+		</span>
+	);
+}
+
+/**
+ * The input a number, text or password cell opens. Enter or leaving the field
+ * keeps the value; Esc cancels (onDone(null)).
+ */
+function CellInput({
+	def,
+	name,
+	initial,
+	onDone,
+}: {
+	def: SettingDef;
+	name: string;
+	initial: string;
+	onDone: (typed: string | null) => void;
+}) {
+	const [typed, setTyped] = useState(initial);
+	const input = useRef<HTMLInputElement>(null);
+	// Leaving the field after Enter or Esc must not end the edit a second time.
+	const done = useRef(false);
+	const finish = (value: string | null) => {
+		if (done.current) return;
+		done.current = true;
+		onDone(value);
+	};
+	useEffect(() => input.current?.focus(), []);
+	const type =
+		def.kind.type === "password"
+			? "password"
+			: def.kind.type === "number"
+				? "number"
+				: "text";
+	return (
+		<form
+			onSubmit={(e) => {
+				e.preventDefault();
+				finish(typed);
+			}}
+		>
+			<input
+				ref={input}
+				type={type}
+				aria-label={name}
+				value={typed}
+				onChange={(e) => setTyped(e.target.value)}
+				onBlur={() => finish(typed)}
+				onKeyDown={(e) => {
+					if (e.key === "Escape") {
+						e.preventDefault();
+						finish(null);
+					}
+				}}
+				autoComplete={type === "password" ? "new-password" : "off"}
+				spellCheck={false}
+				className="w-full rounded border border-(--qbt-border) bg-(--qbt-bg-secondary) px-1 py-0.5"
+			/>
+		</form>
+	);
+}
+
+/** A cell's value as shown: the Draft when there is one, else the Reported value (or the cell's state). */
+function DisplayValue({
+	def,
+	cell,
+	draft,
+}: {
+	def: SettingDef;
+	cell: Cell;
+	draft: SettingValue | undefined;
+}) {
+	if (draft === undefined) return <CellValue def={def} cell={cell} />;
+	return (
+		<CellValue
+			def={def}
+			cell={{
+				server: cell.server,
+				state: "value",
+				value: draft,
+				differs: false,
+			}}
+		/>
+	);
 }

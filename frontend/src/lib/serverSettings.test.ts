@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { buildSections, formatValue, type SettingDef } from "./serverSettings";
+import {
+	buildApplyPlan,
+	buildSections,
+	draftSummary,
+	formatValue,
+	reconcile,
+	type ServerPlan,
+	type SettingDef,
+	setDraft,
+	undoDraft,
+} from "./serverSettings";
 
 const upnp: SettingDef = {
 	key: "upnp",
@@ -172,5 +182,191 @@ describe("formatValue", () => {
 		};
 
 		expect(formatValue(protocol, 1)).toBe("TCP");
+	});
+});
+
+describe("Drafts", () => {
+	it("counts Drafts as changes on servers, and undo removes one", () => {
+		let drafts = setDraft({}, "http://a", "upnp", false, true);
+		drafts = setDraft(drafts, "http://a", "max_connec", 100, 500);
+		drafts = setDraft(drafts, "http://b", "upnp", false, true);
+		expect(draftSummary(drafts)).toEqual({ changes: 3, servers: 2 });
+
+		drafts = undoDraft(drafts, "http://b", "upnp");
+		expect(draftSummary(drafts)).toEqual({ changes: 2, servers: 1 });
+		expect(drafts).toEqual({ "http://a": { upnp: false, max_connec: 100 } });
+	});
+
+	it("drops a Draft that is set back to the Reported value", () => {
+		let drafts = setDraft({}, "http://a", "upnp", false, true);
+		drafts = setDraft(drafts, "http://a", "upnp", true, true);
+
+		expect(drafts).toEqual({});
+		expect(draftSummary(drafts)).toEqual({ changes: 0, servers: 0 });
+	});
+});
+
+describe("buildApplyPlan", () => {
+	const maxConnec: SettingDef = {
+		key: "max_connec",
+		label: "Global maximum number of connections",
+		tab: "Connection",
+		section: "Connections limits",
+		kind: { type: "number", zeroOrLessIsUnlimited: true },
+	};
+	const password: SettingDef = {
+		key: "proxy_password",
+		label: "Password",
+		tab: "Connection",
+		section: "Proxy server",
+		kind: { type: "password" },
+	};
+	const defs = [upnp, maxConnec, password];
+
+	it("gives each Server with Drafts a patch of only its Drafts, with old and new values", () => {
+		const plan = buildApplyPlan(
+			defs,
+			[
+				{ server: "http://a", values: { upnp: true, max_connec: 500 } },
+				{ server: "http://b", values: { upnp: true, max_connec: 500 } },
+				{ server: "http://c", values: { upnp: true, max_connec: 500 } },
+			],
+			{
+				"http://a": { max_connec: 100 },
+				"http://c": { upnp: false, proxy_password: "s3cret" },
+			},
+		);
+
+		expect(plan).toEqual([
+			{
+				server: "http://a",
+				patch: { max_connec: 100 },
+				changes: [{ def: maxConnec, old: 500, new: 100 }],
+			},
+			{
+				server: "http://c",
+				patch: { upnp: false, proxy_password: "s3cret" },
+				changes: [
+					{ def: upnp, old: true, new: false },
+					{ def: password, old: undefined, new: "s3cret" },
+				],
+			},
+		]);
+	});
+
+	it("skips a setting the Server does not support, and leaves out a Server with nothing left to send", () => {
+		const plan = buildApplyPlan(
+			defs,
+			[
+				{ server: "http://a", values: { max_connec: 500 } },
+				{ server: "http://old", values: { max_connec: 500 } },
+			],
+			{
+				"http://a": { upnp: false, max_connec: 100 },
+				"http://old": { upnp: false },
+			},
+		);
+
+		expect(plan).toEqual([
+			{
+				server: "http://a",
+				patch: { max_connec: 100 },
+				changes: [{ def: maxConnec, old: 500, new: 100 }],
+			},
+		]);
+	});
+
+	it("sends every Draft to an Unavailable server, whose old values are unknown", () => {
+		const plan = buildApplyPlan(
+			defs,
+			[{ server: "http://down", values: null }],
+			{ "http://down": { upnp: false } },
+		);
+
+		expect(plan).toEqual([
+			{
+				server: "http://down",
+				patch: { upnp: false },
+				changes: [{ def: upnp, old: undefined, new: false }],
+			},
+		]);
+	});
+});
+
+describe("reconcile", () => {
+	const maxConnec: SettingDef = {
+		key: "max_connec",
+		label: "Global maximum number of connections",
+		tab: "Connection",
+		section: "Connections limits",
+		kind: { type: "number", zeroOrLessIsUnlimited: true },
+	};
+	const password: SettingDef = {
+		key: "proxy_password",
+		label: "Password",
+		tab: "Connection",
+		section: "Proxy server",
+		kind: { type: "password" },
+	};
+	const planForA: ServerPlan = {
+		server: "http://a",
+		patch: { upnp: false, max_connec: 100, proxy_password: "s3cret" },
+		changes: [
+			{ def: upnp, old: true, new: false },
+			{ def: maxConnec, old: 500, new: 100 },
+			{ def: password, old: undefined, new: "s3cret" },
+		],
+	};
+	const drafts = {
+		"http://a": { upnp: false, max_connec: 100, proxy_password: "s3cret" },
+		"http://b": { upnp: false },
+	};
+
+	it("after a successful write, clears the Server's Drafts and lists values reported differently from what was sent", () => {
+		const result = reconcile(planForA, drafts, {
+			written: true,
+			reported: { upnp: false, max_connec: 30 },
+		});
+
+		expect(result.drafts).toEqual({ "http://b": { upnp: false } });
+		expect(result.unapplied).toEqual([
+			{ def: maxConnec, sent: 100, reported: 30 },
+		]);
+	});
+
+	it("after a failed write, keeps every Draft", () => {
+		const result = reconcile(planForA, drafts, { written: false });
+
+		expect(result.drafts).toEqual(drafts);
+		expect(result.unapplied).toEqual([]);
+	});
+
+	it("after a write whose re-read failed, clears the Drafts but cannot list Unapplied changes", () => {
+		const result = reconcile(planForA, drafts, {
+			written: true,
+			reported: null,
+		});
+
+		expect(result.drafts).toEqual({ "http://b": { upnp: false } });
+		expect(result.unapplied).toEqual([]);
+	});
+
+	it("does not count a different value that means the same unlimited as an Unapplied change", () => {
+		const plan: ServerPlan = {
+			server: "http://a",
+			patch: { max_connec: 0 },
+			changes: [{ def: maxConnec, old: 500, new: 0 }],
+		};
+
+		const result = reconcile(
+			plan,
+			{},
+			{
+				written: true,
+				reported: { max_connec: -1 },
+			},
+		);
+
+		expect(result.unapplied).toEqual([]);
 	});
 });

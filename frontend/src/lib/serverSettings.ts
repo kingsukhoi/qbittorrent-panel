@@ -321,3 +321,143 @@ export function toServerValues(
 	}
 	return values;
 }
+
+/** Drafts by Server, then by qBittorrent key: values edited but not yet applied. */
+export type Drafts = Partial<
+	Record<string, Partial<Record<string, SettingValue>>>
+>;
+
+/**
+ * Sets one Server's Draft for a setting. A value equal to the Reported value
+ * is no change, so it removes the Draft instead.
+ */
+export function setDraft(
+	drafts: Drafts,
+	server: string,
+	key: string,
+	value: SettingValue,
+	reported: SettingValue | undefined,
+): Drafts {
+	if (value === reported) return undoDraft(drafts, server, key);
+	return { ...drafts, [server]: { ...drafts[server], [key]: value } };
+}
+
+/** Removes one Server's Draft for a setting. */
+export function undoDraft(drafts: Drafts, server: string, key: string): Drafts {
+	const { [key]: _removed, ...rest } = drafts[server] ?? {};
+	const { [server]: _server, ...others } = drafts;
+	return Object.keys(rest).length > 0 ? { ...others, [server]: rest } : others;
+}
+
+/** The toolbar's "N changes on M servers". */
+export function draftSummary(drafts: Drafts): {
+	changes: number;
+	servers: number;
+} {
+	const counts = Object.values(drafts).map((d) => Object.keys(d ?? {}).length);
+	return {
+		changes: counts.reduce((a, b) => a + b, 0),
+		servers: counts.filter((n) => n > 0).length,
+	};
+}
+
+/** One setting of a Server's apply plan. old is undefined when it is unknown (password, Unavailable server). */
+export interface PlannedChange {
+	def: SettingDef;
+	old: SettingValue | undefined;
+	new: SettingValue;
+}
+
+/** What Apply sends to one Server: the patch, and each setting's old → new for the confirmation. */
+export interface ServerPlan {
+	server: string;
+	patch: Record<string, SettingValue>;
+	changes: PlannedChange[];
+}
+
+/**
+ * The apply plan: for each Server with Drafts, in column order, a patch of
+ * only its Drafts. A setting an available Server does not report is skipped.
+ * An Unavailable server's values are unknown, so all its Drafts are sent.
+ */
+export function buildApplyPlan(
+	defs: SettingDef[],
+	columns: ServerColumn[],
+	drafts: Drafts,
+): ServerPlan[] {
+	const plan: ServerPlan[] = [];
+	for (const { server, values } of columns) {
+		const serverDrafts = drafts[server] ?? {};
+		const changes: PlannedChange[] = [];
+		for (const def of defs) {
+			const value = serverDrafts[def.key];
+			if (value === undefined) continue;
+			const old = values?.[def.key];
+			const supported =
+				values === null || def.kind.type === "password" || old !== undefined;
+			if (supported) changes.push({ def, old, new: value });
+		}
+		if (changes.length === 0) continue;
+		plan.push({
+			server,
+			patch: Object.fromEntries(changes.map((c) => [c.def.key, c.new])),
+			changes,
+		});
+	}
+	return plan;
+}
+
+/** A setting the Server reports differently from the value Apply sent: "sent X, server reports Y". */
+export interface UnappliedChange {
+	def: SettingDef;
+	sent: SettingValue;
+	/** undefined when the Server no longer reports the setting. */
+	reported: SettingValue | undefined;
+}
+
+/**
+ * How one Server's write went. reported is the re-read, or null when the write
+ * worked but the re-read failed.
+ */
+export type WriteOutcome =
+	{ written: false } | { written: true; reported: ServerValues | null };
+
+/** True when two values of a setting mean the same thing, e.g. 0 and -1 for "unlimited". */
+function sameValue(def: SettingDef, a: SettingValue, b: SettingValue): boolean {
+	if (a === b) return true;
+	return (
+		def.kind.type === "number" &&
+		def.kind.zeroOrLessIsUnlimited === true &&
+		typeof a === "number" &&
+		typeof b === "number" &&
+		a <= 0 &&
+		b <= 0
+	);
+}
+
+/**
+ * After one Server's write: the Drafts to keep, and its Unapplied changes.
+ * A successful write clears the Drafts it sent; a failed one keeps them all,
+ * so Retry has something to send. The proxy password is never compared.
+ */
+export function reconcile(
+	plan: ServerPlan,
+	drafts: Drafts,
+	outcome: WriteOutcome,
+): { drafts: Drafts; unapplied: UnappliedChange[] } {
+	if (!outcome.written) return { drafts, unapplied: [] };
+	let kept = drafts;
+	for (const { def } of plan.changes)
+		kept = undoDraft(kept, plan.server, def.key);
+	const { reported } = outcome;
+	if (reported === null) return { drafts: kept, unapplied: [] };
+	const unapplied: UnappliedChange[] = [];
+	for (const { def, new: sent } of plan.changes) {
+		if (def.kind.type === "password") continue;
+		const value = reported[def.key];
+		if (value === undefined || !sameValue(def, sent, value)) {
+			unapplied.push({ def, sent, reported: value });
+		}
+	}
+	return { drafts: kept, unapplied };
+}
