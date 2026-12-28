@@ -1,7 +1,7 @@
 # Graph Report - qbittorrent-panel  (2026-12-28)
 
 ## Corpus Check
-- 203 files · ~114,770 words
+- 203 files · ~114,869 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 6, .graphqls 5, .http 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 547,653 input · 289,117 output
 
 ## Graph Freshness
-- Built from commit: `e574ec8a`
+- Built from commit: `c55ab344`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -174,7 +174,7 @@ Nodes (37): cancel-in-progress, group, REPO, jobs, rebase, name, on, push (+29 m
 
 ### Community 12 - "routes.tsx"
 Cohesion: 0.08
-Nodes (29): @tanstack/react-query@^5.108.7, AppLayout(), FilterCombobox(), FilterOption, Sidebar(), clearFilters(), filterContent(), torrentFilters() (+21 more)
+Nodes (29): @tanstack/react-query@^5.108.8, AppLayout(), FilterCombobox(), FilterOption, Sidebar(), clearFilters(), filterContent(), torrentFilters() (+21 more)
 
 ### Community 13 - "echo.go"
 Cohesion: 0.09
@@ -226,7 +226,7 @@ Nodes (15): schedule, default-days, semver-major-days, semver-minor-days, semver
 
 ### Community 27 - "package.json"
 Cohesion: 0.11
-Nodes (19): dependencies, @headlessui/react@^2.2.10, linkify-react@^4.4.0, linkifyjs@^4.4.0, lucide-react@^1.91.0, react@^19.3.1, react-dom@^19.3.1, tailwindcss@^4.3.5 (+11 more)
+Nodes (19): dependencies, @headlessui/react@^2.2.10, linkify-react@^4.4.0, linkifyjs@^4.4.0, lucide-react@^1.94.0, react@^19.3.1, react-dom@^19.3.1, tailwindcss@^4.3.5 (+11 more)
 
 ### Community 29 - "Frontend"
 Cohesion: 0.29
@@ -258,7 +258,7 @@ Nodes (13): GraphQL schema, Partial result (data + errors with extensions.server
 
 ### Community 37 - "devDependencies"
 Cohesion: 0.12
-Nodes (16): devDependencies, jsdom@^31.3.0, @playwright/test@^1.66.0, @testing-library/dom@^10.4.2, @testing-library/react@^16.3.3, @types/node@^26.6.12, @types/react@^19.3.4, @types/react-dom@^19.3.0 (+8 more)
+Nodes (16): devDependencies, jsdom@^31.3.0, @playwright/test@^1.66.1, @testing-library/dom@^10.4.2, @testing-library/react@^16.3.3, @types/node@^26.6.12, @types/react@^19.3.4, @types/react-dom@^19.3.0 (+8 more)
 
 ### Community 38 - "Root CLAUDE.md & Agent Skills"
 Cohesion: 0.14
@@ -410,7 +410,7 @@ Nodes (5): DeleteTorrentInfo, DeleteTorrentsArgs, DeleteTorrentsResults, Unmarsh
 
 ### Community 91 - "vite.config.ts"
 Cohesion: 0.15
-Nodes (10): @tailwindcss/vite@^4.3.5, @rolldown/plugin-babel@^0.3.2, @tanstack/devtools-vite@^0.8.7, vite@^8.4.3, @vitejs/plugin-react@^6.3.1, @rolldown/plugin-babel, @tailwindcss/vite, @tanstack/devtools-vite (+2 more)
+Nodes (10): @tailwindcss/vite@^4.3.5, @rolldown/plugin-babel@^0.3.2, @tanstack/devtools-vite@^0.8.8, vite@^8.4.4, @vitejs/plugin-react@^6.3.1, @rolldown/plugin-babel, @tailwindcss/vite, @tanstack/devtools-vite (+2 more)
 
 ### Community 92 - "Resume in the toolbar on the Server settings page does not start a torrent selected earlier"
 Cohesion: 0.50
@@ -450,7 +450,7 @@ Nodes (3): Preconditions, Steps, The Differences only filter hides matching rows
 
 ### Community 101 - "Only the four Server-specific rows carry the server-specific marker"
 Cohesion: 0.50
-Nodes (3): Only the four Server-specific rows carry the server-specific marker, Preconditions, Steps
+Nodes (3): On the Connection tab, only the four Server-specific rows carry the server-specific marker, Preconditions, Steps
 
 ### Community 102 - "A proxy password set on a Server is never shown or sent to the page"
 Cohesion: 0.50
@@ -458,7 +458,7 @@ Nodes (3): A proxy password set on a Server is never shown or sent to the page, 
 
 ### Community 103 - "Connection and upload limits of 0 or less show as unlimited, and a limit of 1 shows as 1"
 Cohesion: 0.50
-Nodes (3): Connection and upload limits of 0 or less show as unlimited, and a limit of 1 shows as 1, Preconditions, Steps
+Nodes (3): Connection and upload limits of 0 or less show as their stored -1, and a limit of 1 shows as 1, Preconditions, Steps
 
 ### Community 104 - "The Unavailable server keeps a marked column with empty cells while the others show values"
 Cohesion: 0.50
@@ -511,13 +511,13 @@ Nodes (5): PauseTorrentInfo, PauseTorrentsArgs, PauseTorrentsResults, UnmarshalP
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `executionContext` connect `context.Context` to `github.com/99designs/gqlgen/graphql.FieldContext`, `ResumeTorrentsArgs`, `github.com/99designs/gqlgen/graphql.CollectedField`, `._RssRule`, `._ServerSettings`, `.marshalOString2ᚖstring`, `ComplexityRoot`, `github.com/99designs/gqlgen/graphql.Marshaler`, `.___Type`, `._RssMatch`, `.___Directive`, `.___InputValue`, `.___Field`, `.marshalNInt2int`, `models_gen.go`, `.marshalNString2string`, `github.com/vektah/gqlparser/v2/ast.SelectionSet`, `DeleteTorrentInfo`, `SyncAPIResults`, `._RssArticle`, `newExecutionContext`, `._CreateCategoryResult`, `RecheckTorrentInfo`, `PauseTorrentsArgs`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _High betweenness centrality (0.065) - this node is a cross-community bridge._
 - **What connects `API_KEYS`, `PORTS`, `github.com/kingsukhoi/qbitorrent-panel` to the rest of the system?**
   _35 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `E2E Review Specs (Unavailable Servers)` be split into smaller, more focused modules?**
   _Cohesion score 0.061400326500997644 - nodes in this community are weakly interconnected._
 - **Why does `@playwright/test` connect `E2E Review Specs (Unavailable Servers)` to `devDependencies`, `package.json`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Should `github.com/99designs/gqlgen/graphql.FieldContext` be split into smaller, more focused modules?**
   _Cohesion score 0.05575065847234416 - nodes in this community are weakly interconnected._
 
