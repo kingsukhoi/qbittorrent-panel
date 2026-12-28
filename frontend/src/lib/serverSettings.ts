@@ -21,8 +21,10 @@ export type SettingKind =
 			 * only showing and typing them converts.
 			 */
 			scale?: number;
-			/** Values with their own meaning, shown by label instead of number, e.g. 0 = "disabled". */
-			specials?: { value: number; label: string }[];
+			/**
+			 * 0 and every negative value mean "unlimited", so they count as the same
+			 * value when a write is checked. The page still shows the actual number.
+			 */
 			zeroOrLessIsUnlimited?: boolean;
 	  }
 	| { type: "text" }
@@ -150,23 +152,16 @@ export function formatValue(def: SettingDef, value: SettingValue): string {
 			return (
 				kind.options.find((o) => o.value === value)?.label ?? String(value)
 			);
-		case "number":
-			if (
-				kind.zeroOrLessIsUnlimited &&
-				typeof value === "number" &&
-				value <= 0
-			) {
-				return "unlimited";
-			}
-			{
-				const special = kind.specials?.find((sp) => sp.value === value);
-				if (special) return special.label;
-				const shown =
-					kind.scale && typeof value === "number"
-						? Math.round((value / kind.scale) * 100) / 100
-						: value;
-				return kind.unit ? `${shown} ${kind.unit}` : String(shown);
-			}
+		case "number": {
+			// The actual number, never a label such as "unlimited" or "disabled".
+			// A negative value has no unit: "-1 s" would read as minus one second.
+			if (typeof value === "number" && value < 0) return String(value);
+			const shown =
+				kind.scale && typeof value === "number"
+					? Math.round((value / kind.scale) * 100) / 100
+					: value;
+			return kind.unit ? `${shown} ${kind.unit}` : String(shown);
+		}
 		default:
 			return String(value);
 	}
@@ -407,11 +402,9 @@ export const ADVANCED_SETTINGS: SettingDef[] = [
 	),
 	number("save_resume_data_interval", "Save resume data interval", QBT, {
 		unit: "min",
-		specials: [{ value: 0, label: "disabled" }],
 	}),
 	number("save_statistics_interval", "Save statistics interval", QBT, {
 		unit: "min",
-		specials: [{ value: 0, label: "disabled" }],
 	}),
 	number("torrent_file_size_limit", ".torrent file size limit", QBT, {
 		unit: "MiB",
@@ -448,7 +441,6 @@ export const ADVANCED_SETTINGS: SettingDef[] = [
 	bool("start_paused", "Start BitTorrent session in paused state", QBT),
 	number("shutdown_timeout", "BitTorrent session shutdown timeout", QBT, {
 		unit: "s",
-		specials: [{ value: -1, label: "unlimited" }],
 	}),
 
 	number("bdecode_depth_limit", "Bdecode depth limit", LT),
@@ -495,23 +487,16 @@ export const ADVANCED_SETTINGS: SettingDef[] = [
 	number("socket_send_buffer_size", "Socket send buffer size", LT, {
 		unit: "KiB",
 		scale: KIB,
-		specials: [{ value: 0, label: "system default" }],
 	}),
 	number("socket_receive_buffer_size", "Socket receive buffer size", LT, {
 		unit: "KiB",
 		scale: KIB,
-		specials: [{ value: 0, label: "system default" }],
 	}),
 	number("socket_backlog_size", "Socket backlog size", LT),
-	number("outgoing_ports_min", "Outgoing ports (Min)", LT, {
-		specials: [{ value: 0, label: "disabled" }],
-	}),
-	number("outgoing_ports_max", "Outgoing ports (Max)", LT, {
-		specials: [{ value: 0, label: "disabled" }],
-	}),
+	number("outgoing_ports_min", "Outgoing ports (Min)", LT),
+	number("outgoing_ports_max", "Outgoing ports (Max)", LT),
 	number("upnp_lease_duration", "UPnP lease duration", LT, {
 		unit: "s",
-		specials: [{ value: 0, label: "permanent lease" }],
 	}),
 	number("peer_tos", "Differentiated Services Code Point (DSCP)", LT),
 	enumOf("utp_tcp_mixed_mode", "μTP-TCP mixed mode algorithm", LT, [
@@ -566,15 +551,10 @@ export const ADVANCED_SETTINGS: SettingDef[] = [
 	),
 	bool("announce_to_all_tiers", "Always announce to all tiers", LT),
 	serverSpecific(text("announce_ip", "IP address reported to trackers", LT)),
-	serverSpecific(
-		number("announce_port", "Port reported to trackers", LT, {
-			specials: [{ value: 0, label: "use the listening port" }],
-		}),
-	),
+	serverSpecific(number("announce_port", "Port reported to trackers", LT)),
 	number("max_concurrent_http_announces", "Max concurrent HTTP announces", LT),
 	number("stop_tracker_timeout", "Stop tracker timeout", LT, {
 		unit: "s",
-		specials: [{ value: 0, label: "disabled" }],
 	}),
 	number("peer_turnover", "Peer turnover disconnect percentage", LT, {
 		unit: "%",

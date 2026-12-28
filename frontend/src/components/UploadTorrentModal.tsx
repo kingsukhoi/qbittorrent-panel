@@ -268,6 +268,7 @@ export default function UploadTorrentModal({
 							Category (Optional)
 						</label>
 						<Combobox
+							as="div"
 							value={selectedCategory}
 							onChange={selectCategory}
 							onClose={() => setQuery("")}

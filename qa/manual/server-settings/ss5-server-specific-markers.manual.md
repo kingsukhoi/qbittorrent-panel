@@ -1,5 +1,6 @@
 ---
-title: Only the four Server-specific rows carry the server-specific marker
+title: On the Connection tab, only the four Server-specific rows carry the
+  server-specific marker
 featureId: server-settings
 scenarioId: page-layout
 description: null
@@ -22,9 +23,9 @@ steps:
     text: The Filter path (.dat, .p2p, .p2b) row is marked server-specific.
   - stepId: 3b3450e6
     kind: verify
-    text: No other row on the page is marked server-specific, for example not Use
-      UPnP / NAT-PMP port forwarding from my router, nor the Proxy server Host
-      and Port.
+    text: No other row under the Connection heading is marked server-specific, for
+      example not Use UPnP / NAT-PMP port forwarding from my router, nor the
+      Proxy server Host and Port.
 customFields: []
 metadata:
   schemaVersion: 4
@@ -38,7 +39,7 @@ metadata:
 
 <!-- qure:generated:start -->
 
-# Only the four Server-specific rows carry the server-specific marker
+# On the Connection tab, only the four Server-specific rows carry the server-specific marker
 
 ## Preconditions
 
@@ -56,6 +57,6 @@ Both working servers have qBittorrent's default Connection settings.
 
 5. **Verify** The Filter path (.dat, .p2p, .p2b) row is marked server-specific.
 
-6. **Verify** No other row on the page is marked server-specific, for example not Use UPnP / NAT-PMP port forwarding from my router, nor the Proxy server Host and Port.
+6. **Verify** No other row under the Connection heading is marked server-specific, for example not Use UPnP / NAT-PMP port forwarding from my router, nor the Proxy server Host and Port.
 
 <!-- qure:generated:end -->

@@ -24,8 +24,10 @@ test("SS1 The navigation opens the Server settings page with the five Connection
 	}, page);
 
 	await verify("4. Under the heading Connection, the sections are listed in this order: Listening port, Connections limits, I2P, Proxy server, IP filtering.", async () => {
-		// The tab heading and the section names, in page order.
-		const headings = await settings.scrollArea.locator("h2, summary span.font-medium").allTextContents();
+		// The tab heading and the section names, in page order, within the Connection tab's group
+		// only: the Advanced tab's sections follow it on the same page.
+		const connectionTab = settings.scrollArea.getByRole("heading", { name: "Connection", exact: true }).locator("xpath=..");
+		const headings = await connectionTab.locator("h2, summary span.font-medium").allTextContents();
 		expect(headings).toEqual(["Connection", "Listening port", "Connections limits", "I2P", "Proxy server", "IP filtering"]);
 	}, page);
 

@@ -42,9 +42,10 @@ import {
 	undoDraft,
 } from "../lib/serverSettings";
 
-// Fixed column widths, so the tables of every section line up.
+// Column widths, so the tables of every section line up. The setting column is
+// fixed; Server columns are at least this wide and share any extra width.
 const SETTING_COLUMN_REM = 18;
-const SERVER_COLUMN_REM = 13;
+const SERVER_COLUMN_MIN_REM = 13;
 
 export default function ServerSettingsPage() {
 	const query = useServerSettings();
@@ -78,14 +79,16 @@ export default function ServerSettingsPage() {
 	} else {
 		const sections = buildSections(SERVER_SETTINGS, columns);
 		const tabs = [...new Set(sections.map((s) => s.tab))];
-		const tableWidth = `${SETTING_COLUMN_REM + SERVER_COLUMN_REM * columns.length}rem`;
+		// Fill the area, or overflow it (and scroll sideways) when the minimum
+		// widths do not fit. The extra 2rem is the p-4 padding on both sides.
+		const areaWidth = `max(${SETTING_COLUMN_REM + SERVER_COLUMN_MIN_REM * columns.length + 2}rem, 100%)`;
 		body = (
 			// The table scrolls sideways inside this region; the page never does. Firefox and Chrome make a scroll container keyboard-focusable on their own.
 			<section
 				aria-label="Server settings of every Server"
 				className="relative flex-1 min-h-0 overflow-auto focus-visible:outline-2 focus-visible:outline-(--qbt-accent)"
 			>
-				<div className="w-max min-w-full p-4 space-y-2">
+				<div className="p-4 space-y-2" style={{ width: areaWidth }}>
 					{tabs.map((tab) => {
 						const tabSections = sections.filter(
 							(s) => s.tab === tab && (!differencesOnly || s.differCount > 0),
@@ -107,7 +110,6 @@ export default function ServerSettingsPage() {
 											key={key}
 											section={section}
 											columns={columns}
-											width={tableWidth}
 											differencesOnly={differencesOnly}
 											draftActions={draftActions}
 											open={toggled[key] ?? section.differCount > 0}
@@ -189,7 +191,6 @@ export default function ServerSettingsPage() {
 function SettingsSection({
 	section,
 	columns,
-	width,
 	differencesOnly,
 	draftActions,
 	open,
@@ -197,7 +198,6 @@ function SettingsSection({
 }: {
 	section: Section;
 	columns: ServerColumn[];
-	width: string;
 	differencesOnly: boolean;
 	draftActions: DraftActions;
 	open: boolean;
@@ -213,7 +213,6 @@ function SettingsSection({
 				if (e.currentTarget.open !== open) onToggle(e.currentTarget.open);
 			}}
 			className="group rounded border border-(--qbt-border)"
-			style={{ width }}
 		>
 			<summary className="list-none cursor-pointer px-3 py-2 bg-(--qbt-bg-secondary) rounded group-open:rounded-b-none">
 				{/* Sticky, so the section name stays in view while the table scrolls sideways. */}
@@ -241,8 +240,9 @@ function SettingsSection({
 			<table className="table-fixed w-full text-sm border-collapse">
 				<colgroup>
 					<col style={{ width: `${SETTING_COLUMN_REM}rem` }} />
+					{/* No width: the fixed table layout shares the rest equally among them. */}
 					{columns.map((c) => (
-						<col key={c.server} style={{ width: `${SERVER_COLUMN_REM}rem` }} />
+						<col key={c.server} />
 					))}
 				</colgroup>
 				<thead>
@@ -496,11 +496,17 @@ function EditableCell({
 						{ value: false, label: "Off" },
 					];
 		control = (
-			<Listbox value={value ?? null} onChange={(v) => v !== null && onSet(v)}>
+			<Listbox
+				as="div"
+				value={value ?? null}
+				onChange={(v) => v !== null && onSet(v)}
+			>
 				<ListboxButton
 					// The name carries the value, which aria-label would otherwise hide.
 					aria-label={`${name}: ${value === undefined ? "unknown" : formatValue(def, value)}`}
-					className="inline-flex max-w-full items-center gap-1 rounded px-1 -mx-1 text-left hover:bg-(--qbt-bg-tertiary) data-open:bg-(--qbt-bg-tertiary)"
+					// The max width adds back the -mx-1 margins: they shrink the parent
+					// by 0.5rem, and max-w-full alone would squeeze the value to wrap.
+					className="inline-flex max-w-[calc(100%+0.5rem)] items-center gap-1 rounded px-1 -mx-1 text-left hover:bg-(--qbt-bg-tertiary) data-open:bg-(--qbt-bg-tertiary)"
 				>
 					<DisplayValue def={def} cell={cell} draft={draft} />
 					<ChevronDown
@@ -573,7 +579,8 @@ function EditableCell({
 				type="button"
 				aria-label={`Edit ${name}`}
 				onClick={() => setEditing(true)}
-				className="max-w-full text-left rounded px-1 -mx-1 hover:bg-(--qbt-bg-tertiary) cursor-text"
+				// The max width adds back the -mx-1 margins, as on the Listbox button.
+				className="max-w-[calc(100%+0.5rem)] text-left rounded px-1 -mx-1 hover:bg-(--qbt-bg-tertiary) cursor-text"
 			>
 				<DisplayValue def={def} cell={cell} draft={draft} />
 			</button>

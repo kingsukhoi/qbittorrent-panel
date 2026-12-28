@@ -32,7 +32,7 @@ async function proxyPortCell(settings: ServerSettingsPage, serverUrl: string): P
 	return row.locator("th, td").nth(index);
 }
 
-test("SS7 Connection and upload limits of 0 or less show as unlimited, and a limit of 1 shows as 1", { tag: "@qure-case:c91a5bd0-a591-4616-9ac8-50849f54dd57" }, async ({ page, request }) => {
+test("SS7 Connection and upload limits of 0 or less show as their stored -1, and a limit of 1 shows as 1", { tag: "@qure-case:c91a5bd0-a591-4616-9ac8-50849f54dd57" }, async ({ page, request }) => {
 	// Preconditions: both working Servers on qBittorrent's default Connection settings. Then
 	// the first Server gets 0 for the two connection limits and -1 for the two upload limits,
 	// and the second Server gets 1 for all four.
@@ -55,10 +55,10 @@ test("SS7 Connection and upload limits of 0 or less show as unlimited, and a lim
 			await settings.open();
 		}, page);
 
-		await verify("2. In the Connections limits section, the first working server's cell reads unlimited in all four rows: Global maximum number of connections, Maximum number of connections per torrent, Global maximum number of upload slots, Maximum number of upload slots per torrent.", async () => {
+		await verify("2. In the Connections limits section, the first working server's cell reads -1 in all four rows: Global maximum number of connections, Maximum number of connections per torrent, Global maximum number of upload slots, Maximum number of upload slots per torrent.", async () => {
 			for (const label of LIMIT_ROWS) {
 				const cell = await settings.cell(label, SERVER_ONE.url);
-				expect(await cellText(cell), label).toBe("unlimited");
+				expect(await cellText(cell), label).toBe("-1");
 			}
 		}, page);
 
@@ -69,7 +69,7 @@ test("SS7 Connection and upload limits of 0 or less show as unlimited, and a lim
 			}
 		}, page);
 
-		await verify("4. The Proxy server Port row shows 8080 for both working servers, not unlimited.", async () => {
+		await verify("4. The Proxy server Port row shows 8080 for both working servers.", async () => {
 			// The Proxy server section has no differences, so it is closed by default: open it to read its rows.
 			await settings.summary("Proxy server").click();
 			await expect(settings.section("Proxy server")).toHaveAttribute("open", "");

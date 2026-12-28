@@ -1,6 +1,6 @@
 ---
-title: Connection and upload limits of 0 or less show as unlimited, and a limit
-  of 1 shows as 1
+title: Connection and upload limits of 0 or less show as their stored -1, and a
+  limit of 1 shows as 1
 featureId: server-settings
 scenarioId: values
 description: null
@@ -18,7 +18,7 @@ steps:
   - stepId: 8424295b
     kind: verify
     text: "In the Connections limits section, the first working server's cell reads
-      unlimited in all four rows: Global maximum number of connections, Maximum
+      -1 in all four rows: Global maximum number of connections, Maximum
       number of connections per torrent, Global maximum number of upload slots,
       Maximum number of upload slots per torrent."
   - stepId: f6f04644
@@ -26,8 +26,7 @@ steps:
     text: The second working server's cell reads 1 in all four rows.
   - stepId: ea92b0d4
     kind: verify
-    text: The Proxy server Port row shows 8080 for both working servers, not
-      unlimited.
+    text: The Proxy server Port row shows 8080 for both working servers.
 customFields: []
 metadata:
   schemaVersion: 4
@@ -41,7 +40,7 @@ metadata:
 
 <!-- qure:generated:start -->
 
-# Connection and upload limits of 0 or less show as unlimited, and a limit of 1 shows as 1
+# Connection and upload limits of 0 or less show as their stored -1, and a limit of 1 shows as 1
 
 ## Preconditions
 
@@ -51,10 +50,10 @@ Both working servers have qBittorrent's default Connection settings. Then, throu
 
 1. Open the Server settings page from the sidebar's navigation.
 
-2. **Verify** In the Connections limits section, the first working server's cell reads unlimited in all four rows: Global maximum number of connections, Maximum number of connections per torrent, Global maximum number of upload slots, Maximum number of upload slots per torrent.
+2. **Verify** In the Connections limits section, the first working server's cell reads -1 in all four rows: Global maximum number of connections, Maximum number of connections per torrent, Global maximum number of upload slots, Maximum number of upload slots per torrent.
 
 3. **Verify** The second working server's cell reads 1 in all four rows.
 
-4. **Verify** The Proxy server Port row shows 8080 for both working servers, not unlimited.
+4. **Verify** The Proxy server Port row shows 8080 for both working servers.
 
 <!-- qure:generated:end -->

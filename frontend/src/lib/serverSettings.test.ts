@@ -161,7 +161,7 @@ describe("buildSections", () => {
 });
 
 describe("formatValue", () => {
-	it("shows a limit of 0 or less as unlimited", () => {
+	it("shows a limit of 0 or less as its actual number", () => {
 		const maxUploads: SettingDef = {
 			key: "max_uploads",
 			label: "Global maximum number of upload slots",
@@ -174,7 +174,7 @@ describe("formatValue", () => {
 			formatValue(maxUploads, 20),
 			formatValue(maxUploads, 0),
 			formatValue(maxUploads, -1),
-		]).toEqual(["20", "unlimited", "unlimited"]);
+		]).toEqual(["20", "0", "-1"]);
 	});
 
 	it("shows an enum value by its label", () => {
@@ -212,7 +212,7 @@ describe("formatValue", () => {
 		);
 	});
 
-	it("labels special values the way qBittorrent's WebUI does", () => {
+	it("shows special values as their actual numbers, with no unit when negative", () => {
 		expect([
 			formatValue(advanced("shutdown_timeout"), -1),
 			formatValue(advanced("shutdown_timeout"), 30),
@@ -225,16 +225,16 @@ describe("formatValue", () => {
 			formatValue(advanced("stop_tracker_timeout"), 0),
 			formatValue(advanced("save_resume_data_interval"), 0),
 		]).toEqual([
-			"unlimited",
+			"-1",
 			"30 s",
-			"disabled",
-			"disabled",
-			"permanent lease",
-			"use the listening port",
+			"0",
+			"0",
+			"0 s",
+			"0",
 			"6881",
-			"system default",
-			"disabled",
-			"disabled",
+			"0 KiB",
+			"0 s",
+			"0 min",
 		]);
 	});
 
