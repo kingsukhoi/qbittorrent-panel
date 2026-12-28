@@ -5,12 +5,18 @@ import {
 	ComboboxOption,
 	ComboboxOptions,
 } from "@headlessui/react";
-import { Check, ChevronDown, Upload, X } from "lucide-react";
+import { Check, ChevronDown, Plus, Upload, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { useCategories } from "../hooks/useCategories";
-import { getApiUrl } from "../lib/api";
+import { useCreateCategory } from "../hooks/useTorrentMutations";
 import { showAsPopover } from "../lib/popover";
+import {
+	postTorrents,
+	type UploadStep,
+	uploadTorrents,
+} from "../lib/uploadTorrents";
 import Modal from "./Modal";
+import ServerCombobox from "./ServerCombobox";
 
 interface UploadTorrentModalProps {
 	isOpen: boolean;
@@ -28,13 +34,27 @@ export default function UploadTorrentModal({
 	const fileInputRef = useRef<HTMLInputElement>(null);
 	const comboButtonRef = useRef<HTMLButtonElement>(null);
 	const categoryInputId = useId();
+	const pathInputId = useId();
 	const titleId = useId();
+	// Set when the selected category was picked from the Create option and
+	// does not exist yet. It is created on submit, on newServer.
+	const [isNew, setIsNew] = useState(false);
+	const [newServer, setNewServer] = useState("");
+	const [newPath, setNewPath] = useState("");
+	const [serverError, setServerError] = useState(false);
+	const serverInputRef = useRef<HTMLInputElement>(null);
 
 	const { data: categoriesData } = useCategories();
-	const [loading, setLoading] = useState(false);
+	const { mutateAsync: createCategory } = useCreateCategory();
+	const [step, setStep] = useState<UploadStep | null>(null);
 	const [error, setError] = useState<string | null>(null);
 
 	const allCategories = categoriesData?.Categories ?? [];
+	const categoryNames = new Set(allCategories.map((c) => c.Name));
+	// qBittorrent category names are case-sensitive, so only an exact match
+	// hides the Create option.
+	const createName = query.trim();
+	const showCreate = createName !== "" && !categoryNames.has(createName);
 	const filteredCategories =
 		query === ""
 			? allCategories
@@ -74,29 +94,49 @@ export default function UploadTorrentModal({
 		setSelectedFiles((prev) => prev.filter((f) => f.name !== name));
 	};
 
+	const clearNewCategory = () => {
+		setIsNew(false);
+		setNewServer("");
+		setNewPath("");
+		setServerError(false);
+	};
+
+	const selectCategory = (val: string | null) => {
+		const name = val ?? "";
+		setSelectedCategory(name);
+		// Only the Create option offers a name that is not a category yet.
+		if (name !== "" && !categoryNames.has(name)) {
+			setIsNew(true);
+		} else {
+			clearNewCategory();
+		}
+	};
+
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		if (selectedFiles.length === 0) return;
+		// The server combobox is not a native select, so validate it here and
+		// move focus to it.
+		if (isNew && !newServer) {
+			setServerError(true);
+			serverInputRef.current?.focus();
+			return;
+		}
 
-		setLoading(true);
 		setError(null);
 
 		try {
-			const formData = new FormData();
-			for (const file of selectedFiles) {
-				formData.append("torrents", file);
-			}
-			formData.append("category", selectedCategory);
-
-			const response = await fetch(getApiUrl("/uploadTorrent"), {
-				method: "POST",
-				body: formData,
-			});
-
-			if (!response.ok) {
-				const errorText = await response.text();
-				throw new Error(errorText || "Upload failed");
-			}
+			await uploadTorrents(
+				selectedFiles,
+				selectedCategory,
+				isNew ? { Path: newPath, Server: newServer } : null,
+				{
+					createCategory,
+					upload: postTorrents,
+					onStep: setStep,
+					onCategoryCreated: clearNewCategory,
+				},
+			);
 
 			setSelectedFiles([]);
 			setSelectedCategory("");
@@ -105,9 +145,18 @@ export default function UploadTorrentModal({
 			console.error("Upload error:", err);
 			setError(err instanceof Error ? err.message : "Upload failed");
 		} finally {
-			setLoading(false);
+			setStep(null);
 		}
 	};
+
+	const submitLabel =
+		step === "creating"
+			? "Creating category..."
+			: step === "uploading"
+				? "Uploading..."
+				: isNew
+					? "Create & Upload"
+					: "Upload";
 
 	return (
 		<Modal
@@ -220,7 +269,7 @@ export default function UploadTorrentModal({
 						</label>
 						<Combobox
 							value={selectedCategory}
-							onChange={(val) => setSelectedCategory(val ?? "")}
+							onChange={selectCategory}
 							onClose={() => setQuery("")}
 						>
 							<div className="relative [anchor-name:--upload-category]">
@@ -264,23 +313,31 @@ export default function UploadTorrentModal({
 											className="text-[var(--qbt-accent)] invisible group-data-[selected]:visible"
 										/>
 									</ComboboxOption>
-									{filteredCategories.length > 0 ? (
-										filteredCategories.map((category) => (
-											<ComboboxOption
-												key={category.Name}
-												value={category.Name}
-												className="group px-3 py-2 flex items-center justify-between cursor-pointer data-[focus]:bg-[var(--qbt-bg-tertiary)]"
-											>
-												<span className="text-[var(--qbt-text-primary)]">
-													{category.Name}
-												</span>
-												<Check
-													size={18}
-													className="text-[var(--qbt-accent)] invisible group-data-[selected]:visible"
-												/>
-											</ComboboxOption>
-										))
-									) : (
+									{filteredCategories.map((category) => (
+										<ComboboxOption
+											key={category.Name}
+											value={category.Name}
+											className="group px-3 py-2 flex items-center justify-between cursor-pointer data-[focus]:bg-[var(--qbt-bg-tertiary)]"
+										>
+											<span className="text-[var(--qbt-text-primary)]">
+												{category.Name}
+											</span>
+											<Check
+												size={18}
+												className="text-[var(--qbt-accent)] invisible group-data-[selected]:visible"
+											/>
+										</ComboboxOption>
+									))}
+									{showCreate && (
+										<ComboboxOption
+											value={createName}
+											className="px-3 py-2 flex items-center gap-2 cursor-pointer text-[var(--qbt-accent)] data-[focus]:bg-[var(--qbt-bg-tertiary)]"
+										>
+											<Plus size={18} aria-hidden="true" />
+											<span>Create "{createName}"</span>
+										</ComboboxOption>
+									)}
+									{filteredCategories.length === 0 && !showCreate && (
 										<div className="px-3 py-4 text-center text-[var(--qbt-text-secondary)] text-sm">
 											No categories found
 										</div>
@@ -289,6 +346,43 @@ export default function UploadTorrentModal({
 							</div>
 						</Combobox>
 					</div>
+
+					{/* New category: created on submit, on the chosen server */}
+					{isNew && (
+						<fieldset className="space-y-4 p-3 border border-[var(--qbt-border)] rounded">
+							<legend className="px-1 text-sm font-medium text-[var(--qbt-text-primary)]">
+								New category "{selectedCategory}"
+							</legend>
+							<ServerCombobox
+								value={newServer}
+								onChange={(val) => {
+									setNewServer(val);
+									if (val) setServerError(false);
+								}}
+								invalid={serverError}
+								inputRef={serverInputRef}
+							/>
+							<div>
+								<label
+									htmlFor={pathInputId}
+									className="block text-sm font-medium text-[var(--qbt-text-primary)] mb-1"
+								>
+									Path
+								</label>
+								<input
+									id={pathInputId}
+									type="text"
+									value={newPath}
+									onChange={(e) => setNewPath(e.target.value)}
+									autoCorrect="off"
+									autoCapitalize="none"
+									spellCheck={false}
+									className="w-full px-3 py-2 bg-[var(--qbt-bg-primary)] border border-[var(--qbt-border)] rounded text-[var(--qbt-text-primary)] placeholder:text-[var(--qbt-text-secondary)] focus:border-[var(--qbt-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--qbt-accent)] transition-colors"
+									placeholder="/optional/save/path"
+								/>
+							</div>
+						</fieldset>
+					)}
 
 					{/* Error Message */}
 					{error && (
@@ -312,10 +406,10 @@ export default function UploadTorrentModal({
 					</button>
 					<button
 						type="submit"
-						disabled={selectedFiles.length === 0 || loading}
+						disabled={selectedFiles.length === 0 || step !== null}
 						className="px-4 py-2 bg-[var(--qbt-accent)] hover:bg-[var(--qbt-accent)]/80 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 					>
-						{loading ? "Uploading..." : "Upload"}
+						{submitLabel}
 					</button>
 				</div>
 			</form>
