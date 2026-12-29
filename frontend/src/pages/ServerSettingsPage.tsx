@@ -20,6 +20,7 @@ import { flushSync } from "react-dom";
 import ApplyServerSettingsModal from "../components/ApplyServerSettingsModal";
 import CopyServerValuesModal from "../components/CopyServerValuesModal";
 import InitialLoadStatus from "../components/InitialLoadStatus";
+import LeaveWithDraftsGuard from "../components/LeaveWithDraftsGuard";
 import { useServerSettings } from "../hooks/useServerSettings";
 import {
 	buildApplyPlan,
@@ -49,6 +50,15 @@ import {
 // fixed; Server columns are at least this wide and share any extra width.
 const SETTING_COLUMN_REM = 18;
 const SERVER_COLUMN_MIN_REM = 13;
+// Room kept free at the top of the scroll area when a control is scrolled into
+// view: at least the height of the sticky column headers.
+const HEADER_ROOM_REM = 2.5;
+
+// The icon buttons in cells and Server headers: a 24px target that takes no
+// more room than its 14px icon needs. The negative margins let it reach into
+// the cell's padding, so it neither makes a row taller nor squeezes the value.
+const ICON_BUTTON =
+	"inline-flex shrink-0 items-center justify-center min-w-6 min-h-6 -my-[3px] last:-me-2 rounded";
 
 export default function ServerSettingsPage() {
 	const query = useServerSettings();
@@ -86,10 +96,20 @@ export default function ServerSettingsPage() {
 		// widths do not fit. The extra 2rem is the p-4 padding on both sides.
 		const areaWidth = `max(${SETTING_COLUMN_REM + SERVER_COLUMN_MIN_REM * columns.length + 2}rem, 100%)`;
 		body = (
-			// The table scrolls sideways inside this region; the page never does. Firefox and Chrome make a scroll container keyboard-focusable on their own.
+			// The table scrolls sideways inside this region; the page never does.
+			// The scroll padding is the part the sticky headers and setting column
+			// cover. isolate keeps their z-indexes inside the region. The margin is
+			// room for the focus outline: inside, sticky cells would paint over it.
 			<section
 				aria-label="Server settings of every Server"
-				className="relative flex-1 min-h-0 overflow-auto focus-visible:outline-2 focus-visible:outline-(--qbt-accent)"
+				// biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll area must be reachable by keyboard, and Chrome skips one that contains focusable controls.
+				tabIndex={0}
+				onFocus={revealFocusedControl}
+				className="relative isolate m-0.5 flex-1 min-h-0 overflow-auto focus-visible:outline-2 focus-visible:outline-(--qbt-accent)"
+				style={{
+					scrollPaddingTop: `${HEADER_ROOM_REM}rem`,
+					scrollPaddingLeft: `${SETTING_COLUMN_REM}rem`,
+				}}
 			>
 				<div className="p-4 space-y-2" style={{ width: areaWidth }}>
 					{tabs.map((tab) => {
@@ -162,12 +182,13 @@ export default function ServerSettingsPage() {
 						columns && setPlan(buildApplyPlan(SERVER_SETTINGS, columns, drafts))
 					}
 					disabled={summary.changes === 0}
-					className="px-3 py-1 text-sm rounded bg-(--qbt-accent) hover:bg-(--qbt-accent)/80 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+					className="px-3 py-1 text-sm rounded bg-(--qbt-accent) hover:bg-(--qbt-accent)/80 text-(--qbt-on-accent) disabled:opacity-50 disabled:cursor-not-allowed"
 				>
 					Review &amp; apply
 				</button>
 			</div>
 			{body}
+			<LeaveWithDraftsGuard changes={summary.changes} />
 			<ApplyServerSettingsModal
 				plan={plan}
 				onClose={() => setPlan(null)}
@@ -191,6 +212,20 @@ export default function ServerSettingsPage() {
 	);
 }
 
+/**
+ * Brings a control focused with the keyboard fully into the part of the scroll
+ * area that no sticky cell covers. On their own, browsers can leave a control
+ * that is only partly covered where it is.
+ */
+function revealFocusedControl(e: React.FocusEvent<HTMLElement>) {
+	const { target, currentTarget: area } = e;
+	// React also reports focus in a Listbox's options, which are outside the area.
+	if (target === area || !area.contains(target)) return;
+	if (target.matches(":focus-visible")) {
+		target.scrollIntoView({ block: "nearest", inline: "nearest" });
+	}
+}
+
 function SettingsSection({
 	section,
 	columns,
@@ -206,6 +241,7 @@ function SettingsSection({
 	open: boolean;
 	onToggle: (open: boolean) => void;
 }) {
+	const nameId = useId();
 	const rows = differencesOnly
 		? section.rows.filter((r) => r.differs)
 		: section.rows;
@@ -225,7 +261,9 @@ function SettingsSection({
 						aria-hidden="true"
 						className="shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
 					/>
-					<span className="font-medium text-sm">{section.section}</span>
+					<span id={nameId} className="font-medium text-sm">
+						{section.section}
+					</span>
 					<span className="text-xs text-(--qbt-text-secondary)">
 						{section.rows.length} settings
 					</span>
@@ -240,7 +278,11 @@ function SettingsSection({
 					</span>
 				</span>
 			</summary>
-			<table className="table-fixed w-full text-sm border-collapse">
+			{/* Separate borders: collapsed ones do not move with sticky cells. */}
+			<table
+				aria-labelledby={nameId}
+				className="table-fixed w-full text-sm border-separate border-spacing-0"
+			>
 				<colgroup>
 					<col style={{ width: `${SETTING_COLUMN_REM}rem` }} />
 					{/* No width: the fixed table layout shares the rest equally among them. */}
@@ -248,11 +290,12 @@ function SettingsSection({
 						<col key={c.server} />
 					))}
 				</colgroup>
-				<thead>
+				{/* Sticky within its own table, so it leaves with the section. Above the sticky row names (z-10). */}
+				<thead className="sticky top-0 z-20">
 					<tr className="text-xs text-(--qbt-text-secondary)">
 						<th
 							scope="col"
-							className="sticky left-0 z-10 bg-(--qbt-bg-primary) px-3 py-1.5 text-left font-normal"
+							className="sticky left-0 z-10 border-b border-(--qbt-border) bg-(--qbt-bg-primary) px-3 py-1.5 text-left font-normal"
 						>
 							Setting
 						</th>
@@ -289,7 +332,7 @@ function ServerHeader({
 	return (
 		<th
 			scope="col"
-			className="px-3 py-1.5 text-left font-medium text-(--qbt-text-primary)"
+			className="border-b border-(--qbt-border) bg-(--qbt-bg-primary) px-3 py-1.5 text-left font-medium text-(--qbt-text-primary)"
 		>
 			<span className="flex items-center gap-1 min-w-0">
 				<span className="truncate" title={column.server}>
@@ -307,7 +350,7 @@ function ServerHeader({
 						aria-label={`Copy ${column.server}'s values to…`}
 						title="Copy this server's values to…"
 						onClick={() => draftActions.copyFrom(column.server)}
-						className="shrink-0 ms-auto p-0.5 rounded font-normal text-(--qbt-text-secondary) hover:text-(--qbt-text-primary) hover:bg-(--qbt-bg-tertiary)"
+						className={`${ICON_BUTTON} ms-auto font-normal text-(--qbt-text-secondary) hover:text-(--qbt-text-primary) hover:bg-(--qbt-bg-tertiary)`}
 					>
 						<Copy size={14} aria-hidden="true" />
 					</button>
@@ -326,12 +369,12 @@ function SettingRow({
 }) {
 	return (
 		<tr
-			className={`border-t border-(--qbt-border)/60 ${row.differs ? "bg-amber-500/8" : ""}`}
+			className={`*:border-(--qbt-border)/60 not-first:*:border-t ${row.differs ? "bg-amber-500/8" : ""}`}
 		>
 			{/* The sticky row header needs an opaque background to cover cells scrolling under it. */}
 			<th
 				scope="row"
-				className={`sticky left-0 px-3 py-1.5 text-left font-normal ${
+				className={`sticky left-0 z-10 px-3 py-1.5 text-left font-normal ${
 					row.differs
 						? "bg-[color-mix(in_srgb,#f59e0b_8%,var(--qbt-bg-primary))] shadow-[inset_3px_0_0_#f59e0b]"
 						: "bg-(--qbt-bg-primary)"
@@ -392,14 +435,14 @@ function CellValue({ def, cell }: { def: SettingDef; cell: Cell }) {
 	switch (cell.state) {
 		case "unavailable":
 			return (
-				<span className="text-(--qbt-text-secondary)/60">
+				<span className="text-(--qbt-text-secondary)">
 					<span aria-hidden="true">—</span>
 					<span className="sr-only">unavailable</span>
 				</span>
 			);
 		case "unsupported":
 			return (
-				<span className="italic text-xs text-(--qbt-text-secondary)/70">
+				<span className="italic text-xs text-(--qbt-text-secondary)">
 					not supported
 				</span>
 			);
@@ -414,7 +457,7 @@ function CellValue({ def, cell }: { def: SettingDef; cell: Cell }) {
 			return (
 				<span className={cell.differs ? "font-semibold text-amber-200" : ""}>
 					{text === "" ? (
-						<span className="italic text-(--qbt-text-secondary)/70">empty</span>
+						<span className="italic text-(--qbt-text-secondary)">empty</span>
 					) : (
 						text
 					)}
@@ -615,7 +658,7 @@ function EditableCell({
 					aria-label={`Use ${formatValue(def, value)} on every server for ${def.label}`}
 					title="Use this value on every server"
 					onClick={() => onEveryServer(value)}
-					className="shrink-0 ms-auto p-0.5 rounded text-(--qbt-text-secondary) hover:text-(--qbt-text-primary) hover:bg-(--qbt-bg-tertiary) opacity-0 group-hover/cell:opacity-100 group-focus-within/cell:opacity-100 [@media(hover:none)]:opacity-100"
+					className={`${ICON_BUTTON} ms-auto text-(--qbt-text-secondary) hover:text-(--qbt-text-primary) hover:bg-(--qbt-bg-tertiary) opacity-0 group-hover/cell:opacity-100 group-focus-within/cell:opacity-100 [@media(hover:none)]:opacity-100`}
 				>
 					<MoveHorizontal size={14} aria-hidden="true" />
 				</button>
@@ -628,7 +671,7 @@ function EditableCell({
 						aria-label={`Undo ${name}`}
 						title="Undo this Draft"
 						onClick={() => updateAndFocusControl(onUndo)}
-						className={`shrink-0 p-0.5 rounded text-sky-300 hover:bg-(--qbt-bg-tertiary) ${onEveryServer && value !== undefined ? "" : "ms-auto"}`}
+						className={`${ICON_BUTTON} text-sky-300 hover:bg-(--qbt-bg-tertiary) ${onEveryServer && value !== undefined ? "-ms-1" : "ms-auto"}`}
 					>
 						<Undo2 size={14} aria-hidden="true" />
 					</button>
@@ -737,7 +780,7 @@ function CellInput({
 				spellCheck={false}
 				autoCorrect="off"
 				autoCapitalize="none"
-				className="w-full rounded border border-(--qbt-border) aria-invalid:border-red-400 bg-(--qbt-bg-secondary) px-1 py-0.5"
+				className="w-full rounded border border-(--qbt-input-border) aria-invalid:border-red-400 bg-(--qbt-bg-secondary) px-1 py-0.5"
 			/>
 			{error && (
 				// As wide as the input, however long the message is.

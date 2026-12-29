@@ -379,7 +379,7 @@ export default function RssRuleEditor({
 						<button
 							type="submit"
 							disabled={isSaving}
-							className="px-4 py-2 text-sm bg-[var(--qbt-accent)] hover:bg-[var(--qbt-accent)]/80 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+							className="px-4 py-2 text-sm bg-[var(--qbt-accent)] hover:bg-[var(--qbt-accent)]/80 text-[var(--qbt-on-accent)] rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 						>
 							{isSaving ? "Saving..." : "Save"}
 						</button>

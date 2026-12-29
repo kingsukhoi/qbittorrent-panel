@@ -6,6 +6,7 @@ interface ConfirmDialogProps {
 	title: string;
 	message?: string;
 	confirmLabel?: string;
+	cancelLabel?: string;
 	onConfirm: () => void;
 	onClose: () => void;
 }
@@ -15,6 +16,7 @@ export default function ConfirmDialog({
 	title,
 	message,
 	confirmLabel = "Delete",
+	cancelLabel = "Cancel",
 	onConfirm,
 	onClose,
 }: ConfirmDialogProps) {
@@ -43,13 +45,14 @@ export default function ConfirmDialog({
 					data-autofocus
 					className="px-4 py-2 bg-[var(--qbt-bg-tertiary)] hover:bg-[var(--qbt-bg-primary)] text-[var(--qbt-text-primary)] rounded transition-colors"
 				>
-					Cancel
+					{cancelLabel}
 				</button>
 				<button
 					type="button"
 					onClick={() => {
-						onClose();
+						// Confirm first: onClose alone means the user cancelled.
 						onConfirm();
+						onClose();
 					}}
 					className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition-colors"
 				>

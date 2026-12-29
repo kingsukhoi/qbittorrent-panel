@@ -154,6 +154,11 @@ export class ServerSettingsPage {
 		return viewLink(this.page, "Server settings");
 	}
 
+	/** Another entry of the sidebar's Views navigation, e.g. "RSS". */
+	viewLink(name: string): Locator {
+		return viewLink(this.page, name);
+	}
+
 	/** The page heading "Server settings". */
 	get heading(): Locator {
 		return this.page.getByRole("heading", { level: 1, name: "Server settings" });
@@ -237,6 +242,32 @@ export class ServerSettingsPage {
 		return this.page.getByRole("columnheader", { name: new RegExp(escape(serverUrl)) }).first();
 	}
 
+	/** The "Setting" corner cell of a section's table. The section must be open. */
+	settingCorner(section: string): Locator {
+		return this.section(section).getByRole("columnheader", { name: "Setting", exact: true });
+	}
+
+	/** One Server's column header in a section's table. The section must be open. */
+	sectionServerHeader(section: string, serverUrl: string): Locator {
+		return this.section(section).getByRole("columnheader", { name: new RegExp(escape(serverUrl)) });
+	}
+
+	/** Scrolls the table area so that the locator's top edge is `below` px under the area's top edge. */
+	async scrollToTop(target: Locator, below = 0): Promise<void> {
+		await target.evaluate((e, below) => {
+			const area = e.closest('section[aria-label="Server settings of every Server"]');
+			if (!area) throw new Error("Not inside the table area");
+			area.scrollTop += e.getBoundingClientRect().top - area.getBoundingClientRect().top - below;
+		}, below);
+	}
+
+	/** Position of a locator's box relative to the table area's top left corner. */
+	async offsetInArea(target: Locator): Promise<{ top: number; left: number; bottom: number }> {
+		const [box, area] = [await target.boundingBox(), await this.scrollArea.boundingBox()];
+		if (!box || !area) throw new Error("Not rendered");
+		return { top: box.y - area.y, left: box.x - area.x, bottom: box.y + box.height - area.y };
+	}
+
 	/** True when the whole page (not the table area) can scroll sideways. */
 	pageScrollsSideways(): Promise<boolean> {
 		return this.page.evaluate(
@@ -302,6 +333,16 @@ export class ServerSettingsPage {
 		return this.page.getByRole("button", { name: `Undo ${label} on ${serverUrl}`, exact: true });
 	}
 
+	/** The button that opens a number or text setting's input. */
+	edit(label: string, serverUrl: string, section?: string): Locator {
+		return this.settingRow(label, section).getByRole("button", { name: `Edit ${label} on ${serverUrl}`, exact: true });
+	}
+
+	/** The "Use this value on every server" button inside one cell. */
+	everyServerButton(cell: Locator): Locator {
+		return cell.getByRole("button", { name: /^Use .* on every server for / });
+	}
+
 	/** The toolbar's "N changes on M servers". */
 	get draftSummary(): Locator {
 		return this.page.getByText(/\d+ changes? on \d+ servers?/);
@@ -335,5 +376,30 @@ export class ServerSettingsPage {
 	/** The confirmation's list for one Server: its old → new changes, then its result after Apply. */
 	planFor(serverUrl: string): Locator {
 		return this.confirmation.getByRole("listitem").filter({ has: this.page.getByRole("heading", { name: serverUrl, exact: true }) });
+	}
+
+	/** The live region in planFor(serverUrl) that announces how Apply went there. Empty until there is a result. */
+	resultFor(serverUrl: string): Locator {
+		return this.planFor(serverUrl).getByRole("status");
+	}
+
+	/** The settings table of one section, by its accessible name. The section must be open. */
+	table(section: string): Locator {
+		return this.page.getByRole("table", { name: section, exact: true });
+	}
+
+	/** The confirmation shown before leaving the page with Drafts. */
+	get leaveConfirmation(): Locator {
+		return this.page.getByRole("dialog", { name: "Leave without applying?" });
+	}
+
+	/** Its safe choice: keep the page and the Drafts. */
+	get stay(): Locator {
+		return this.leaveConfirmation.getByRole("button", { name: "Stay", exact: true });
+	}
+
+	/** Its other choice: lose the Drafts and go on. */
+	get leave(): Locator {
+		return this.leaveConfirmation.getByRole("button", { name: "Leave", exact: true });
 	}
 }

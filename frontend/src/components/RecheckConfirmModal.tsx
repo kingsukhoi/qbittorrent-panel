@@ -90,7 +90,7 @@ export default function RecheckConfirmModal({
 					type="button"
 					onClick={handleConfirm}
 					disabled={isPending}
-					className="px-4 py-2 bg-[var(--qbt-accent)] hover:bg-[var(--qbt-accent)]/80 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+					className="px-4 py-2 bg-[var(--qbt-accent)] hover:bg-[var(--qbt-accent)]/80 text-[var(--qbt-on-accent)] rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 				>
 					{isPending ? "Rechecking..." : "Recheck"}
 				</button>
