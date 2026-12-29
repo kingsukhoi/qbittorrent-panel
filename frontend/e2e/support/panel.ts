@@ -253,19 +253,29 @@ export class ServerSettingsPage {
 		return this.settingRow(label, section).getByLabel(`${label} on ${serverUrl}`, { exact: true });
 	}
 
+	/** The button that opens a cell's input: "Edit …" for a number or text, "Set new …" for a password. */
+	editButton(label: string, serverUrl: string, section?: string): Locator {
+		return this.settingRow(label, section).getByRole("button", {
+			name: new RegExp(`^(Edit|Set new) ${escape(`${label} on ${serverUrl}`)}$`),
+		});
+	}
+
+	/** The button of an enum cell, or of a boolean whose value is unknown (Unavailable server). It opens the options. */
+	optionsButton(label: string, serverUrl: string, section?: string): Locator {
+		return this.settingRow(label, section).getByRole("button", {
+			name: new RegExp(`^${escape(`${label} on ${serverUrl}`)}:`),
+		});
+	}
+
 	/** Picks a value for an enum setting, or a boolean whose value is unknown (Unavailable server), as a Draft. */
 	async choose(label: string, serverUrl: string, option: string, section?: string): Promise<void> {
-		await this.settingRow(label, section)
-			.getByRole("button", { name: new RegExp(`^${escape(`${label} on ${serverUrl}`)}:`) })
-			.click();
+		await this.optionsButton(label, serverUrl, section).click();
 		await this.page.getByRole("option", { name: option, exact: true }).click();
 	}
 
 	/** Types a new value for a number or text setting on one Server, as a Draft. */
 	async typeValue(label: string, serverUrl: string, value: string, section?: string): Promise<void> {
-		await this.settingRow(label, section)
-			.getByRole("button", { name: `Edit ${label} on ${serverUrl}`, exact: true })
-			.click();
+		await this.editButton(label, serverUrl, section).click();
 		const input = this.control(label, serverUrl, section);
 		await input.fill(value);
 		await input.press("Enter");
