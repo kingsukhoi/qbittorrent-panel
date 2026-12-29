@@ -5,6 +5,7 @@ import {
 	ListboxOptions,
 } from "@headlessui/react";
 import {
+	AlertCircle,
 	AlertTriangle,
 	Check,
 	ChevronDown,
@@ -14,7 +15,7 @@ import {
 	MoveHorizontal,
 	Undo2,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import ApplyServerSettingsModal from "../components/ApplyServerSettingsModal";
 import CopyServerValuesModal from "../components/CopyServerValuesModal";
@@ -31,6 +32,7 @@ import {
 	draftSummary,
 	formatValue,
 	fromInputValue,
+	inputError,
 	isCopyable,
 	type Row,
 	type Section,
@@ -639,9 +641,14 @@ function EditableCell({
 /** How an edit ended: by Enter or Esc ("key"), or by leaving the field ("blur"). */
 type EndedBy = "key" | "blur";
 
+/** How long an error waits, so its announcement does not talk over the next field's. */
+const ANNOUNCE_DELAY_MS = 500;
+
 /**
  * The input a number, text or password cell opens. Enter or leaving the field
- * keeps the value; Esc cancels (typed is null).
+ * keeps the value; Esc, or leaving it untouched, cancels (typed is null). An
+ * invalid value keeps the input open with an error, until it is valid or
+ * cancelled.
  */
 function CellInput({
 	def,
@@ -658,12 +665,37 @@ function CellInput({
 	const input = useRef<HTMLInputElement>(null);
 	// Leaving the field after Enter or Esc must not end the edit a second time.
 	const done = useRef(false);
+	// Set by every edit, also one that leaves `typed` as it was: a number input
+	// reports text that is not a number as "".
+	const touched = useRef(false);
+	// A new object for each refused attempt, so that each one is announced.
+	const [error, setError] = useState<{ message: string } | null>(null);
+	const [announcement, setAnnouncement] = useState("");
+	const errorId = useId();
+	const afterMousePress = useAfterMousePress();
 	const finish = (value: string | null, endedBy: EndedBy) => {
 		if (done.current) return;
+		const message = value === null ? null : inputError(def, value);
+		if (message !== null) {
+			if (endedBy === "key") setError({ message });
+			// The error makes the row taller, which would move a control below it
+			// from under the mouse and lose the click that left the field.
+			else if (!error) afterMousePress(() => setError({ message }));
+			return;
+		}
 		done.current = true;
 		onDone(value, endedBy);
 	};
 	useEffect(() => input.current?.focus(), []);
+	useEffect(() => {
+		setAnnouncement("");
+		if (!error) return;
+		const timer = setTimeout(
+			() => setAnnouncement(`${name}: Error: ${error.message}`),
+			ANNOUNCE_DELAY_MS,
+		);
+		return () => clearTimeout(timer);
+	}, [error, name]);
 	const type =
 		def.kind.type === "password"
 			? "password"
@@ -672,6 +704,8 @@ function CellInput({
 				: "text";
 	return (
 		<form
+			// The browser's own validation would refuse on Enter what blur accepts.
+			noValidate
 			onSubmit={(e) => {
 				e.preventDefault();
 				finish(typed, "key");
@@ -680,10 +714,19 @@ function CellInput({
 			<input
 				ref={input}
 				type={type}
+				step={type === "number" ? "any" : undefined}
 				aria-label={name}
+				aria-invalid={error ? true : undefined}
+				aria-describedby={error ? errorId : undefined}
 				value={typed}
-				onChange={(e) => setTyped(e.target.value)}
-				onBlur={() => finish(typed, "blur")}
+				onInput={() => {
+					touched.current = true;
+				}}
+				onChange={(e) => {
+					setTyped(e.target.value);
+					if (inputError(def, e.target.value) === null) setError(null);
+				}}
+				onBlur={() => finish(touched.current || error ? typed : null, "blur")}
 				onKeyDown={(e) => {
 					if (e.key === "Escape") {
 						e.preventDefault();
@@ -692,10 +735,66 @@ function CellInput({
 				}}
 				autoComplete={type === "password" ? "new-password" : "off"}
 				spellCheck={false}
-				className="w-full rounded border border-(--qbt-border) bg-(--qbt-bg-secondary) px-1 py-0.5"
+				autoCorrect="off"
+				autoCapitalize="none"
+				className="w-full rounded border border-(--qbt-border) aria-invalid:border-red-400 bg-(--qbt-bg-secondary) px-1 py-0.5"
 			/>
+			{error && (
+				// As wide as the input, however long the message is.
+				<p
+					id={errorId}
+					className="mt-1 flex w-0 min-w-full items-start gap-1 text-xs text-red-300"
+				>
+					<AlertCircle
+						size={12}
+						aria-hidden="true"
+						className="mt-0.5 shrink-0"
+					/>
+					<span>
+						<span className="sr-only">Error: </span>
+						{error.message}
+					</span>
+				</p>
+			)}
+			{/* Always present: a live region is only announced when its text changes. */}
+			<span aria-live="polite" className="sr-only">
+				{announcement}
+			</span>
 		</form>
 	);
+}
+
+/**
+ * Returns a function that runs a callback now, or, while a mouse button is
+ * held down, once it is released and its click has been delivered.
+ */
+function useAfterMousePress(): (callback: () => void) => void {
+	const pressed = useRef(false);
+	const waiting = useRef<(() => void) | null>(null);
+	useEffect(() => {
+		const press = () => {
+			pressed.current = true;
+		};
+		const release = () => {
+			pressed.current = false;
+			// The click event follows the release in the same task.
+			if (waiting.current) setTimeout(waiting.current);
+			waiting.current = null;
+		};
+		document.addEventListener("mousedown", press, true);
+		document.addEventListener("mouseup", release, true);
+		// A drag ends without a mouseup.
+		document.addEventListener("dragend", release, true);
+		return () => {
+			document.removeEventListener("mousedown", press, true);
+			document.removeEventListener("mouseup", release, true);
+			document.removeEventListener("dragend", release, true);
+		};
+	}, []);
+	return (callback) => {
+		if (pressed.current) waiting.current = callback;
+		else callback();
+	};
 }
 
 /** A cell's value as shown: the Draft when there is one, else the Reported value (or the cell's state). */

@@ -286,6 +286,11 @@ export class ServerSettingsPage {
 		await input.press("Enter");
 	}
 
+	/** The polite live region beside a cell's open input. It announces the input's error, a moment after the error appears. */
+	errorAnnouncement(cell: Locator): Locator {
+		return cell.locator("[aria-live=polite]");
+	}
+
 	/** row(label), within one section when given. */
 	private settingRow(label: string, section?: string): Locator {
 		const row = this.row(label);

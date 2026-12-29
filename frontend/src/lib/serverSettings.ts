@@ -183,8 +183,8 @@ export function toInputValue(def: SettingDef, value: SettingValue): string {
 /**
  * What a number, text or password input holds, as the value to draft: a
  * number in the page's unit becomes qBittorrent's API unit, rounded to whole
- * bytes. null when there is nothing to draft: a number field that is empty or
- * not a number, or an empty password.
+ * bytes. null when there is nothing to draft: an invalid number (see
+ * inputError), or an empty password.
  */
 export function fromInputValue(
 	def: SettingDef,
@@ -195,13 +195,29 @@ export function fromInputValue(
 		case "number": {
 			const n = Number(typed);
 			if (typed.trim() === "" || !Number.isFinite(n)) return null;
-			return kind.scale ? Math.round(n * kind.scale) : n;
+			if (kind.scale) return Math.round(n * kind.scale);
+			// qBittorrent's API units are whole numbers; one fraction would make
+			// the Server's whole Apply fail.
+			return Number.isInteger(n) ? n : null;
 		}
 		case "password":
 			return typed === "" ? null : typed;
 		default:
 			return typed;
 	}
+}
+
+/**
+ * How to fix what a number, text or password input holds, or null when it is
+ * valid. Only numbers can be invalid: text may be empty, and an empty password
+ * means "keep the old one".
+ */
+export function inputError(def: SettingDef, typed: string): string | null {
+	const { kind } = def;
+	if (kind.type !== "number" || fromInputValue(def, typed) !== null) {
+		return null;
+	}
+	return `Enter a ${kind.scale ? "number" : "whole number"}, or press Esc to cancel.`;
 }
 
 const bool = (key: string, label: string, section: string): SettingDef => ({

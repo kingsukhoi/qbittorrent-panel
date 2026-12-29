@@ -8,6 +8,7 @@ import {
 	draftSummary,
 	formatValue,
 	fromInputValue,
+	inputError,
 	reconcile,
 	type ServerPlan,
 	type SettingDef,
@@ -284,6 +285,36 @@ describe("editing a value", () => {
 		expect(fromInputValue(advanced("announce_ip"), " 10.0.0.1")).toBe(
 			" 10.0.0.1",
 		);
+	});
+});
+
+describe("inputError", () => {
+	const unscaled = advanced("send_buffer_watermark");
+	const scaled = advanced("disk_queue_size");
+
+	it("says how to fix a number that is empty or not a number", () => {
+		for (const typed of ["", " ", "abc", "-", "Infinity"]) {
+			expect(inputError(unscaled, typed)).toContain("Enter a whole number");
+			expect(inputError(scaled, typed)).toContain("Enter a number");
+		}
+	});
+
+	it("accepts decimals only where the unit is converted, and there is nothing to draft otherwise", () => {
+		expect(inputError(scaled, "1.5")).toBeNull();
+		expect(inputError(unscaled, "1.5")).toContain("Enter a whole number");
+		expect(fromInputValue(unscaled, "1.5")).toBeNull();
+	});
+
+	it("accepts whole numbers, also zero and negative ones", () => {
+		for (const typed of ["0", "-1", "500"]) {
+			expect(inputError(unscaled, typed)).toBeNull();
+		}
+	});
+
+	it("accepts any text and an empty password", () => {
+		const password: SettingDef = { ...upnp, kind: { type: "password" } };
+		expect(inputError(password, "")).toBeNull();
+		expect(inputError(advanced("announce_ip"), "")).toBeNull();
 	});
 });
 
