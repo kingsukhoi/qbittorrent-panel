@@ -23,6 +23,7 @@ on:
       - "**/AGENTS*.md"
       - .claude/**
       - .junie/**
+      - frontend/biome.json
 
 jobs:
   build:
