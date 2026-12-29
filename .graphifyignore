@@ -1,2 +1,4 @@
 # Playwright run output (local logs, screenshots, videos)
 frontend/test-results/
+dev.yaml
+.worktrees
