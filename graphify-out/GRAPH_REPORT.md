@@ -1,17 +1,17 @@
 # Graph Report - qbittorrent-panel  (2026-12-29)
 
 ## Corpus Check
-- 288 files · ~159,557 words
+- 243 files · ~133,706 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 63 file(s) not represented in the graph (top: .log 30, .zip 18, (none) 6)
+- Unclassified: 16 file(s) not represented in the graph (top: (none) 7, .graphqls 5, .http 2)
 
 ## Summary
-- 2373 nodes · 7635 edges · 164 communities (128 shown, 36 thin omitted)
+- 2273 nodes · 7553 edges · 147 communities (107 shown, 40 thin omitted)
 - Extraction: 83% EXTRACTED · 17% INFERRED · 0% AMBIGUOUS · INFERRED: 1262 edges (avg confidence: 0.85)
 - Token cost: 547,653 input · 289,117 output
 
 ## Graph Freshness
-- Built from commit: `4ffbed10`
+- Built from commit: `79183fa9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,8 +31,10 @@
 - Unavailable Servers Cases
 - Go HTTP Tests
 - TorrentTable.tsx
+- newExecutionContext
 - Biome Config
-- .unmarshalNString2string
+- ComplexityRoot
+- executionContext
 - Frontend README
 - serverSettings.ts
 - Resolver
@@ -49,7 +51,6 @@
 - Root CLAUDE.md & Agent Skills
 - Phone Drawer & Firefox Support
 - E2E Review Guide
-- executionContext
 - Modal
 - Stub Server
 - useRss.ts
@@ -58,7 +59,6 @@
 - pnpm Workspace
 - PWA Manifest
 - E2E Stack Script
-- useServerSettings.ts
 - panel.ts
 - E2E Panel Config
 - Stub Panel Config
@@ -88,7 +88,6 @@
 - PWA Icon 512
 - Health Check
 - Go Module
-- config.go
 - models_gen.go
 - TorrentsPage
 - DeleteTorrentsArgs
@@ -108,15 +107,10 @@
 - A narrow window scrolls the table sideways inside its area and never the page
 - panel.stubonly.yaml
 - panel.three.yaml
-- review-spacesOnlySearchIsN-9c8f0--spaces-counts-as-no-search-chromium/error-context.md
 - With three working Servers, only the odd Server out is highlighted
 - When every Server is unavailable, the page shows an error with a Retry button that recovers
 - UNAVAILABLE_SERVER_URL
-- review-searchIgnoresOuterS-01355-ord-still-finds-the-torrent-chromium/error-context.md
-- FetchFromEachServer
 - ._CreateCategoryResult_Success
-- review-searchIgnoresOuterS-01355-ord-still-finds-the-torrent-firefox/error-context.md
-- SyncAPIResults
 - RecheckTorrentInfo
 - package.json
 - vite.config.ts
@@ -124,26 +118,10 @@
 - replace-needs-assert.sh
 - scripts
 - stack-lock.ts
-- TorrentSyncAPIArgs
 - test.ts
-- review-searchByPartOfHash--708af-t-s-hash-finds-that-torrent-chromium/error-context.md
 - watchWorkingTorrents
 - A search with spaces before or after the word still finds the torrent
-- review-searchWithNoMatch-A-37ea6--list-and-the-filter-counts-chromium/error-context.md
-- review-backRestoresEarlier-9d145-restores-the-earlier-search-chromium/error-context.md
-- C14/review-spacesOnlySearchIsN-9c8f0--spaces-counts-as-no-search-chromium/error-context.md
-- review-spacesOnlySearchIsN-9c8f0--spaces-counts-as-no-search-firefox/error-context.md
-- review-sidebarSearchNarrow-7d984--list-and-survives-a-reload-chromium/error-context.md
-- review-searchBoxAboveCateg-cb6b2-nd-is-gone-from-the-toolbar-chromium/error-context.md
-- review-clearFiltersClearsS-bab4f--the-search-and-the-filters-chromium/error-context.md
-- review-phoneSearchKeepsDra-4f587-t-open-and-narrows-the-list-chromium/error-context.md
-- review-phoneFiltersButtonM-4fe40--search-or-filter-is-active-chromium/error-context.md
-- C4/review-phoneSearchKeepsDra-4f587-t-open-and-narrows-the-list-chromium/error-context.md
-- review-noSearchOnOtherView-5b435-S-and-Server-settings-views-chromium/error-context.md
-- review-filterCountsFollowS-bf330-unts-follow-the-search-text-chromium/error-context.md
-- review-emptyingSearchResto-7180c-ist-and-hides-Clear-filters-chromium/error-context.md
 - PauseTorrentInfo
-- review-phoneSearchKeepsDra-4f587-t-open-and-narrows-the-list-firefox/error-context.md
 - A search that matches nothing empties the list and the filter counts
 - Going back in the browser restores the earlier search
 - The search is kept after visiting RSS and coming back to Torrents
@@ -157,7 +135,6 @@
 - The sidebar filter counts follow the search text
 - Emptying the search box by hand brings back the full list and hides Clear filters
 - Searching by part of a torrent's hash finds that torrent
-- vitest
 
 ## God Nodes (most connected - your core abstractions)
 1. `executionContext` - 667 edges
@@ -178,15 +155,15 @@
   CODING_STANDARDS.md → frontend/src/components/Modal.tsx
 - `Building preconditions` --references--> `uniqueName()`  [INFERRED]
   frontend/e2e/support/REVIEW-GUIDE.md → frontend/e2e/support/servers.ts
-- `On a phone choosing a category closes the filters drawer and filters the list` --references--> `Drawer.tsx (swipeable <dialog> drawer / bottom sheet)`  [INFERRED]
-  qa/manual/native-dialogs/m4-phone-filters-drawer-closes.manual.md → frontend/AGENTS.md
-- `On a phone choosing a category closes the filters drawer and filters the list` --references--> `Sidebar.tsx (category/server/tracker filter panel)`  [INFERRED]
-  qa/manual/native-dialogs/m4-phone-filters-drawer-closes.manual.md → frontend/AGENTS.md
+- `Read first` --references--> `action()`  [INFERRED]
+  frontend/e2e/support/REVIEW-GUIDE.md → frontend/e2e/support/case-steps.ts
+- `Read first` --references--> `verify()`  [INFERRED]
+  frontend/e2e/support/REVIEW-GUIDE.md → frontend/e2e/support/case-steps.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (164 total, 36 thin omitted)
+## Communities (147 total, 40 thin omitted)
 
 ### Community 0 - "servers.ts"
 Cohesion: 0.28
@@ -201,8 +178,8 @@ Cohesion: 0.17
 Nodes (4): MutationResolver, RssRuleInput, mutationResolver, serverClient()
 
 ### Community 6 - "UploadTorrentModal.tsx"
-Cohesion: 0.07
-Nodes (26): GraphQL schema, Key files, Dev workflow, GraphQL schema, Key files, qbittorrent-panel — Frontend, Rules, Stack (+18 more)
+Cohesion: 0.05
+Nodes (46): GraphQL schema, Key files, Dev workflow, GraphQL schema, Key files, qbittorrent-panel — Frontend, Rules, Stack (+38 more)
 
 ### Community 8 - "ServerSettingsPage"
 Cohesion: 0.06
@@ -218,11 +195,11 @@ Nodes (37): cancel-in-progress, group, REPO, jobs, rebase, name, on, push (+29 m
 
 ### Community 12 - "routes.tsx"
 Cohesion: 0.07
-Nodes (27): @tanstack/react-router@^1.171.0, AppLayout(), TorrentFilters, useIsMobile(), LayoutContext, LayoutContextValue, useLayout(), queryClient (+19 more)
+Nodes (30): @tanstack/react-query@^5.108.8, @tanstack/react-router@^1.171.0, AppLayout(), InitialLoadStatus(), InitialLoadStatusProps, TorrentFilters, useIsMobile(), LayoutContext (+22 more)
 
 ### Community 13 - "echo.go"
-Cohesion: 0.14
-Nodes (6): main(), mountFrontend(), NewEchoHandler(), pathExist(), requestLogger(), NewGraphqlHandler()
+Cohesion: 0.09
+Nodes (12): main(), mountFrontend(), NewEchoHandler(), pathExist(), requestLogger(), newFrontendServer(), serve(), TestMountFrontend_ClientRouteFallsBackToIndex() (+4 more)
 
 ### Community 15 - "gqlgen Config"
 Cohesion: 0.06
@@ -237,19 +214,19 @@ Cohesion: 0.12
 Nodes (27): Manual case: Torrents of a working server show while another server never answers, Working torrents listed within 10 seconds despite hanging server, Scenario: server-hangs (localhost:18083 accepts connections but never answers), Manual case: A failing file list on one server does not empty the torrent list, Scenario: file-list-fails (server errors on torrent file lists), Manual case: The page follows a server going down and coming back while it is open, Live warning clear and torrent reappearance on server recovery, Scenario: server-recovers (server stopped then restarted while page open) (+19 more)
 
 ### Community 18 - "Go HTTP Tests"
-Cohesion: 0.15
-Nodes (23): ReportUnavailableServers(), failingServer(), fakeServer(), gqlContext(), hangingServer(), healthyServer(), TestCollectCategories_CountsServersWithNoCategories(), TestCollectCategories_SkipsUnavailableServer() (+15 more)
+Cohesion: 0.13
+Nodes (27): QbLogin, ServerFailure, ServerResult, GetAllCategories(), CollectCategories(), FetchFromEachServer(), fetchWithTimeout(), ReportUnavailableServers() (+19 more)
 
 ### Community 19 - "TorrentTable.tsx"
-Cohesion: 0.09
-Nodes (34): DetailsPanel(), handleTabKeyDown(), panelId(), renderTabBar(), renderTabContent(), tabClass(), tabId(), formatBytes() (+26 more)
+Cohesion: 0.10
+Nodes (28): DetailsPanel(), handleTabKeyDown(), panelId(), renderTabBar(), renderTabContent(), tabClass(), tabId(), formatBytes() (+20 more)
 
 ### Community 21 - "Biome Config"
 Cohesion: 0.07
 Nodes (29): source, assist, actions, files, ignoreUnknown, includes, formatter, enabled (+21 more)
 
-### Community 22 - ".unmarshalNString2string"
-Cohesion: 0.13
+### Community 22 - "ComplexityRoot"
+Cohesion: 0.33
 Nodes (4): ComplexityRoot, ServerSettingsInput, UnmarshalRssRuleInput(), UnmarshalServerSettingsInput()
 
 ### Community 24 - "Frontend README"
@@ -265,16 +242,16 @@ Cohesion: 0.12
 Nodes (15): schedule, default-days, semver-major-days, semver-minor-days, semver-patch-days, multi-ecosystem-groups, all-deps, interval (+7 more)
 
 ### Community 27 - "dependencies"
-Cohesion: 0.11
-Nodes (18): dependencies, @headlessui/react@^2.2.10, linkify-react@^4.4.0, linkifyjs@^4.4.0, lucide-react@^1.94.0, react@^19.3.1, react-dom@^19.3.1, tailwindcss@^4.3.5 (+10 more)
+Cohesion: 0.12
+Nodes (17): dependencies, @headlessui/react@^2.2.10, linkify-react@^4.4.0, linkifyjs@^4.4.0, lucide-react@^1.94.0, react@^19.3.1, react-dom@^19.3.1, tailwindcss@^4.3.5 (+9 more)
 
 ### Community 28 - "test.ts"
 Cohesion: 0.20
 Nodes (11): LIMIT_ROWS, addStoppedMagnet(), auth(), CONNECTION_DEFAULTS, setStubMode(), STUB_BACKEND, STUB_ONLY_PANEL_URL, STUB_PANEL_URL (+3 more)
 
 ### Community 29 - "Sidebar.tsx"
-Cohesion: 0.11
-Nodes (25): CreateCategoryModal(), CreateCategoryModalProps, FilterCombobox(), FilterOption, ServerCombobox(), ServerComboboxProps, Sidebar(), clearButton() (+17 more)
+Cohesion: 0.09
+Nodes (32): CreateCategoryModal(), CreateCategoryModalProps, Drawer(), requestClose(), DrawerProps, isAtClosedStop(), scrollToClosed(), scrollToOpen() (+24 more)
 
 ### Community 30 - "TypeScript Config"
 Cohesion: 0.11
@@ -285,8 +262,8 @@ Cohesion: 0.14
 Nodes (13): CreateCategoryModal.tsx (server dropdown with torrent counts), DetailsPanel.tsx (torrent details + trackers), qbittorrent-panel Frontend rules, Frontend stack (React 19, Vite, TanStack Router/Query v5, Tailwind v4, Headless UI v2, Lucide), Modal.tsx (native <dialog> + showModal()), Toolbar.tsx (add torrent / add category dropdown), frontend CLAUDE.md (@AGENTS.md include), Deleting a torrent through the delete dialog removes it from the list (+5 more)
 
 ### Community 32 - "exec.go"
-Cohesion: 0.08
-Nodes (5): DirectiveRoot, executableSchema, ResolverRoot, TorrentResolver, newExecutionContext()
+Cohesion: 0.09
+Nodes (4): Config, Env, DirectiveRoot, NewExecutableSchema()
 
 ### Community 33 - "TorrentInfo"
 Cohesion: 0.15
@@ -297,8 +274,8 @@ Cohesion: 0.13
 Nodes (16): QBT_LEGAL_NOTICE, QBT_WEBUI_PORT, name, environment, image, ports, tmpfs, volumes (+8 more)
 
 ### Community 35 - "Modal"
-Cohesion: 0.11
-Nodes (18): Browser support, Coding standards, Combobox inside a modal, Frontend, GraphQL requests, Modals and drawers, AddRssFeedModal(), AddRssFeedModalProps (+10 more)
+Cohesion: 0.13
+Nodes (15): Browser support, Coding standards, Combobox inside a modal, Frontend, GraphQL requests, Modals and drawers, ConfirmDialog(), ConfirmDialogProps (+7 more)
 
 ### Community 36 - "ADR & Domain Docs"
 Cohesion: 0.13
@@ -326,7 +303,7 @@ Nodes (11): CONTROL_PORT, forward(), forwardPrefsWithoutUpnp(), hanging, listen(
 
 ### Community 44 - "useRss.ts"
 Cohesion: 0.06
-Nodes (54): InitialLoadStatus(), InitialLoadStatusProps, FeedRow(), formatDate(), RssPanel(), Tab, emptyRule, RssRuleEditor() (+46 more)
+Nodes (54): AddRssFeedModal(), AddRssFeedModalProps, FeedRow(), RssPanel(), Tab, emptyRule, RssRuleEditor(), handleTest() (+46 more)
 
 ### Community 45 - "Root AGENTS.md Rules"
 Cohesion: 0.22
@@ -347,10 +324,6 @@ Nodes (7): background_color, display, icons, name, short_name, start_url, theme_
 ### Community 51 - "E2E Stack Script"
 Cohesion: 0.48
 Nodes (6): API_KEYS, down(), PORTS, stack.sh script, up(), wait_for()
-
-### Community 52 - "useServerSettings.ts"
-Cohesion: 0.15
-Nodes (18): QUERY_KEY, readServerSettings(), ServerSettingsEntry, ServerWrite, useApplyServerSettings(), useServerSettings(), TorrentsVariables, unavailableServers() (+10 more)
 
 ### Community 54 - "E2E Panel Config"
 Cohesion: 0.33
@@ -444,21 +417,17 @@ Nodes (3): PWA / App Icon (192px), React (library brand), React Logo (logo192.pn
 Cohesion: 0.67
 Nodes (3): PWA / Web App Manifest Icon, React (framework), React Logo (512px)
 
-### Community 84 - "config.go"
-Cohesion: 0.13
-Nodes (5): Config, Env, QbLogin, NewExecutableSchema(), Login()
-
 ### Community 87 - "models_gen.go"
-Cohesion: 0.08
-Nodes (18): Category, File, Mutation, Query, QueryResolver, RssArticle, RssFeed, RssMatch (+10 more)
+Cohesion: 0.06
+Nodes (23): Category, File, Mutation, Query, QueryResolver, ResolverRoot, RssArticle, RssFeed (+15 more)
 
 ### Community 90 - "DeleteTorrentsArgs"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (5): DeleteTorrentInfo, DeleteTorrentsArgs, DeleteTorrentsResults, UnmarshalDeleteTorrentInfo(), UnmarshalDeleteTorrentsArgs()
 
 ### Community 91 - "devDependencies"
 Cohesion: 0.12
-Nodes (16): devDependencies, @biomejs/biome@2.6.11, jsdom@^31.3.0, @playwright/test@^1.66.1, @testing-library/dom@^10.4.2, @testing-library/react@^16.3.3, @types/node@^26.6.12, @types/react-dom@^19.3.0 (+8 more)
+Nodes (16): devDependencies, babel-plugin-react-compiler@^1.0.0, @biomejs/biome@2.6.11, jsdom@^31.3.0, @playwright/test@^1.66.1, @testing-library/react@^16.3.3, @types/node@^26.6.12, @types/react@^19.3.4 (+8 more)
 
 ### Community 92 - "Resume in the toolbar on the Server settings page does not start a torrent selected earlier"
 Cohesion: 0.50
@@ -520,10 +489,6 @@ Nodes (5): endpoints, apiKey, path, env, port
 Cohesion: 0.33
 Nodes (5): endpoints, apiKey, path, env, port
 
-### Community 109 - "review-spacesOnlySearchIsN-9c8f0--spaces-counts-as-no-search-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
 ### Community 110 - "With three working Servers, only the odd Server out is highlighted"
 Cohesion: 0.50
 Nodes (3): Preconditions, Steps, With three working Servers, only the odd Server out is highlighted
@@ -536,29 +501,17 @@ Nodes (3): Preconditions, Steps, When every Server is unavailable, the page show
 Cohesion: 0.29
 Nodes (6): capture(), run(), StuckStep, test, watchAppearance(), Read first
 
-### Community 113 - "review-searchIgnoresOuterS-01355-ord-still-finds-the-torrent-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
-### Community 114 - "FetchFromEachServer"
-Cohesion: 0.28
-Nodes (8): ServerFailure, ServerResult, GetAllCategories(), CollectCategories(), FetchFromEachServer(), fetchWithTimeout(), TorrentUpload(), Category
-
 ### Community 115 - "._CreateCategoryResult_Success"
 Cohesion: 0.32
 Nodes (3): CreateCategoryArgs, CreateCategoryResult, UnmarshalCreateCategoryArgs()
 
-### Community 116 - "review-searchIgnoresOuterS-01355-ord-still-finds-the-torrent-firefox/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
 ### Community 118 - "RecheckTorrentInfo"
-Cohesion: 0.22
+Cohesion: 0.26
 Nodes (5): RecheckTorrentInfo, RecheckTorrentsArgs, RecheckTorrentsResults, UnmarshalRecheckTorrentInfo(), UnmarshalRecheckTorrentsArgs()
 
 ### Community 119 - "package.json"
 Cohesion: 0.18
-Nodes (10): babel-plugin-react-compiler@^1.0.0, @types/react@^19.3.4, engines, node, name, packageManager, private, type (+2 more)
+Nodes (10): @testing-library/dom@^10.4.2, @types/react-dom@^19.3.0, engines, node, name, packageManager, private, type (+2 more)
 
 ### Community 120 - "vite.config.ts"
 Cohesion: 0.15
@@ -580,73 +533,13 @@ Nodes (5): acquireStackLock(), release(), alive(), LOCK_DIR, ownerPid()
 Cohesion: 0.12
 Nodes (10): hold(), NO_DRAFTS, SERVERS, viewLink(), getServerSettings(), resetConnectionSettings(), setServerSettings(), UNAVAILABLE_SERVER_URL (+2 more)
 
-### Community 130 - "review-searchByPartOfHash--708af-t-s-hash-finds-that-torrent-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
 ### Community 132 - "A search with spaces before or after the word still finds the torrent"
 Cohesion: 0.50
 Nodes (3): A search with spaces before or after the word still finds the torrent, Preconditions, Steps
 
-### Community 133 - "review-searchWithNoMatch-A-37ea6--list-and-the-filter-counts-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
-### Community 134 - "review-backRestoresEarlier-9d145-restores-the-earlier-search-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
-### Community 135 - "C14/review-spacesOnlySearchIsN-9c8f0--spaces-counts-as-no-search-chromium/error-context.md"
-Cohesion: 0.50
-Nodes (3): Error details, Instructions, Test info
-
-### Community 136 - "review-spacesOnlySearchIsN-9c8f0--spaces-counts-as-no-search-firefox/error-context.md"
-Cohesion: 0.50
-Nodes (3): Error details, Instructions, Test info
-
-### Community 137 - "review-sidebarSearchNarrow-7d984--list-and-survives-a-reload-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
-### Community 138 - "review-searchBoxAboveCateg-cb6b2-nd-is-gone-from-the-toolbar-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
-### Community 139 - "review-clearFiltersClearsS-bab4f--the-search-and-the-filters-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
-### Community 140 - "review-phoneSearchKeepsDra-4f587-t-open-and-narrows-the-list-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
-### Community 141 - "review-phoneFiltersButtonM-4fe40--search-or-filter-is-active-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
-### Community 142 - "C4/review-phoneSearchKeepsDra-4f587-t-open-and-narrows-the-list-chromium/error-context.md"
-Cohesion: 0.50
-Nodes (3): Error details, Instructions, Test info
-
-### Community 143 - "review-noSearchOnOtherView-5b435-S-and-Server-settings-views-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
-### Community 144 - "review-filterCountsFollowS-bf330-unts-follow-the-search-text-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
-### Community 145 - "review-emptyingSearchResto-7180c-ist-and-hides-Clear-filters-chromium/error-context.md"
-Cohesion: 0.33
-Nodes (5): Error details, Instructions, Page snapshot, Test info, Test source
-
 ### Community 147 - "PauseTorrentInfo"
-Cohesion: 0.26
+Cohesion: 0.22
 Nodes (5): PauseTorrentInfo, PauseTorrentsArgs, PauseTorrentsResults, UnmarshalPauseTorrentInfo(), UnmarshalPauseTorrentsArgs()
-
-### Community 148 - "review-phoneSearchKeepsDra-4f587-t-open-and-narrows-the-list-firefox/error-context.md"
-Cohesion: 0.50
-Nodes (3): Error details, Instructions, Test info
 
 ### Community 149 - "A search that matches nothing empties the list and the filter counts"
 Cohesion: 0.50
@@ -708,22 +601,22 @@ Nodes (3): Preconditions, Searching by part of a torrent's hash finds that torre
 
 ## Knowledge Gaps
 - **35 isolated node(s):** `API_KEYS`, `PORTS`, `github.com/kingsukhoi/qbitorrent-panel`, `Working torrents listed within 10 seconds despite hanging server`, `Live warning clear and torrent reappearance on server recovery` (+30 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 694 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **36 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 612 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **40 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `executionContext` connect `executionContext` to `context.Context`, `ResumeTorrentsArgs`, `._File`, `.___EnumValue`, `._RssMatch`, `github.com/99designs/gqlgen/graphql.CollectedField`, `Torrent`, `._RecheckTorrentsResults_Success`, `PauseTorrentInfo`, `.childFields_Tracker`, `.unmarshalNString2string`, `.marshalNBoolean2bool`, `exec.go`, `.childFields_RssMatch`, `github.com/99designs/gqlgen/graphql.Marshaler`, `.marshalNString2string`, `.childFields___Type`, `._RssFeed`, `github.com/vektah/gqlparser/v2/ast.SelectionSet`, `.___Directive`, `DeleteTorrentsArgs`, `.___Field`, `.childFields___InputValue`, `._CreateCategoryResult_Success`, `SyncAPIResults`, `RecheckTorrentInfo`, `.childFields_Category`, `._PauseTorrentsResults_Success`, `TorrentSyncAPIArgs`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+- **Why does `executionContext` connect `executionContext` to `context.Context`, `._ServerSettings_SocketBacklogSize`, `ServerSettings`, `._RssSettings`, `._ServerSettings_UploadChokingAlgorithm`, `ResumeTorrentsArgs`, `.childFields_ServerSettings`, `github.com/99designs/gqlgen/graphql.Marshaler`, `PauseTorrentInfo`, `newExecutionContext`, `ComplexityRoot`, `exec.go`, `._ServerSettings`, `github.com/99designs/gqlgen/graphql.CollectedField`, `._ServerSettings_BdecodeTokenLimit`, `.childFields___Type`, `._ServerSettings_BlockPeersOnPrivilegedPorts`, `._ServerSettings_CheckingMemoryUse`, `._ServerSettings_ConfirmRemoveTrackerFromAllTorrents`, `._ServerSettings_I2pOutboundLength`, `models_gen.go`, `._ServerSettings_I2pOutboundQuantity`, `DeleteTorrentsArgs`, `.___Field`, `.marshalOString2ᚖstring`, `._ServerSettings_MaxConnec`, `._ServerSettings_MaxConnecPerTorrent`, `._ServerSettings_MaxOutstandingBlockRequests`, `._CreateCategoryResult_Success`, `._ServerSettings_MaxUploadsPerTorrent`, `._ServerSettings_PeerTos`, `RecheckTorrentInfo`, `._ServerSettings_PeerTurnoverCutoff`, `._ServerSettings_ResolvePeerCountries`, `._ServerSettings_SaveStatisticsInterval`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **What connects `API_KEYS`, `PORTS`, `github.com/kingsukhoi/qbitorrent-panel` to the rest of the system?**
   _35 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `context.Context` be split into smaller, more focused modules?**
-  _Cohesion score 0.056962025316455694 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05182072829131653 - nodes in this community are weakly interconnected._
 - **Why does `@playwright/test` connect `test.ts` to `servers.ts`, `UNAVAILABLE_SERVER_URL`, `panel.ts`, `package.json`, `devDependencies`, `test.ts`, `contrastAndTargetSize.spec.ts`?**
-  _High betweenness centrality (0.035) - this node is a cross-community bridge._
-- **Should `._File` be split into smaller, more focused modules?**
-  _Cohesion score 0.14855072463768115 - nodes in this community are weakly interconnected._
+  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+- **Should `ServerSettings` be split into smaller, more focused modules?**
+  _Cohesion score 0.1 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
