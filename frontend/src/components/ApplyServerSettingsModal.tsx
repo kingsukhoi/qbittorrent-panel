@@ -1,4 +1,5 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useApplyServerSettings } from "../hooks/useServerSettings";
 import {
 	type Drafts,
@@ -80,6 +81,16 @@ export default function ApplyServerSettingsModal({
 		);
 	};
 
+	const closeButton = useRef<HTMLButtonElement>(null);
+	/**
+	 * Apply, Retry and Refresh each remove the button that was pressed, so focus
+	 * moves to Close. flushSync, because Close only exists once Apply started.
+	 */
+	const startAndFocusClose = (start: () => void) => {
+		flushSync(start);
+		closeButton.current?.focus();
+	};
+
 	const handleClose = () => {
 		setResults({});
 		onClose();
@@ -125,8 +136,8 @@ export default function ApplyServerSettingsModal({
 						<ResultLine
 							server={serverPlan.server}
 							result={results[serverPlan.server]}
-							onRetry={() => apply(serverPlan)}
-							onRefresh={() => refresh(serverPlan)}
+							onRetry={() => startAndFocusClose(() => apply(serverPlan))}
+							onRefresh={() => startAndFocusClose(() => refresh(serverPlan))}
 						/>
 					</li>
 				))}
@@ -134,6 +145,7 @@ export default function ApplyServerSettingsModal({
 			<div className="flex justify-end gap-2 pt-2">
 				{started ? (
 					<button
+						ref={closeButton}
 						type="button"
 						onClick={handleClose}
 						data-autofocus
@@ -153,7 +165,7 @@ export default function ApplyServerSettingsModal({
 						</button>
 						<button
 							type="button"
-							onClick={() => plan?.forEach(apply)}
+							onClick={() => startAndFocusClose(() => plan?.forEach(apply))}
 							disabled={busy || !plan?.length}
 							className="px-4 py-2 bg-(--qbt-accent) hover:bg-(--qbt-accent)/80 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 						>
