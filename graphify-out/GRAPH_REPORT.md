@@ -11,7 +11,7 @@
 - Token cost: 547,653 input · 289,117 output
 
 ## Graph Freshness
-- Built from commit: `79183fa9`
+- Built from commit: `1a5d6a0b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -195,7 +195,7 @@ Nodes (37): cancel-in-progress, group, REPO, jobs, rebase, name, on, push (+29 m
 
 ### Community 12 - "routes.tsx"
 Cohesion: 0.07
-Nodes (30): @tanstack/react-query@^5.108.8, @tanstack/react-router@^1.171.0, AppLayout(), InitialLoadStatus(), InitialLoadStatusProps, TorrentFilters, useIsMobile(), LayoutContext (+22 more)
+Nodes (30): @tanstack/react-query@^5.108.9, @tanstack/react-router@^1.172.1, AppLayout(), InitialLoadStatus(), InitialLoadStatusProps, TorrentFilters, useIsMobile(), LayoutContext (+22 more)
 
 ### Community 13 - "echo.go"
 Cohesion: 0.09
@@ -243,7 +243,7 @@ Nodes (15): schedule, default-days, semver-major-days, semver-minor-days, semver
 
 ### Community 27 - "dependencies"
 Cohesion: 0.12
-Nodes (17): dependencies, @headlessui/react@^2.2.10, linkify-react@^4.4.0, linkifyjs@^4.4.0, lucide-react@^1.94.0, react@^19.3.1, react-dom@^19.3.1, tailwindcss@^4.3.5 (+9 more)
+Nodes (17): dependencies, @headlessui/react@^2.2.10, linkify-react@^4.4.0, linkifyjs@^4.4.0, lucide-react@^1.96.0, react@^19.3.1, react-dom@^19.3.1, tailwindcss@^4.3.5 (+9 more)
 
 ### Community 28 - "test.ts"
 Cohesion: 0.20
@@ -427,7 +427,7 @@ Nodes (5): DeleteTorrentInfo, DeleteTorrentsArgs, DeleteTorrentsResults, Unmarsh
 
 ### Community 91 - "devDependencies"
 Cohesion: 0.12
-Nodes (16): devDependencies, babel-plugin-react-compiler@^1.0.0, @biomejs/biome@2.6.11, jsdom@^31.3.0, @playwright/test@^1.66.1, @testing-library/react@^16.3.3, @types/node@^26.6.12, @types/react@^19.3.4 (+8 more)
+Nodes (16): devDependencies, babel-plugin-react-compiler@^1.0.0, @biomejs/biome@2.6.12, jsdom@^31.3.0, @playwright/test@^1.66.1, @testing-library/react@^16.3.3, @types/node@^26.6.12, @types/react@^19.3.4 (+8 more)
 
 ### Community 92 - "Resume in the toolbar on the Server settings page does not start a torrent selected earlier"
 Cohesion: 0.50
@@ -515,7 +515,7 @@ Nodes (10): @testing-library/dom@^10.4.2, @types/react-dom@^19.3.0, engines, nod
 
 ### Community 120 - "vite.config.ts"
 Cohesion: 0.15
-Nodes (10): @tailwindcss/vite@^4.3.5, @rolldown/plugin-babel@^0.3.2, @tanstack/devtools-vite@^0.8.8, vite@^8.4.4, @vitejs/plugin-react@^6.3.1, @rolldown/plugin-babel, @tailwindcss/vite, @tanstack/devtools-vite (+2 more)
+Nodes (10): @tailwindcss/vite@^4.3.5, @rolldown/plugin-babel@^0.3.2, @tanstack/devtools-vite@^0.8.8, vite@^8.4.6, @vitejs/plugin-react@^6.4.0, @rolldown/plugin-babel, @tailwindcss/vite, @tanstack/devtools-vite (+2 more)
 
 ### Community 121 - "Clear filters clicked right after typing clears the typed search"
 Cohesion: 0.50
