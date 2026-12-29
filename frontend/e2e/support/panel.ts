@@ -1,5 +1,10 @@
 import { devices, expect, type Locator, type Page } from "@playwright/test";
 
+/** An entry of the sidebar's Views navigation: "Torrents", "RSS" or "Server settings". */
+export function viewLink(page: Page, name: string): Locator {
+	return page.getByRole("navigation", { name: "Views" }).first().getByRole("link", { name });
+}
+
 /** The panel's Torrents page and its sidebar filters. */
 export class TorrentsPage {
 	/** baseUrl: another panel, e.g. STUB_PANEL_URL; default the main panel. */
@@ -146,7 +151,7 @@ export class ServerSettingsPage {
 
 	/** The "Server settings" entry of the sidebar's Views navigation. */
 	get navLink(): Locator {
-		return this.page.getByRole("navigation", { name: "Views" }).first().getByRole("link", { name: "Server settings" });
+		return viewLink(this.page, "Server settings");
 	}
 
 	/** Another entry of the sidebar's Views navigation, e.g. "RSS". */
@@ -258,19 +263,29 @@ export class ServerSettingsPage {
 		return this.settingRow(label, section).getByLabel(`${label} on ${serverUrl}`, { exact: true });
 	}
 
+	/** The button that opens a cell's input: "Edit …" for a number or text, "Set new …" for a password. */
+	editButton(label: string, serverUrl: string, section?: string): Locator {
+		return this.settingRow(label, section).getByRole("button", {
+			name: new RegExp(`^(Edit|Set new) ${escape(`${label} on ${serverUrl}`)}$`),
+		});
+	}
+
+	/** The button of an enum cell, or of a boolean whose value is unknown (Unavailable server). It opens the options. */
+	optionsButton(label: string, serverUrl: string, section?: string): Locator {
+		return this.settingRow(label, section).getByRole("button", {
+			name: new RegExp(`^${escape(`${label} on ${serverUrl}`)}:`),
+		});
+	}
+
 	/** Picks a value for an enum setting, or a boolean whose value is unknown (Unavailable server), as a Draft. */
 	async choose(label: string, serverUrl: string, option: string, section?: string): Promise<void> {
-		await this.settingRow(label, section)
-			.getByRole("button", { name: new RegExp(`^${escape(`${label} on ${serverUrl}`)}:`) })
-			.click();
+		await this.optionsButton(label, serverUrl, section).click();
 		await this.page.getByRole("option", { name: option, exact: true }).click();
 	}
 
 	/** Types a new value for a number or text setting on one Server, as a Draft. */
 	async typeValue(label: string, serverUrl: string, value: string, section?: string): Promise<void> {
-		await this.settingRow(label, section)
-			.getByRole("button", { name: `Edit ${label} on ${serverUrl}`, exact: true })
-			.click();
+		await this.editButton(label, serverUrl, section).click();
 		const input = this.control(label, serverUrl, section);
 		await input.fill(value);
 		await input.press("Enter");
