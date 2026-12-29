@@ -14,10 +14,12 @@ import {
 	MoveHorizontal,
 	Undo2,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import ApplyServerSettingsModal from "../components/ApplyServerSettingsModal";
 import CopyServerValuesModal from "../components/CopyServerValuesModal";
 import InitialLoadStatus from "../components/InitialLoadStatus";
+import LeaveWithDraftsGuard from "../components/LeaveWithDraftsGuard";
 import { useServerSettings } from "../hooks/useServerSettings";
 import {
 	buildApplyPlan,
@@ -178,6 +180,7 @@ export default function ServerSettingsPage() {
 				</button>
 			</div>
 			{body}
+			<LeaveWithDraftsGuard changes={summary.changes} />
 			<ApplyServerSettingsModal
 				plan={plan}
 				onClose={() => setPlan(null)}
@@ -230,6 +233,7 @@ function SettingsSection({
 	open: boolean;
 	onToggle: (open: boolean) => void;
 }) {
+	const nameId = useId();
 	const rows = differencesOnly
 		? section.rows.filter((r) => r.differs)
 		: section.rows;
@@ -249,7 +253,9 @@ function SettingsSection({
 						aria-hidden="true"
 						className="shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
 					/>
-					<span className="font-medium text-sm">{section.section}</span>
+					<span id={nameId} className="font-medium text-sm">
+						{section.section}
+					</span>
 					<span className="text-xs text-(--qbt-text-secondary)">
 						{section.rows.length} settings
 					</span>
@@ -265,7 +271,10 @@ function SettingsSection({
 				</span>
 			</summary>
 			{/* Separate borders: collapsed ones do not move with sticky cells. */}
-			<table className="table-fixed w-full text-sm border-separate border-spacing-0">
+			<table
+				aria-labelledby={nameId}
+				className="table-fixed w-full text-sm border-separate border-spacing-0"
+			>
 				<colgroup>
 					<col style={{ width: `${SETTING_COLUMN_REM}rem` }} />
 					{/* No width: the fixed table layout shares the rest equally among them. */}
@@ -493,6 +502,16 @@ function EditableCell({
 	onEveryServer?: (value: SettingValue) => void;
 }) {
 	const [editing, setEditing] = useState(false);
+	const root = useRef<HTMLSpanElement>(null);
+	/**
+	 * Runs an update that removes the focused element, then focuses the cell's
+	 * control (always its first). flushSync, because that control may only exist
+	 * once the update has rendered.
+	 */
+	const updateAndFocusControl = (update: () => void) => {
+		flushSync(update);
+		root.current?.querySelector<HTMLElement>("button, input")?.focus();
+	};
 	if (cell.state === "unsupported") return <CellValue def={def} cell={cell} />;
 
 	const name = `${def.label} on ${cell.server}`;
@@ -575,11 +594,16 @@ function EditableCell({
 						? ""
 						: toInputValue(def, value)
 				}
-				onDone={(typed) => {
-					setEditing(false);
-					if (typed === null) return;
-					const next = fromInputValue(def, typed);
-					if (next !== null) onSet(next);
+				onDone={(typed, endedBy) => {
+					const end = () => {
+						setEditing(false);
+						if (typed === null) return;
+						const next = fromInputValue(def, typed);
+						if (next !== null) onSet(next);
+					};
+					// After a blur, focus is already where the user sent it.
+					if (endedBy === "key") updateAndFocusControl(end);
+					else end();
 				}}
 			/>
 		);
@@ -617,7 +641,7 @@ function EditableCell({
 	}
 
 	return (
-		<span className="flex items-center gap-1 min-w-0">
+		<span ref={root} className="flex items-center gap-1 min-w-0">
 			<span className="min-w-0">{control}</span>
 			{onEveryServer && value !== undefined && (
 				// Shown on hover or focus, and always where there is no hover.
@@ -638,7 +662,7 @@ function EditableCell({
 						type="button"
 						aria-label={`Undo ${name}`}
 						title="Undo this Draft"
-						onClick={onUndo}
+						onClick={() => updateAndFocusControl(onUndo)}
 						className={`shrink-0 p-0.5 rounded text-sky-300 hover:bg-(--qbt-bg-tertiary) ${onEveryServer && value !== undefined ? "" : "ms-auto"}`}
 					>
 						<Undo2 size={14} aria-hidden="true" />
@@ -649,9 +673,12 @@ function EditableCell({
 	);
 }
 
+/** How an edit ended: by Enter or Esc ("key"), or by leaving the field ("blur"). */
+type EndedBy = "key" | "blur";
+
 /**
  * The input a number, text or password cell opens. Enter or leaving the field
- * keeps the value; Esc cancels (onDone(null)).
+ * keeps the value; Esc cancels (typed is null).
  */
 function CellInput({
 	def,
@@ -662,16 +689,16 @@ function CellInput({
 	def: SettingDef;
 	name: string;
 	initial: string;
-	onDone: (typed: string | null) => void;
+	onDone: (typed: string | null, endedBy: EndedBy) => void;
 }) {
 	const [typed, setTyped] = useState(initial);
 	const input = useRef<HTMLInputElement>(null);
 	// Leaving the field after Enter or Esc must not end the edit a second time.
 	const done = useRef(false);
-	const finish = (value: string | null) => {
+	const finish = (value: string | null, endedBy: EndedBy) => {
 		if (done.current) return;
 		done.current = true;
-		onDone(value);
+		onDone(value, endedBy);
 	};
 	useEffect(() => input.current?.focus(), []);
 	const type =
@@ -684,7 +711,7 @@ function CellInput({
 		<form
 			onSubmit={(e) => {
 				e.preventDefault();
-				finish(typed);
+				finish(typed, "key");
 			}}
 		>
 			<input
@@ -693,11 +720,11 @@ function CellInput({
 				aria-label={name}
 				value={typed}
 				onChange={(e) => setTyped(e.target.value)}
-				onBlur={() => finish(typed)}
+				onBlur={() => finish(typed, "blur")}
 				onKeyDown={(e) => {
 					if (e.key === "Escape") {
 						e.preventDefault();
-						finish(null);
+						finish(null, "key");
 					}
 				}}
 				autoComplete={type === "password" ? "new-password" : "off"}

@@ -3,6 +3,7 @@ import {
 	createRootRoute,
 	createRoute,
 	createRouter,
+	HeadContent,
 	Navigate,
 	Outlet,
 	redirect,
@@ -43,9 +44,15 @@ function stringifySearch(search: Record<string, unknown>): string {
 	return str ? `?${str}` : "";
 }
 
+// Page name first, so narrow tabs still tell the pages apart.
+const pageTitle = (page: string) => () => ({
+	meta: [{ title: `${page} | QBittorrent Panel` }],
+});
+
 const rootRoute = createRootRoute({
 	component: () => (
 		<QueryClientProvider client={queryClient}>
+			<HeadContent />
 			<Outlet />
 		</QueryClientProvider>
 	),
@@ -77,18 +84,21 @@ export const torrentsRoute = createRoute({
 		trackerStatus: optionalString(search.trackerStatus),
 		torrent: optionalString(search.torrent),
 	}),
+	head: pageTitle("Torrents"),
 	component: TorrentsPage,
 });
 
 const rssRoute = createRoute({
 	getParentRoute: () => layoutRoute,
 	path: "/rss",
+	head: pageTitle("RSS"),
 	component: RssPage,
 });
 
 const serverSettingsRoute = createRoute({
 	getParentRoute: () => layoutRoute,
 	path: "/server-settings",
+	head: pageTitle("Server settings"),
 	component: ServerSettingsPage,
 });
 

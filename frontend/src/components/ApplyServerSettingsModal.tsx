@@ -1,4 +1,5 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useApplyServerSettings } from "../hooks/useServerSettings";
 import {
 	type Drafts,
@@ -80,6 +81,16 @@ export default function ApplyServerSettingsModal({
 		);
 	};
 
+	const closeButton = useRef<HTMLButtonElement>(null);
+	/**
+	 * Apply, Retry and Refresh each remove the button that was pressed, so focus
+	 * moves to Close. flushSync, because Close only exists once Apply started.
+	 */
+	const startAndFocusClose = (start: () => void) => {
+		flushSync(start);
+		closeButton.current?.focus();
+	};
+
 	const handleClose = () => {
 		setResults({});
 		onClose();
@@ -107,12 +118,12 @@ export default function ApplyServerSettingsModal({
 				{plan?.map((serverPlan) => (
 					<li
 						key={serverPlan.server}
-						className="rounded border border-(--qbt-border) bg-(--qbt-bg-primary) p-3 space-y-2"
+						className="rounded border border-(--qbt-border) bg-(--qbt-bg-primary) p-3"
 					>
 						<h2 className="text-sm font-medium break-all">
 							{serverPlan.server}
 						</h2>
-						<ul className="text-sm space-y-0.5">
+						<ul className="mt-2 text-sm space-y-0.5">
 							{serverPlan.changes.map((change) => (
 								<li key={change.def.key} className="flex flex-wrap gap-x-2">
 									<span className="text-(--qbt-text-secondary)">
@@ -123,9 +134,10 @@ export default function ApplyServerSettingsModal({
 							))}
 						</ul>
 						<ResultLine
+							server={serverPlan.server}
 							result={results[serverPlan.server]}
-							onRetry={() => apply(serverPlan)}
-							onRefresh={() => refresh(serverPlan)}
+							onRetry={() => startAndFocusClose(() => apply(serverPlan))}
+							onRefresh={() => startAndFocusClose(() => refresh(serverPlan))}
 						/>
 					</li>
 				))}
@@ -133,6 +145,7 @@ export default function ApplyServerSettingsModal({
 			<div className="flex justify-end gap-2 pt-2">
 				{started ? (
 					<button
+						ref={closeButton}
 						type="button"
 						onClick={handleClose}
 						data-autofocus
@@ -152,7 +165,7 @@ export default function ApplyServerSettingsModal({
 						</button>
 						<button
 							type="button"
-							onClick={() => plan?.forEach(apply)}
+							onClick={() => startAndFocusClose(() => plan?.forEach(apply))}
 							disabled={busy || !plan?.length}
 							className="px-4 py-2 bg-(--qbt-accent) hover:bg-(--qbt-accent)/80 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 						>
@@ -180,56 +193,76 @@ function show(
 	return text === "" ? "empty" : text;
 }
 
+/**
+ * One Server's result. The live region is always rendered, empty until there
+ * is a result: screen readers do not reliably announce a region that appears
+ * together with its text. "Applying…" and the buttons stay outside it, so only
+ * results are announced.
+ */
 function ResultLine({
+	server,
 	result,
 	onRetry,
 	onRefresh,
 }: {
+	server: string;
 	result: ServerResult | undefined;
 	onRetry: () => void;
 	onRefresh: () => void;
 }) {
+	// Names the Server in the announcement; on screen the heading above does.
+	const announcedServer = <span className="sr-only">{server}: </span>;
 	return (
-		<div role="status" className="text-sm empty:hidden">
+		<div
+			className={`flex flex-wrap items-center gap-2 text-sm ${result ? "mt-2" : ""}`}
+		>
 			{result?.status === "applying" && (
 				<p className="text-(--qbt-text-secondary)">Applying…</p>
 			)}
-			{result?.status === "applied" && (
-				<>
-					<p className="text-green-400">Applied</p>
-					{result.unapplied.map((u) => (
-						<p key={u.def.key} className="text-amber-300">
-							Unapplied change: {u.def.label} sent {show(u.def, u.sent)},{" "}
-							{u.reported === undefined
-								? "server no longer reports it"
-								: `server reports ${show(u.def, u.reported)}`}
-						</p>
-					))}
-				</>
-			)}
+			{/* relative keeps the sr-only text inside the scrolling list, so it cannot make the dialog scroll. */}
+			<div role="status" className="relative">
+				{result?.status === "applied" && (
+					<>
+						<p className="text-green-400">{announcedServer}Applied</p>
+						{result.unapplied.map((u) => (
+							<p key={u.def.key} className="text-amber-300">
+								Unapplied change: {u.def.label} sent {show(u.def, u.sent)},{" "}
+								{u.reported === undefined
+									? "server no longer reports it"
+									: `server reports ${show(u.def, u.reported)}`}
+							</p>
+						))}
+					</>
+				)}
+				{result?.status === "failed" && (
+					<p className="text-red-400">
+						{announcedServer}Failed: {result.error}
+					</p>
+				)}
+				{result?.status === "stale" && (
+					<p className="text-amber-300">
+						{announcedServer}Applied, but the Server could not be read again:
+						values may be stale
+					</p>
+				)}
+			</div>
 			{result?.status === "failed" && (
-				<p className="flex flex-wrap items-center gap-2 text-red-400">
-					Failed: {result.error}
-					<button
-						type="button"
-						onClick={onRetry}
-						className="px-2 py-0.5 rounded bg-(--qbt-bg-tertiary) hover:bg-(--qbt-bg-secondary) text-(--qbt-text-primary)"
-					>
-						Retry
-					</button>
-				</p>
+				<button
+					type="button"
+					onClick={onRetry}
+					className="px-2 py-0.5 rounded bg-(--qbt-bg-tertiary) hover:bg-(--qbt-bg-secondary) text-(--qbt-text-primary)"
+				>
+					Retry
+				</button>
 			)}
 			{result?.status === "stale" && (
-				<p className="flex flex-wrap items-center gap-2 text-amber-300">
-					Applied, but the Server could not be read again: values may be stale
-					<button
-						type="button"
-						onClick={onRefresh}
-						className="px-2 py-0.5 rounded bg-(--qbt-bg-tertiary) hover:bg-(--qbt-bg-secondary) text-(--qbt-text-primary)"
-					>
-						Refresh
-					</button>
-				</p>
+				<button
+					type="button"
+					onClick={onRefresh}
+					className="px-2 py-0.5 rounded bg-(--qbt-bg-tertiary) hover:bg-(--qbt-bg-secondary) text-(--qbt-text-primary)"
+				>
+					Refresh
+				</button>
 			)}
 		</div>
 	);
