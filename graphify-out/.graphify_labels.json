@@ -1,10 +1,7 @@
 {
-  "0": "E2E Review Specs (Unavailable Servers)",
-  "8": "RSS Rule Editor",
   "9": "qBittorrent HTTP Client",
   "10": "graphqlServer Main & Imports",
   "11": "Rebase Workflow",
-  "14": "RSS Feed & Confirm Modals",
   "15": "gqlgen Config",
   "16": "Container Build Workflow",
   "17": "Unavailable Servers Cases",
@@ -20,7 +17,6 @@
   "40": "E2E Review Guide",
   "43": "Stub Server",
   "45": "Root AGENTS.md Rules",
-  "46": "npm Scripts",
   "49": "pnpm Workspace",
   "50": "PWA Manifest",
   "51": "E2E Stack Script",
