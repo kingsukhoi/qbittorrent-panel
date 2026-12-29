@@ -316,4 +316,14 @@ export class ServerSettingsPage {
 	planFor(serverUrl: string): Locator {
 		return this.confirmation.getByRole("listitem").filter({ has: this.page.getByRole("heading", { name: serverUrl, exact: true }) });
 	}
+
+	/** The live region in planFor(serverUrl) that announces how Apply went there. Empty until there is a result. */
+	resultFor(serverUrl: string): Locator {
+		return this.planFor(serverUrl).getByRole("status");
+	}
+
+	/** The settings table of one section, by its accessible name. The section must be open. */
+	table(section: string): Locator {
+		return this.page.getByRole("table", { name: section, exact: true });
+	}
 }

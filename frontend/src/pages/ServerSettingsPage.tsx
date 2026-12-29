@@ -14,7 +14,7 @@ import {
 	MoveHorizontal,
 	Undo2,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import ApplyServerSettingsModal from "../components/ApplyServerSettingsModal";
 import CopyServerValuesModal from "../components/CopyServerValuesModal";
 import InitialLoadStatus from "../components/InitialLoadStatus";
@@ -203,6 +203,7 @@ function SettingsSection({
 	open: boolean;
 	onToggle: (open: boolean) => void;
 }) {
+	const nameId = useId();
 	const rows = differencesOnly
 		? section.rows.filter((r) => r.differs)
 		: section.rows;
@@ -222,7 +223,9 @@ function SettingsSection({
 						aria-hidden="true"
 						className="shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
 					/>
-					<span className="font-medium text-sm">{section.section}</span>
+					<span id={nameId} className="font-medium text-sm">
+						{section.section}
+					</span>
 					<span className="text-xs text-(--qbt-text-secondary)">
 						{section.rows.length} settings
 					</span>
@@ -237,7 +240,10 @@ function SettingsSection({
 					</span>
 				</span>
 			</summary>
-			<table className="table-fixed w-full text-sm border-collapse">
+			<table
+				aria-labelledby={nameId}
+				className="table-fixed w-full text-sm border-collapse"
+			>
 				<colgroup>
 					<col style={{ width: `${SETTING_COLUMN_REM}rem` }} />
 					{/* No width: the fixed table layout shares the rest equally among them. */}
