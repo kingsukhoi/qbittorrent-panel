@@ -282,6 +282,16 @@ export class ServerSettingsPage {
 		return this.page.getByRole("button", { name: `Undo ${label} on ${serverUrl}`, exact: true });
 	}
 
+	/** The button that opens a number or text setting's input. */
+	edit(label: string, serverUrl: string, section?: string): Locator {
+		return this.settingRow(label, section).getByRole("button", { name: `Edit ${label} on ${serverUrl}`, exact: true });
+	}
+
+	/** The "Use this value on every server" button inside one cell. */
+	everyServerButton(cell: Locator): Locator {
+		return cell.getByRole("button", { name: /^Use .* on every server for / });
+	}
+
 	/** The toolbar's "N changes on M servers". */
 	get draftSummary(): Locator {
 		return this.page.getByText(/\d+ changes? on \d+ servers?/);

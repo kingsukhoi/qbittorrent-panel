@@ -47,6 +47,12 @@ import {
 const SETTING_COLUMN_REM = 18;
 const SERVER_COLUMN_MIN_REM = 13;
 
+// The icon buttons in cells and Server headers: a 24px target that takes no
+// more room than its 14px icon needs. The negative margins let it reach into
+// the cell's padding, so it neither makes a row taller nor squeezes the value.
+const ICON_BUTTON =
+	"inline-flex shrink-0 items-center justify-center min-w-6 min-h-6 -my-[3px] last:-me-2 rounded";
+
 export default function ServerSettingsPage() {
 	const query = useServerSettings();
 	const columns = query.data;
@@ -159,7 +165,7 @@ export default function ServerSettingsPage() {
 						columns && setPlan(buildApplyPlan(SERVER_SETTINGS, columns, drafts))
 					}
 					disabled={summary.changes === 0}
-					className="px-3 py-1 text-sm rounded bg-(--qbt-accent) hover:bg-(--qbt-accent)/80 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+					className="px-3 py-1 text-sm rounded bg-(--qbt-accent) hover:bg-(--qbt-accent)/80 text-(--qbt-on-accent) disabled:opacity-50 disabled:cursor-not-allowed"
 				>
 					Review &amp; apply
 				</button>
@@ -304,7 +310,7 @@ function ServerHeader({
 						aria-label={`Copy ${column.server}'s values to…`}
 						title="Copy this server's values to…"
 						onClick={() => draftActions.copyFrom(column.server)}
-						className="shrink-0 ms-auto p-0.5 rounded font-normal text-(--qbt-text-secondary) hover:text-(--qbt-text-primary) hover:bg-(--qbt-bg-tertiary)"
+						className={`${ICON_BUTTON} ms-auto font-normal text-(--qbt-text-secondary) hover:text-(--qbt-text-primary) hover:bg-(--qbt-bg-tertiary)`}
 					>
 						<Copy size={14} aria-hidden="true" />
 					</button>
@@ -389,14 +395,14 @@ function CellValue({ def, cell }: { def: SettingDef; cell: Cell }) {
 	switch (cell.state) {
 		case "unavailable":
 			return (
-				<span className="text-(--qbt-text-secondary)/60">
+				<span className="text-(--qbt-text-secondary)">
 					<span aria-hidden="true">—</span>
 					<span className="sr-only">unavailable</span>
 				</span>
 			);
 		case "unsupported":
 			return (
-				<span className="italic text-xs text-(--qbt-text-secondary)/70">
+				<span className="italic text-xs text-(--qbt-text-secondary)">
 					not supported
 				</span>
 			);
@@ -411,7 +417,7 @@ function CellValue({ def, cell }: { def: SettingDef; cell: Cell }) {
 			return (
 				<span className={cell.differs ? "font-semibold text-amber-200" : ""}>
 					{text === "" ? (
-						<span className="italic text-(--qbt-text-secondary)/70">empty</span>
+						<span className="italic text-(--qbt-text-secondary)">empty</span>
 					) : (
 						text
 					)}
@@ -597,7 +603,7 @@ function EditableCell({
 					aria-label={`Use ${formatValue(def, value)} on every server for ${def.label}`}
 					title="Use this value on every server"
 					onClick={() => onEveryServer(value)}
-					className="shrink-0 ms-auto p-0.5 rounded text-(--qbt-text-secondary) hover:text-(--qbt-text-primary) hover:bg-(--qbt-bg-tertiary) opacity-0 group-hover/cell:opacity-100 group-focus-within/cell:opacity-100 [@media(hover:none)]:opacity-100"
+					className={`${ICON_BUTTON} ms-auto text-(--qbt-text-secondary) hover:text-(--qbt-text-primary) hover:bg-(--qbt-bg-tertiary) opacity-0 group-hover/cell:opacity-100 group-focus-within/cell:opacity-100 [@media(hover:none)]:opacity-100`}
 				>
 					<MoveHorizontal size={14} aria-hidden="true" />
 				</button>
@@ -610,7 +616,7 @@ function EditableCell({
 						aria-label={`Undo ${name}`}
 						title="Undo this Draft"
 						onClick={onUndo}
-						className={`shrink-0 p-0.5 rounded text-sky-300 hover:bg-(--qbt-bg-tertiary) ${onEveryServer && value !== undefined ? "" : "ms-auto"}`}
+						className={`${ICON_BUTTON} text-sky-300 hover:bg-(--qbt-bg-tertiary) ${onEveryServer && value !== undefined ? "-ms-1" : "ms-auto"}`}
 					>
 						<Undo2 size={14} aria-hidden="true" />
 					</button>
@@ -673,7 +679,7 @@ function CellInput({
 				}}
 				autoComplete={type === "password" ? "new-password" : "off"}
 				spellCheck={false}
-				className="w-full rounded border border-(--qbt-border) bg-(--qbt-bg-secondary) px-1 py-0.5"
+				className="w-full rounded border border-(--qbt-input-border) bg-(--qbt-bg-secondary) px-1 py-0.5"
 			/>
 		</form>
 	);

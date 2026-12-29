@@ -10,6 +10,10 @@
     --qbt-text-secondary: #b0b0b0;
     --qbt-accent: #3daee9;
     --qbt-accent-hover: #50b8f0;
+    /* Text on an accent background: white is only 2.5:1 there. */
+    --qbt-on-accent: #1e1e1e;
+    /* Border of an input inside a table cell: 3:1 on every cell background. */
+    --qbt-input-border: #919191;
     --qbt-selected: #2a5a7a;
     --qbt-selected-hover: #2f6a8f;
     --qbt-scrollbar-thumb: #7a7a7a;

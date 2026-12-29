@@ -154,7 +154,7 @@ export default function ApplyServerSettingsModal({
 							type="button"
 							onClick={() => plan?.forEach(apply)}
 							disabled={busy || !plan?.length}
-							className="px-4 py-2 bg-(--qbt-accent) hover:bg-(--qbt-accent)/80 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+							className="px-4 py-2 bg-(--qbt-accent) hover:bg-(--qbt-accent)/80 text-(--qbt-on-accent) rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 						>
 							Apply
 						</button>
