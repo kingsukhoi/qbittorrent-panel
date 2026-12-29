@@ -149,6 +149,11 @@ export class ServerSettingsPage {
 		return this.page.getByRole("navigation", { name: "Views" }).first().getByRole("link", { name: "Server settings" });
 	}
 
+	/** Another entry of the sidebar's Views navigation, e.g. "RSS". */
+	viewLink(name: string): Locator {
+		return this.page.getByRole("navigation", { name: "Views" }).first().getByRole("link", { name, exact: true });
+	}
+
 	/** The page heading "Server settings". */
 	get heading(): Locator {
 		return this.page.getByRole("heading", { level: 1, name: "Server settings" });
@@ -315,5 +320,20 @@ export class ServerSettingsPage {
 	/** The confirmation's list for one Server: its old → new changes, then its result after Apply. */
 	planFor(serverUrl: string): Locator {
 		return this.confirmation.getByRole("listitem").filter({ has: this.page.getByRole("heading", { name: serverUrl, exact: true }) });
+	}
+
+	/** The confirmation shown before leaving the page with Drafts. */
+	get leaveConfirmation(): Locator {
+		return this.page.getByRole("dialog", { name: "Leave without applying?" });
+	}
+
+	/** Its safe choice: keep the page and the Drafts. */
+	get stay(): Locator {
+		return this.leaveConfirmation.getByRole("button", { name: "Stay", exact: true });
+	}
+
+	/** Its other choice: lose the Drafts and go on. */
+	get leave(): Locator {
+		return this.leaveConfirmation.getByRole("button", { name: "Leave", exact: true });
 	}
 }

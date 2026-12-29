@@ -18,6 +18,7 @@ import { useEffect, useRef, useState } from "react";
 import ApplyServerSettingsModal from "../components/ApplyServerSettingsModal";
 import CopyServerValuesModal from "../components/CopyServerValuesModal";
 import InitialLoadStatus from "../components/InitialLoadStatus";
+import LeaveWithDraftsGuard from "../components/LeaveWithDraftsGuard";
 import { useServerSettings } from "../hooks/useServerSettings";
 import {
 	buildApplyPlan,
@@ -165,6 +166,7 @@ export default function ServerSettingsPage() {
 				</button>
 			</div>
 			{body}
+			<LeaveWithDraftsGuard changes={summary.changes} />
 			<ApplyServerSettingsModal
 				plan={plan}
 				onClose={() => setPlan(null)}
