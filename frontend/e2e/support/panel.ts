@@ -156,7 +156,7 @@ export class ServerSettingsPage {
 
 	/** Another entry of the sidebar's Views navigation, e.g. "RSS". */
 	viewLink(name: string): Locator {
-		return this.page.getByRole("navigation", { name: "Views" }).first().getByRole("link", { name, exact: true });
+		return viewLink(this.page, name);
 	}
 
 	/** The page heading "Server settings". */
