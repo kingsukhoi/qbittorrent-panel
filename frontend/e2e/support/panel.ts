@@ -1,5 +1,10 @@
 import { devices, expect, type Locator, type Page } from "@playwright/test";
 
+/** An entry of the sidebar's Views navigation: "Torrents", "RSS" or "Server settings". */
+export function viewLink(page: Page, name: string): Locator {
+	return page.getByRole("navigation", { name: "Views" }).first().getByRole("link", { name });
+}
+
 /** The panel's Torrents page and its sidebar filters. */
 export class TorrentsPage {
 	/** baseUrl: another panel, e.g. STUB_PANEL_URL; default the main panel. */
@@ -146,7 +151,7 @@ export class ServerSettingsPage {
 
 	/** The "Server settings" entry of the sidebar's Views navigation. */
 	get navLink(): Locator {
-		return this.page.getByRole("navigation", { name: "Views" }).first().getByRole("link", { name: "Server settings" });
+		return viewLink(this.page, "Server settings");
 	}
 
 	/** The page heading "Server settings". */
