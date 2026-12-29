@@ -53,6 +53,56 @@ export class TorrentsPage {
 	option(list: Locator, label: string): Locator {
 		return list.getByRole("option", { name: new RegExp(`^${escape(label)}\\b`) });
 	}
+
+	/**
+	 * The visible "Search torrents" box: the desktop sidebar's, or on a phone
+	 * the open filters drawer's (a closed drawer is hidden from role locators).
+	 */
+	get searchBox(): Locator {
+		return this.page.getByRole("searchbox", { name: "Search torrents" });
+	}
+
+	/** Every visible search box on the page, wherever it is. */
+	get anySearchBox(): Locator {
+		return this.page.getByRole("searchbox");
+	}
+
+	/** The visible "Search torrents" label text above the search box. */
+	get searchLabel(): Locator {
+		return this.page.locator("label").filter({ hasText: /^Search torrents$/ }).locator("visible=true");
+	}
+
+	/** The "Clear filters" button of the visible sidebar or drawer. */
+	get clearFilters(): Locator {
+		return this.page.getByRole("button", { name: "Clear filters" });
+	}
+
+	/** The "Show categories" button of the visible Categories filter. */
+	get categoriesButton(): Locator {
+		return this.page.getByRole("button", { name: "Show categories" });
+	}
+
+	/**
+	 * Types a search and waits until the panel took it: the address carries
+	 * q=<text> once the 250 ms pause after typing is over.
+	 */
+	async search(text: string): Promise<void> {
+		await this.searchBox.fill(text);
+		// Compare the decoded value: the address writes a space as "+".
+		await expect
+			.poll(() => new URL(this.page.url()).searchParams.get("q"), { message: `search "${text}" in the address` })
+			.toBe(text);
+	}
+
+	/** The toolbar's phone-only Menu (hamburger) button: opens the drawer with the views and filters. */
+	get filtersButton(): Locator {
+		return this.page.getByRole("button", { name: "Menu", exact: true });
+	}
+
+	/** The accent dot on the Menu button; count 1 while a search or filter is active. */
+	get filtersActiveDot(): Locator {
+		return this.filtersButton.locator('span[aria-hidden="true"]');
+	}
 }
 
 function escape(text: string): string {
@@ -90,9 +140,9 @@ export class PhoneSheets {
 		return this.details.getByRole("tablist", { name: "Torrent details" });
 	}
 
-	/** The Filters drawer (a dialog). Hidden while closed. */
+	/** The Menu drawer (a dialog): Views links and the torrent filters. Hidden while closed. */
 	get filters(): Locator {
-		return this.page.getByRole("dialog", { name: "Filters" });
+		return this.page.getByRole("dialog", { name: "Menu" });
 	}
 
 	/**
@@ -121,10 +171,19 @@ export class PhoneSheets {
 }
 
 /** True once the drawer's scroller rests at its open snap stop. */
+/**
+ * True when the sheet is at its open stop and stays there for 200 ms. One
+ * reading is not enough: the left drawer's scroller starts at the open stop,
+ * then jumps to the closed stop and slides in, so an early reading sees
+ * "open" before the slide has even begun.
+ */
 function settled(dialog: Locator, side: "left" | "bottom"): Promise<boolean> {
-	return dialog.locator(".drawer-scroller").evaluate((s, side) => {
-		const open = side === "left" ? s.scrollLeft : s.scrollHeight - s.clientHeight - s.scrollTop;
-		return Math.abs(open) < 1;
+	return dialog.locator(".drawer-scroller").evaluate(async (s, side) => {
+		const atOpen = () =>
+			Math.abs(side === "left" ? s.scrollLeft : s.scrollHeight - s.clientHeight - s.scrollTop) < 1;
+		if (!atOpen()) return false;
+		await new Promise((r) => setTimeout(r, 200));
+		return atOpen();
 	}, side);
 }
 

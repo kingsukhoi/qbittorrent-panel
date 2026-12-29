@@ -29,7 +29,7 @@ Switch the stub with `setStubMode(request, mode)`: `"proxy"` (working), `"refuse
 Call the helpers with Playwright's `request` fixture, before opening the page.
 
 - `removeAllTorrents(request, server)` at the start of each test, for both working Servers. It does not remove categories, so give categories `uniqueName()` names.
-- `addStoppedTorrent(request, server, name, { category?, tracker? })`: a stopped one-file torrent with metadata. `tracker` sets its announce URL. Nothing downloads.
+- `addStoppedTorrent(request, server, name, { category?, tracker? })`: a stopped one-file torrent with metadata. `tracker` sets its announce URL. Nothing downloads. It resolves with the torrent's info hash (40 lowercase hex characters).
 - `makeTorrentFile(name, tracker?)`: the bytes of such a .torrent, e.g. to upload through the panel (write it to `test.info().outputPath(...)` first).
 - `addStoppedMagnet(request, server, name)`: a stopped torrent added by magnet link with a random hash and no trackers. Its metadata never arrives, so it has no file list.
 - `createCategory(request, server, category)`: create a category before adding torrents to it.
@@ -65,7 +65,7 @@ From `frontend/`, with the stack up: `pnpm exec playwright test e2e/specs/review
 ## Phone layout (native dialog sheets)
 
 - `test.use(PHONE)` from `support/panel.ts` puts the test on a Pixel 7 screen with touch. Tap with `locator.tap()`.
-- `new PhoneSheets(page)`: `row(name)` is a torrent's row in the phone list, `details` the Torrent details sheet, `detailsTabs` its tab list, `filters` the Filters drawer.
+- `new PhoneSheets(page)`: `row(name)` is a torrent's row in the phone list, `details` the Torrent details sheet, `detailsTabs` its tab list, `filters` the Menu drawer (dialog "Menu": the Views links, then the torrent filters).
 - A sheet counts as open when `detailsTabs` is in the viewport (`toBeInViewport()`): the dialog can be open while its sheet is still off screen. It counts as closed when the dialog is hidden (`toBeHidden()`).
 - While a sheet's dialog is open the rest of the page is inert: a tap on the list waits forever, so assert the sheet closed first.
 - Before tapping inside a drawer or sheet, wait until it has finished sliding in: `sheets.expectDetailsOpen()` / `sheets.expectFiltersOpen()`. A tap during the slide can land on the dim area and close it (the slide is slower in Firefox).
@@ -111,3 +111,29 @@ The toolbar (buttons titled "Add torrent", "Resume", "Pause" and the delete butt
 ### Absence checks here
 
 The page fetches once on open. After `open()` (which waited for the response) and a positive check on a visible row or summary, absence assertions (`toHaveCount(0)`) are safe.
+
+## Torrent search (filter sidebar)
+
+Source: `frontend/src/components/TorrentSearchField.tsx` (the box), `frontend/src/components/Sidebar.tsx` (where it sits, Clear filters, counts), `frontend/src/components/Toolbar.tsx` (the phone Menu button and its dot), `frontend/src/AppLayout.tsx`.
+
+### Where new tests go
+
+New tests of this feature go in `frontend/e2e/specs/review/`, one file per case, named in camelCase after what the case checks, e.g. `sidebarSearchNarrowsList.spec.ts`. Each test carries its Case Tag `@qure-case:<manualTestId>`.
+
+### The page
+
+- Desktop: the sidebar's `search` region "Torrent filters" starts with a header: the heading "Filters" (`h2`) and, at its right end, a button with the visible text "Clear" and the accessible name "Clear filters". Below it: the search box, then the Categories filter. On a phone the Menu drawer shows the same: its top bar holds only the "Close menu" × button, then the Views links, then the "Filters" heading with Clear, then the search box. The toolbar has no search box on any screen size.
+- `torrents.searchBox`: the visible searchbox "Search torrents" (desktop sidebar, or the open phone drawer's). `torrents.anySearchBox`: every visible searchbox on the page; count 1 on desktop, 0 on a phone while the drawer is closed.
+- `torrents.searchLabel`: the visible `<label>` text "Search torrents".
+- `await torrents.search(text)`: fills the box and waits until the address carries `q=<text>` (compared decoded). The panel takes the text 250 ms after the last keystroke; the list and the counts change only then. After it, absence assertions on the list are safe.
+- `torrents.clearFilters`: the Clear button (name "Clear filters"). It is always shown (desktop; on a phone while the drawer is open). With no search and no filter it is grayed out: `aria-disabled="true"` (`toHaveAttribute("aria-disabled", "true")`), still focusable, and a click does nothing. With a search or any filter it has `aria-disabled="false"`. Clicking it then removes `q`, `category`, `server`, `tracker` and `trackerStatus` from the address, empties the search box (also text typed less than 250 ms ago) and on a phone closes the drawer.
+- Playwright counts an `aria-disabled="true"` button as not enabled and waits on `click()`. To check that clicking the grayed-out button does nothing, use `click({ force: true })`.
+- `torrents.categoriesButton`: the "Show categories" button of the visible Categories filter (`torrents.openFilter("Categories")` opens it and returns the list).
+- The search matches a torrent's name, category, hash, Server URL and save path, ignoring letter case.
+
+### Phone
+
+- `torrents.filtersButton`: the toolbar's hamburger button named "Menu" (phone only; hidden on desktop). It opens the Menu drawer.
+- `torrents.filtersActiveDot`: its accent dot, count 1 while a search or filter is active, else 0. While active the button's accessible description is "Search or filters active" (`toHaveAccessibleDescription`); otherwise it has none.
+- Typing in the drawer's search box does not close the drawer. Choosing a filter option or clicking Clear filters does close it: wait for `sheets.filters` to be hidden before tapping the page.
+- Close the drawer with its "Close menu" button (`sheets.filters.getByRole("button", { name: "Close menu" })`).

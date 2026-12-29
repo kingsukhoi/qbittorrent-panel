@@ -66,22 +66,22 @@
     "semantic_hash": "50c537e0857a82db5e71a7759b430dd6"
   },
   "frontend/src/components/Sidebar.tsx": {
-    "mtime": 1798242145.0959165,
-    "seen": 1798242146.462969,
-    "ast_hash": "da4bd2f978a854cd0935f21388e08f04",
+    "mtime": 1798569126.2014632,
+    "seen": 1798569736.5285969,
+    "ast_hash": "2994772827d23bbdd4ba368a4f93d772",
     "semantic_hash": ""
   },
   "frontend/src/components/Toolbar.tsx": {
-    "mtime": 1798242445.0282583,
-    "seen": 1798242465.775764,
-    "ast_hash": "426dd768580ab4c7b5cea3da4d75c7be",
+    "mtime": 1798569116.5729408,
+    "seen": 1798569736.5285969,
+    "ast_hash": "f08d8e96b09f1d76996b08ed08c87331",
     "semantic_hash": ""
   },
   "frontend/src/components/TorrentTable.tsx": {
-    "mtime": 1797182998.8433795,
-    "seen": 1797183000.07808,
-    "ast_hash": "cb77bbf8b08394494b02131f04982f91",
-    "semantic_hash": "cb77bbf8b08394494b02131f04982f91"
+    "mtime": 1798564998.3815143,
+    "seen": 1798565787.838469,
+    "ast_hash": "767a8a9d1dd2bc4af14ea2aeeb62cb10",
+    "semantic_hash": ""
   },
   "frontend/src/components/UploadTorrentModal.tsx": {
     "mtime": 1798561600.8489826,
@@ -498,9 +498,9 @@
     "semantic_hash": "7ee15a51ec8c46063f96c0b9eb27c00f"
   },
   "frontend/src/AppLayout.tsx": {
-    "mtime": 1798242145.0957615,
-    "seen": 1798242146.462962,
-    "ast_hash": "ba462f4d05041eef2133ab1947715cee",
+    "mtime": 1798564163.634275,
+    "seen": 1798564553.565526,
+    "ast_hash": "94514b7bc517257f51a52a0f78ad179d",
     "semantic_hash": ""
   },
   "frontend/src/hooks/useIsMobile.ts": {
@@ -684,15 +684,15 @@
     "semantic_hash": "f85b035b52e86a061d6e91bb7a5a8653"
   },
   "frontend/e2e/support/panel.ts": {
-    "mtime": 1798561737.6755226,
-    "seen": 1798561739.3470159,
-    "ast_hash": "4bb799f19a8b7d5647b4a81c4a6e5f95",
+    "mtime": 1798569140.367948,
+    "seen": 1798569736.5285819,
+    "ast_hash": "c470416e5ef0aa82e329adaa550ec27a",
     "semantic_hash": ""
   },
   "frontend/e2e/support/servers.ts": {
-    "mtime": 1798243129.7061646,
-    "seen": 1798243256.402661,
-    "ast_hash": "213817e30eb36599607a187929a7fbfe",
+    "mtime": 1798563494.694703,
+    "seen": 1798564553.565522,
+    "ast_hash": "a30c16c463edd9c4403456f229392e9b",
     "semantic_hash": ""
   },
   "frontend/e2e/support/stack-lock.ts": {
@@ -714,9 +714,9 @@
     "semantic_hash": "164842c44ea57deb4973a35fdce33e5a"
   },
   "frontend/e2e/support/REVIEW-GUIDE.md": {
-    "mtime": 1798242145.0953717,
-    "seen": 1798242146.4630132,
-    "ast_hash": "4ef49d006f32605f883d668207e03ae8",
+    "mtime": 1798569140.3681014,
+    "seen": 1798569736.5286589,
+    "ast_hash": "0bd96730e881dc772349e1de59f52f65",
     "semantic_hash": ""
   },
   "qa/manual/unavailable-servers/c1-torrents-of-working-servers-visible.manual.md": {
@@ -882,10 +882,10 @@
     "semantic_hash": "16ce3f01761b3ccaa88576779a40bf3e"
   },
   "frontend/e2e/specs/review/M4.spec.ts": {
-    "mtime": 1797232144.9775512,
-    "seen": 1797232145.696776,
-    "ast_hash": "e04131193a97afde11417c26e28a2810",
-    "semantic_hash": "e04131193a97afde11417c26e28a2810"
+    "mtime": 1798569181.0996833,
+    "seen": 1798569736.528558,
+    "ast_hash": "0e30e3c5493f27efff0b52524b7a34cb",
+    "semantic_hash": ""
   },
   "frontend/e2e/specs/review/M5.spec.ts": {
     "mtime": 1797232144.9776847,
@@ -918,10 +918,10 @@
     "semantic_hash": "9e98b5d607481482578cc95cc573f0a7"
   },
   "qa/manual/native-dialogs/m4-phone-filters-drawer-closes.manual.md": {
-    "mtime": 1797232144.987102,
-    "seen": 1797232145.696844,
-    "ast_hash": "7eb093fd3fab071dd63ae5e6f75e1c58",
-    "semantic_hash": "7eb093fd3fab071dd63ae5e6f75e1c58"
+    "mtime": 1798569163.8803253,
+    "seen": 1798569736.5286741,
+    "ast_hash": "a13363408150729a37512e854efe8b8d",
+    "semantic_hash": ""
   },
   "qa/manual/native-dialogs/m5-delete-dialog-removes-torrent.manual.md": {
     "mtime": 1797232144.987329,
@@ -936,9 +936,9 @@
     "semantic_hash": "eeb9209a07ae92fbf40ea34350f84205"
   },
   "frontend/e2e/specs/review/M7.spec.ts": {
-    "mtime": 1797232144.9779432,
-    "seen": 1797232145.696778,
-    "ast_hash": "2cbe64f62e819fd2b26c93dcbf2d8cb2",
+    "mtime": 1798569140.3662028,
+    "seen": 1798569736.5285592,
+    "ast_hash": "899923b71b087f4d8ec2c533f21efd0a",
     "semantic_hash": ""
   },
   "frontend/e2e/panel.stubonly.yaml": {
@@ -1266,9 +1266,9 @@
     "semantic_hash": ""
   },
   "frontend/e2e/specs/leaveWithDrafts.spec.ts": {
-    "mtime": 1798561125.949054,
-    "seen": 1798561127.437969,
-    "ast_hash": "9f3ec7cfabcb3cf143241637ac2574bd",
+    "mtime": 1798569140.3656104,
+    "seen": 1798569736.528547,
+    "ast_hash": "1d7c526cf1fece06df2440ec652f3ab5",
     "semantic_hash": ""
   },
   "frontend/src/components/LeaveWithDraftsGuard.tsx": {
@@ -1305,6 +1305,462 @@
     "mtime": 1798561737.6752937,
     "seen": 1798561739.347011,
     "ast_hash": "ea6b8c541345014cb167a855a800b0ef",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/TorrentSearchField.tsx": {
+    "mtime": 1798563028.1800067,
+    "seen": 1798563061.5908742,
+    "ast_hash": "1bfeb1ef555b7d319245a43a809599f6",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/backRestoresEarlierSearch.spec.ts": {
+    "mtime": 1798563607.153588,
+    "seen": 1798564553.5655098,
+    "ast_hash": "4549e56a286a28a5f00bc919bca109da",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/clearFiltersClearsSearch.spec.ts": {
+    "mtime": 1798565421.2880998,
+    "seen": 1798565787.8384361,
+    "ast_hash": "b77b9352540848aa8a91b344c5a75599",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/emptyingSearchRestoresList.spec.ts": {
+    "mtime": 1798565376.2729557,
+    "seen": 1798565787.8384378,
+    "ast_hash": "c26a5d74da390adc7af6e5ffc303240a",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/filterCountsFollowSearch.spec.ts": {
+    "mtime": 1798563733.1112573,
+    "seen": 1798564553.565512,
+    "ast_hash": "62374cbb4cd5130f151fa99131474ad7",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/noSearchOnOtherViews.spec.ts": {
+    "mtime": 1798563709.7384336,
+    "seen": 1798564553.565512,
+    "ast_hash": "c8164ab84fee1b44841ff8d9df047668",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/phoneFiltersButtonMarked.spec.ts": {
+    "mtime": 1798569335.0538938,
+    "seen": 1798569736.5285718,
+    "ast_hash": "cdb38d5337402e20ba2b80fabc37ffd7",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/phoneSearchKeepsDrawerOpen.spec.ts": {
+    "mtime": 1798569216.2080348,
+    "seen": 1798569736.5285718,
+    "ast_hash": "0a0d336a1b8764e63a6dacbcc074cec6",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/searchBoxAboveCategories.spec.ts": {
+    "mtime": 1798565391.4622254,
+    "seen": 1798565787.838441,
+    "ast_hash": "fb84eb67dba8ff3753624d209e314fcc",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/searchByPartOfHash.spec.ts": {
+    "mtime": 1798563577.7531364,
+    "seen": 1798564553.565514,
+    "ast_hash": "10f78452de125342f8315df61f611e48",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/searchKeptAfterVisitingRss.spec.ts": {
+    "mtime": 1798563592.7759593,
+    "seen": 1798564553.565515,
+    "ast_hash": "74656ff9c93e6971316091639f3440c2",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/searchWithNoMatch.spec.ts": {
+    "mtime": 1798565314.8511178,
+    "seen": 1798565787.838443,
+    "ast_hash": "dcad8e1c67a1d606e659557535b1a35a",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/sidebarSearchNarrowsList.spec.ts": {
+    "mtime": 1798563569.3897,
+    "seen": 1798564553.565515,
+    "ast_hash": "3970aa1118c22bbe9b301e72c4de776a",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/spacesOnlySearchIsNoSearch.spec.ts": {
+    "mtime": 1798569213.0880373,
+    "seen": 1798569736.528576,
+    "ast_hash": "119939c38dc11e0aeac9aef540e91dbc",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C1-red/.last-run.json": {
+    "mtime": 1798563569.3665311,
+    "seen": 1798564553.565556,
+    "ast_hash": "e80a050d9f918575539887b58eca7ea9",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C1/.last-run.json": {
+    "mtime": 1798563630.0766997,
+    "seen": 1798564553.565556,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C10-red/.last-run.json": {
+    "mtime": 1798563574.9645317,
+    "seen": 1798564553.565557,
+    "ast_hash": "7d7f67216866bb0428ece54376ae54be",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C10/.last-run.json": {
+    "mtime": 1798563650.4056764,
+    "seen": 1798564553.565557,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C11-red/.last-run.json": {
+    "mtime": 1798565312.8540838,
+    "seen": 1798565787.838491,
+    "ast_hash": "40559382dc28192af0af8ba98f7c9f32",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C11/.last-run.json": {
+    "mtime": 1798565333.9400935,
+    "seen": 1798565787.838492,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C12-red/.last-run.json": {
+    "mtime": 1798563605.0275939,
+    "seen": 1798564553.5655591,
+    "ast_hash": "c0737b326b4f59d292281db5c761d070",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C12/.last-run.json": {
+    "mtime": 1798563732.3191042,
+    "seen": 1798564553.5655591,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C13/.last-run.json": {
+    "mtime": 1798563651.0573127,
+    "seen": 1798564553.56556,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C14/.last-run.json": {
+    "mtime": 1798569216.8735833,
+    "seen": 1798569736.528621,
+    "ast_hash": "f793527577f47ecd10e1cdf089c48264",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C2-red/.last-run.json": {
+    "mtime": 1798565388.9471478,
+    "seen": 1798565787.838497,
+    "ast_hash": "ffc5555ca655b3ce89895b627c5891bb",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C2/.last-run.json": {
+    "mtime": 1798565406.6617525,
+    "seen": 1798565787.838497,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C3-red/.last-run.json": {
+    "mtime": 1798565418.211822,
+    "seen": 1798565787.838498,
+    "ast_hash": "e83fe6698cf896e78e39d75085571e36",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C3/.last-run.json": {
+    "mtime": 1798565425.2162182,
+    "seen": 1798565787.838498,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C4-red/.last-run.json": {
+    "mtime": 1798563613.5936038,
+    "seen": 1798564553.565562,
+    "ast_hash": "90685050cf5a010349d81d3d96af41d6",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C4/.last-run.json": {
+    "mtime": 1798569221.3414845,
+    "seen": 1798569736.528625,
+    "ast_hash": "c73077fd308045402322e2659b043e55",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C5-red/.last-run.json": {
+    "mtime": 1798569332.8086753,
+    "seen": 1798569736.528626,
+    "ast_hash": "170ec6685d67984295f6357d72945b06",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C5/.last-run.json": {
+    "mtime": 1798569347.867238,
+    "seen": 1798569736.528627,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C6-red/.last-run.json": {
+    "mtime": 1798563707.1900542,
+    "seen": 1798564553.565564,
+    "ast_hash": "771489964f6fecd353bf9eb8fc959c13",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C6/.last-run.json": {
+    "mtime": 1798563736.8612244,
+    "seen": 1798564553.565564,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C7-red/.last-run.json": {
+    "mtime": 1798563731.646941,
+    "seen": 1798564553.5655649,
+    "ast_hash": "75a1c27020acc07b1fce28251a2637ab",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C7/.last-run.json": {
+    "mtime": 1798563739.8303366,
+    "seen": 1798564553.5655649,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C9-red/.last-run.json": {
+    "mtime": 1798563599.2539363,
+    "seen": 1798564553.565566,
+    "ast_hash": "86ce820180bcf4b5dacd597464627038",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C9/.last-run.json": {
+    "mtime": 1798565406.3164754,
+    "seen": 1798565787.8385038,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C1-red/review-sidebarSearchNarrow-7d984--list-and-survives-a-reload-chromium/error-context.md": {
+    "mtime": 1798563569.2553723,
+    "seen": 1798564553.5655968,
+    "ast_hash": "6541872e9d6b47467c5e3e457cdb1023",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C10-red/review-searchByPartOfHash--708af-t-s-hash-finds-that-torrent-chromium/error-context.md": {
+    "mtime": 1798563574.876516,
+    "seen": 1798564553.5655968,
+    "ast_hash": "813100f32bd638ba29adf807f3e2ec02",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C11-red/review-searchWithNoMatch-A-37ea6--list-and-the-filter-counts-chromium/error-context.md": {
+    "mtime": 1798565312.746976,
+    "seen": 1798565787.83854,
+    "ast_hash": "9322d19d0bba9e9952914f58b75611f5",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C12-red/review-backRestoresEarlier-9d145-restores-the-earlier-search-chromium/error-context.md": {
+    "mtime": 1798563604.9475923,
+    "seen": 1798564553.565598,
+    "ast_hash": "d67261a2238029795bd3cd8e126611e2",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C2-red/review-searchBoxAboveCateg-cb6b2-nd-is-gone-from-the-toolbar-chromium/error-context.md": {
+    "mtime": 1798565388.8622863,
+    "seen": 1798565787.8385432,
+    "ast_hash": "c2b950c5c2ce62bbd4ffd90b01b08c00",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C3-red/review-clearFiltersClearsS-bab4f--the-search-and-the-filters-chromium/error-context.md": {
+    "mtime": 1798565418.1009543,
+    "seen": 1798565787.838544,
+    "ast_hash": "1310d9959a6b0f60721074d9f86082c0",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C4-red/review-phoneSearchKeepsDra-4f587-t-open-and-narrows-the-list-chromium/error-context.md": {
+    "mtime": 1798563613.490398,
+    "seen": 1798564553.565601,
+    "ast_hash": "a7bc09201e9f28a45b6f2e117a4455ee",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C5-red/review-phoneFiltersButtonM-4fe40--search-or-filter-is-active-chromium/error-context.md": {
+    "mtime": 1798569332.6803648,
+    "seen": 1798569736.5286698,
+    "ast_hash": "252dd074eb649f22e9494195b8c3cb44",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C6-red/review-noSearchOnOtherView-5b435-S-and-Server-settings-views-chromium/error-context.md": {
+    "mtime": 1798563707.1193511,
+    "seen": 1798564553.565602,
+    "ast_hash": "596feb74b1631ca239593eecd9605c1e",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C7-red/review-filterCountsFollowS-bf330-unts-follow-the-search-text-chromium/error-context.md": {
+    "mtime": 1798563731.5506577,
+    "seen": 1798564553.565602,
+    "ast_hash": "2c209c900f3d24d08d5a18384f36a503",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C9-red/review-emptyingSearchResto-7180c-ist-and-hides-Clear-filters-chromium/error-context.md": {
+    "mtime": 1798563599.1828754,
+    "seen": 1798564553.565603,
+    "ast_hash": "cdf1570ddc0670bb4575b0ed7a9967e4",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts1-sidebar-search-narrows-list.manual.md": {
+    "mtime": 1798563428.053773,
+    "seen": 1798564553.5656152,
+    "ast_hash": "2bbe555b43249a6bedf95ef6e8553782",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts10-search-with-no-match.manual.md": {
+    "mtime": 1798565224.2172306,
+    "seen": 1798565787.838562,
+    "ast_hash": "0a45a69400dd8220c66e308487dab46b",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts11-back-restores-earlier-search.manual.md": {
+    "mtime": 1798563428.240179,
+    "seen": 1798564553.5656161,
+    "ast_hash": "9261f76fd697a06bb4b452dfed3e2e8f",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts12-search-kept-after-visiting-rss.manual.md": {
+    "mtime": 1798563428.259061,
+    "seen": 1798564553.5656168,
+    "ast_hash": "e8f121fbf1a0cc55bb0e5ff979ea8e8f",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts13-spaces-only-search-is-no-search.manual.md": {
+    "mtime": 1798569163.9191163,
+    "seen": 1798569736.528686,
+    "ast_hash": "3b0646ea1a4342992b20d9a296d59e84",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts2-search-box-above-categories.manual.md": {
+    "mtime": 1798565224.0644388,
+    "seen": 1798565787.8385658,
+    "ast_hash": "dbeebad1cadcf31a014de9c08330311e",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts3-clear-filters-clears-search.manual.md": {
+    "mtime": 1798565239.9398255,
+    "seen": 1798565787.8385658,
+    "ast_hash": "8d93ba7132a739d5534efcf574b2365f",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts4-phone-search-keeps-drawer-open.manual.md": {
+    "mtime": 1798569163.9997098,
+    "seen": 1798569736.528689,
+    "ast_hash": "38bd6b3b899beffea7a363d25f95ff85",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts5-phone-filters-button-marked.manual.md": {
+    "mtime": 1798569181.0995398,
+    "seen": 1798569736.5286899,
+    "ast_hash": "cf836b46eb4db0ed6e31de93865277f4",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts6-no-search-on-other-views.manual.md": {
+    "mtime": 1798563222.166108,
+    "seen": 1798564553.565619,
+    "ast_hash": "7d2d5010037b2783bc4d6c44a6d608e9",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts7-filter-counts-follow-search.manual.md": {
+    "mtime": 1798563428.171078,
+    "seen": 1798564553.56562,
+    "ast_hash": "25e1447e095bdfb075359eca5186128b",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts8-emptying-search-restores-list.manual.md": {
+    "mtime": 1798565224.17976,
+    "seen": 1798565787.8385699,
+    "ast_hash": "b59a823d472e5dd06d6c0c50577626a3",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts9-search-by-part-of-hash.manual.md": {
+    "mtime": 1798563428.2040308,
+    "seen": 1798564553.565621,
+    "ast_hash": "b24a389e64dcb963053e197fe79e42f1",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/clearFiltersRightAfterTyping.spec.ts": {
+    "mtime": 1798565344.1081092,
+    "seen": 1798565787.838437,
+    "ast_hash": "79988469e488a12ce8e9f083a35140b2",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/specs/review/searchIgnoresOuterSpaces.spec.ts": {
+    "mtime": 1798564949.5225072,
+    "seen": 1798565787.838442,
+    "ast_hash": "d35dd3b42c760d0f4503bdae07de0fca",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C14-red/.last-run.json": {
+    "mtime": 1798565403.3195252,
+    "seen": 1798565787.838494,
+    "ast_hash": "4aff21c182947daeea1914b4e9b50fa8",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C15/.last-run.json": {
+    "mtime": 1798565367.30716,
+    "seen": 1798565787.838495,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C16/.last-run.json": {
+    "mtime": 1798564983.4185088,
+    "seen": 1798565787.838496,
+    "ast_hash": "de32a70226bf2fba812815bdb181f86a",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C14-red/review-spacesOnlySearchIsN-9c8f0--spaces-counts-as-no-search-chromium/error-context.md": {
+    "mtime": 1798565403.1959343,
+    "seen": 1798565787.838541,
+    "ast_hash": "f8b03aebcf943fe45e84f5f661557194",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C16/review-searchIgnoresOuterS-01355-ord-still-finds-the-torrent-chromium/error-context.md": {
+    "mtime": 1798564983.3309839,
+    "seen": 1798565787.838542,
+    "ast_hash": "cdfb1a47bcb1bb870c3fe0e2bc2aa160",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C16/review-searchIgnoresOuterS-01355-ord-still-finds-the-torrent-firefox/error-context.md": {
+    "mtime": 1798564966.9500291,
+    "seen": 1798565787.8385432,
+    "ast_hash": "0329cead9dc546facf8077856d2ef0f3",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts14-clear-filters-right-after-typing.manual.md": {
+    "mtime": 1798565224.291921,
+    "seen": 1798565787.838565,
+    "ast_hash": "550373e803f5c59bffd1f10fac6c8b29",
+    "semantic_hash": ""
+  },
+  "qa/manual/torrent-search/ts15-search-ignores-outer-spaces.manual.md": {
+    "mtime": 1798564833.5070202,
+    "seen": 1798565787.838565,
+    "ast_hash": "7178d05204df9d363bea9dad97a54e8d",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C14/review-spacesOnlySearchIsN-9c8f0--spaces-counts-as-no-search-chromium/error-context.md": {
+    "mtime": 1798569216.8417914,
+    "seen": 1798569736.528664,
+    "ast_hash": "c24631c67a7e9eeece2047256caf6b05",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C14/review-spacesOnlySearchIsN-9c8f0--spaces-counts-as-no-search-firefox/error-context.md": {
+    "mtime": 1798569216.6300552,
+    "seen": 1798569736.528665,
+    "ast_hash": "c24631c67a7e9eeece2047256caf6b05",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C4/review-phoneSearchKeepsDra-4f587-t-open-and-narrows-the-list-chromium/error-context.md": {
+    "mtime": 1798569221.3153315,
+    "seen": 1798569736.5286689,
+    "ast_hash": "16cd1158d40cf6261c5569f95885b552",
+    "semantic_hash": ""
+  },
+  "frontend/test-results/C4/review-phoneSearchKeepsDra-4f587-t-open-and-narrows-the-list-firefox/error-context.md": {
+    "mtime": 1798569221.106429,
+    "seen": 1798569736.5286689,
+    "ast_hash": "16cd1158d40cf6261c5569f95885b552",
     "semantic_hash": ""
   },
   "frontend/pnpm-lock.yaml": {

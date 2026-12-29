@@ -86,9 +86,16 @@ export default function AppLayout() {
 		<LayoutContext.Provider value={layoutContext}>
 			<div className="h-screen flex flex-col">
 				<Toolbar
-					showSearch={isTorrents}
-					searchQuery={torrentsSearch.q ?? ""}
-					onSearchChange={(value) => updateTorrentsSearch({ q: value }, true)}
+					hasActiveFilters={
+						isTorrents &&
+						!!(
+							torrentsSearch.q?.trim() ||
+							torrentsSearch.category ||
+							torrentsSearch.server ||
+							torrentsSearch.tracker ||
+							torrentsSearch.trackerStatus
+						)
+					}
 					onResetSort={() => setSortResetKey((k) => k + 1)}
 					selectedTorrents={selectedTorrents}
 					onOpenSidebar={() => setIsSidebarDrawerOpen(true)}
@@ -100,6 +107,7 @@ export default function AppLayout() {
 						torrentsSearch={torrentsSearch}
 						width={sidebarWidth}
 						searchQuery={torrentsSearch.q ?? ""}
+						onSearchChange={(value) => updateTorrentsSearch({ q: value }, true)}
 						isDrawerOpen={isSidebarDrawerOpen}
 						onCloseDrawer={() => setIsSidebarDrawerOpen(false)}
 						view={

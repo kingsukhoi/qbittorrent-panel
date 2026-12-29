@@ -103,14 +103,15 @@ export function makeTorrentFile(
 
 /**
  * Adds a stopped one-file torrent, so it shows in the panel without
- * downloading anything. Resolves once qBittorrent lists it.
+ * downloading anything. Resolves once qBittorrent lists it, with its
+ * info hash (40 lowercase hex characters).
  */
 export async function addStoppedTorrent(
 	request: APIRequestContext,
 	server: TestServer,
 	name: string,
 	options: { category?: string; tracker?: string } = {},
-): Promise<void> {
+): Promise<string> {
 	const { bytes, hash } = makeTorrentFile(name, options.tracker);
 	const added = await request.post(`${server.url}/api/v2/torrents/add`, {
 		headers: auth(server),
@@ -128,6 +129,7 @@ export async function addStoppedTorrent(
 		throw new Error(`Adding "${name}" to ${server.url} failed: ${added.status()}`);
 	}
 	await waitUntilListed(request, server, hash, name);
+	return hash;
 }
 
 /**

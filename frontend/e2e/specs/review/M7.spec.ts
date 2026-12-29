@@ -14,7 +14,7 @@ test("M7 On a phone the Views links close the filters drawer", async ({ page }) 
 	}, page);
 
 	await action("2. Tap Filters.", async () => {
-		await page.getByRole("button", { name: "Filters" }).tap();
+		await page.getByRole("button", { name: "Menu", exact: true }).tap();
 	}, page);
 
 	await verify("3. The filters drawer slides in.", async () => {
@@ -31,7 +31,7 @@ test("M7 On a phone the Views links close the filters drawer", async ({ page }) 
 	}, page);
 
 	await action("6. Tap Filters again.", async () => {
-		await page.getByRole("button", { name: "Filters", exact: true }).tap();
+		await page.getByRole("button", { name: "Menu", exact: true }).tap();
 	}, page);
 
 	await verify("7. The filters drawer slides in.", async () => {

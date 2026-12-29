@@ -24,11 +24,11 @@ test("M4 On a phone choosing a category closes the filters drawer and filters th
 		await expect(sheets.row(uncategorized)).toBeVisible();
 	}, page);
 
-	await action("2. Tap Filters.", async () => {
-		await page.getByRole("button", { name: "Filters" }).tap();
+	await action("2. Tap the menu button.", async () => {
+		await page.getByRole("button", { name: "Menu", exact: true }).tap();
 	}, page);
 
-	await verify("3. The filters drawer slides in.", async () => {
+	await verify("3. The menu drawer slides in.", async () => {
 		await sheets.expectFiltersOpen();
 	}, page);
 
@@ -39,7 +39,7 @@ test("M4 On a phone choosing a category closes the filters drawer and filters th
 		await torrents.option(list, category).tap();
 	}, page);
 
-	await verify("5. The filters drawer is gone within two seconds.", async () => {
+	await verify("5. The menu drawer is gone within two seconds.", async () => {
 		await expect(sheets.filters).toBeHidden({ timeout: 2000 });
 	}, page);
 

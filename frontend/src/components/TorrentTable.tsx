@@ -344,7 +344,7 @@ export default function TorrentTable({
 			return allTorrents;
 		}
 
-		const query = searchQuery.toLowerCase();
+		const query = searchQuery.trim().toLowerCase();
 		return allTorrents.filter(
 			(torrent) =>
 				torrent.Name.toLowerCase().includes(query) ||

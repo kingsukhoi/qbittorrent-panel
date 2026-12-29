@@ -16,6 +16,7 @@ import { useCategories } from "../hooks/useCategories";
 import CreateCategoryModal from "./CreateCategoryModal";
 import Drawer from "./Drawer";
 import FilterCombobox, { type FilterOption } from "./FilterCombobox";
+import TorrentSearchField from "./TorrentSearchField";
 import type { TorrentsSearch } from "../routes";
 
 export interface TorrentFilters {
@@ -43,6 +44,7 @@ export default function Sidebar({
 	torrentsSearch,
 	width,
 	searchQuery,
+	onSearchChange,
 	isDrawerOpen,
 	onCloseDrawer,
 	view,
@@ -52,6 +54,7 @@ export default function Sidebar({
 	torrentsSearch: TorrentsSearch;
 	width: number;
 	searchQuery: string;
+	onSearchChange: (query: string) => void;
 	isDrawerOpen?: boolean;
 	onCloseDrawer?: () => void;
 	view: "torrents" | "rss" | "server-settings";
@@ -72,7 +75,7 @@ export default function Sidebar({
 
 	const filteredTorrents = useMemo(() => {
 		if (!searchQuery.trim()) return allTorrents;
-		const query = searchQuery.toLowerCase();
+		const query = searchQuery.trim().toLowerCase();
 		return allTorrents.filter(
 			(t) =>
 				t.Name.toLowerCase().includes(query) ||
@@ -184,19 +187,44 @@ export default function Sidebar({
 	);
 
 	const hasActiveFilters =
+		searchQuery.trim() !== "" ||
 		selectedCategory !== null ||
 		selectedServer !== null ||
 		selectedTracker !== null ||
 		selectedTrackerStatus !== null;
 
+	// Bumped by Clear filters: remounts the search fields, which drops text
+	// typed in the last 250 ms that has not reached the URL yet.
+	const [searchResetKey, setSearchResetKey] = useState(0);
+
 	const clearFilters = () => {
+		setSearchResetKey((k) => k + 1);
 		onFiltersChange({
+			q: undefined,
 			category: undefined,
 			server: undefined,
 			tracker: undefined,
 			trackerStatus: undefined,
 		});
 	};
+
+	// aria-disabled rather than disabled: the button stays focusable, so
+	// keyboard and screen reader users still find it and hear "unavailable".
+	const clearButton = (closeOnSelect?: () => void) => (
+		<button
+			type="button"
+			aria-label="Clear filters"
+			aria-disabled={!hasActiveFilters}
+			onClick={() => {
+				if (!hasActiveFilters) return;
+				clearFilters();
+				closeOnSelect?.();
+			}}
+			className="min-h-6 px-2 py-0.5 rounded text-xs font-medium text-[var(--qbt-text-secondary)] hover:bg-[var(--qbt-bg-tertiary)] hover:text-[var(--qbt-text-primary)] transition-colors aria-disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:hover:bg-transparent aria-disabled:hover:text-[var(--qbt-text-secondary)]"
+		>
+			Clear
+		</button>
+	);
 
 	const filterContent = (closeOnSelect?: () => void) => (
 		<div className="p-2 overflow-y-auto flex-1">
@@ -243,20 +271,19 @@ export default function Sidebar({
 
 	const torrentFilters = (closeOnSelect?: () => void) => (
 		<>
-			{hasActiveFilters && (
-				<button
-					type="button"
-					onClick={() => {
-						clearFilters();
-						closeOnSelect?.();
-					}}
-					className="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm text-[var(--qbt-text-secondary)] bg-[var(--qbt-bg-secondary)]/90 backdrop-blur-sm border border-[var(--qbt-border)] hover:bg-[var(--qbt-bg-tertiary)] hover:text-[var(--qbt-text-primary)] transition-colors shadow-sm mb-1"
-				>
-					<span>✕</span>
-					<span>Clear filters</span>
-				</button>
-			)}
 			<search aria-label="Torrent filters">
+				<div className="flex items-center justify-between px-1 mb-2">
+					<h2 className="text-xs font-semibold uppercase tracking-wide text-[var(--qbt-text-secondary)]">
+						Filters
+					</h2>
+					{clearButton(closeOnSelect)}
+				</div>
+				{/* No closeOnSelect: typing must not close the mobile drawer. */}
+				<TorrentSearchField
+					key={searchResetKey}
+					value={searchQuery}
+					onChange={onSearchChange}
+				/>
 				<FilterCombobox
 					label="Categories"
 					icon={<Folder size={16} />}
@@ -337,21 +364,18 @@ export default function Sidebar({
 			{/* Mobile: slide-in drawer */}
 			<Drawer
 				side="left"
-				label="Filters"
+				label="Menu"
 				isOpen={!!isDrawerOpen}
 				onClose={() => onCloseDrawer?.()}
 				sheetClassName="flex flex-col shadow-2xl"
 			>
-				<div className="flex items-center justify-between px-3 py-2 border-b border-[var(--qbt-border)] flex-shrink-0">
-					<span className="text-sm font-semibold text-[var(--qbt-text-secondary)]">
-						Filters
-					</span>
+				<div className="flex items-center justify-end px-3 py-2 border-b border-[var(--qbt-border)] flex-shrink-0">
 					<button
 						type="button"
 						onClick={onCloseDrawer}
 						data-autofocus
 						className="p-1.5 hover:bg-[var(--qbt-bg-tertiary)] rounded transition-colors"
-						aria-label="Close filters"
+						aria-label="Close menu"
 					>
 						<X size={18} />
 					</button>

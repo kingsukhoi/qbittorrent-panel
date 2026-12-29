@@ -12,16 +12,16 @@ steps:
     text: Open the panel's Torrents page.
   - stepId: 786444b4
     kind: action
-    text: Tap Filters.
+    text: Tap the menu button.
   - stepId: b8264909
     kind: verify
-    text: The filters drawer slides in.
+    text: The menu drawer slides in.
   - stepId: 740e92d0
     kind: action
     text: Open the Categories list and choose the new category.
   - stepId: 8ad2edd3
     kind: verify
-    text: The filters drawer is gone within two seconds.
+    text: The menu drawer is gone within two seconds.
   - stepId: b4cf2e61
     kind: verify
     text: The list shows the torrent in the category and not the torrent without a
@@ -30,7 +30,7 @@ customFields: []
 metadata:
   schemaVersion: 4
   manualTestId: 92b0b379-986a-4cf6-bdf4-42cf3dde7076
-  updatedAt: 2026-12-13T17:37:27.806Z
+  updatedAt: 2026-12-29T18:32:43.878Z
   tags: []
   caseDetailsTags: null
   owner: null
@@ -49,13 +49,13 @@ The panel is opened on a phone screen. The first working server (http://localhos
 
 1. Open the panel's Torrents page.
 
-2. Tap Filters.
+2. Tap the menu button.
 
-3. **Verify** The filters drawer slides in.
+3. **Verify** The menu drawer slides in.
 
 4. Open the Categories list and choose the new category.
 
-5. **Verify** The filters drawer is gone within two seconds.
+5. **Verify** The menu drawer is gone within two seconds.
 
 6. **Verify** The list shows the torrent in the category and not the torrent without a category.
 

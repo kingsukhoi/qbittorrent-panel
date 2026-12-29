@@ -224,12 +224,12 @@ test.describe("on a phone", () => {
 		await settings.openSection("Listening port");
 		await settings.control(UPNP, SERVER_ONE.url).uncheck();
 
-		await page.getByRole("button", { name: "Filters", exact: true }).tap();
+		await page.getByRole("button", { name: "Menu", exact: true }).tap();
 		const rss = sheets.filters.getByRole("navigation", { name: "Views" }).getByRole("link", { name: "RSS" });
 		await expect(rss).toBeInViewport();
 		await rss.tap();
 		await expect(settings.leaveConfirmation).toContainText("1 change will be lost.");
-		await expect(page.locator('dialog[aria-label="Filters"]')).not.toHaveAttribute("open");
+		await expect(page.locator('dialog[aria-label="Menu"]')).not.toHaveAttribute("open");
 		await expect(settings.stay).toBeFocused();
 		await settings.stay.tap();
 		await expect(settings.leaveConfirmation).toBeHidden();
