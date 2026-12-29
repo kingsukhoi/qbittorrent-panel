@@ -1,5 +1,10 @@
 import { devices, expect, type Locator, type Page } from "@playwright/test";
 
+/** An entry of the sidebar's Views navigation: "Torrents", "RSS" or "Server settings". */
+export function viewLink(page: Page, name: string): Locator {
+	return page.getByRole("navigation", { name: "Views" }).first().getByRole("link", { name });
+}
+
 /** The panel's Torrents page and its sidebar filters. */
 export class TorrentsPage {
 	/** baseUrl: another panel, e.g. STUB_PANEL_URL; default the main panel. */
@@ -146,7 +151,12 @@ export class ServerSettingsPage {
 
 	/** The "Server settings" entry of the sidebar's Views navigation. */
 	get navLink(): Locator {
-		return this.page.getByRole("navigation", { name: "Views" }).first().getByRole("link", { name: "Server settings" });
+		return viewLink(this.page, "Server settings");
+	}
+
+	/** Another entry of the sidebar's Views navigation, e.g. "RSS". */
+	viewLink(name: string): Locator {
+		return viewLink(this.page, name);
 	}
 
 	/** The page heading "Server settings". */
@@ -232,6 +242,32 @@ export class ServerSettingsPage {
 		return this.page.getByRole("columnheader", { name: new RegExp(escape(serverUrl)) }).first();
 	}
 
+	/** The "Setting" corner cell of a section's table. The section must be open. */
+	settingCorner(section: string): Locator {
+		return this.section(section).getByRole("columnheader", { name: "Setting", exact: true });
+	}
+
+	/** One Server's column header in a section's table. The section must be open. */
+	sectionServerHeader(section: string, serverUrl: string): Locator {
+		return this.section(section).getByRole("columnheader", { name: new RegExp(escape(serverUrl)) });
+	}
+
+	/** Scrolls the table area so that the locator's top edge is `below` px under the area's top edge. */
+	async scrollToTop(target: Locator, below = 0): Promise<void> {
+		await target.evaluate((e, below) => {
+			const area = e.closest('section[aria-label="Server settings of every Server"]');
+			if (!area) throw new Error("Not inside the table area");
+			area.scrollTop += e.getBoundingClientRect().top - area.getBoundingClientRect().top - below;
+		}, below);
+	}
+
+	/** Position of a locator's box relative to the table area's top left corner. */
+	async offsetInArea(target: Locator): Promise<{ top: number; left: number; bottom: number }> {
+		const [box, area] = [await target.boundingBox(), await this.scrollArea.boundingBox()];
+		if (!box || !area) throw new Error("Not rendered");
+		return { top: box.y - area.y, left: box.x - area.x, bottom: box.y + box.height - area.y };
+	}
+
 	/** True when the whole page (not the table area) can scroll sideways. */
 	pageScrollsSideways(): Promise<boolean> {
 		return this.page.evaluate(
@@ -253,19 +289,29 @@ export class ServerSettingsPage {
 		return this.settingRow(label, section).getByLabel(`${label} on ${serverUrl}`, { exact: true });
 	}
 
+	/** The button that opens a cell's input: "Edit …" for a number or text, "Set new …" for a password. */
+	editButton(label: string, serverUrl: string, section?: string): Locator {
+		return this.settingRow(label, section).getByRole("button", {
+			name: new RegExp(`^(Edit|Set new) ${escape(`${label} on ${serverUrl}`)}$`),
+		});
+	}
+
+	/** The button of an enum cell, or of a boolean whose value is unknown (Unavailable server). It opens the options. */
+	optionsButton(label: string, serverUrl: string, section?: string): Locator {
+		return this.settingRow(label, section).getByRole("button", {
+			name: new RegExp(`^${escape(`${label} on ${serverUrl}`)}:`),
+		});
+	}
+
 	/** Picks a value for an enum setting, or a boolean whose value is unknown (Unavailable server), as a Draft. */
 	async choose(label: string, serverUrl: string, option: string, section?: string): Promise<void> {
-		await this.settingRow(label, section)
-			.getByRole("button", { name: new RegExp(`^${escape(`${label} on ${serverUrl}`)}:`) })
-			.click();
+		await this.optionsButton(label, serverUrl, section).click();
 		await this.page.getByRole("option", { name: option, exact: true }).click();
 	}
 
 	/** Types a new value for a number or text setting on one Server, as a Draft. */
 	async typeValue(label: string, serverUrl: string, value: string, section?: string): Promise<void> {
-		await this.settingRow(label, section)
-			.getByRole("button", { name: `Edit ${label} on ${serverUrl}`, exact: true })
-			.click();
+		await this.editButton(label, serverUrl, section).click();
 		const input = this.control(label, serverUrl, section);
 		await input.fill(value);
 		await input.press("Enter");
@@ -325,5 +371,30 @@ export class ServerSettingsPage {
 	/** The confirmation's list for one Server: its old → new changes, then its result after Apply. */
 	planFor(serverUrl: string): Locator {
 		return this.confirmation.getByRole("listitem").filter({ has: this.page.getByRole("heading", { name: serverUrl, exact: true }) });
+	}
+
+	/** The live region in planFor(serverUrl) that announces how Apply went there. Empty until there is a result. */
+	resultFor(serverUrl: string): Locator {
+		return this.planFor(serverUrl).getByRole("status");
+	}
+
+	/** The settings table of one section, by its accessible name. The section must be open. */
+	table(section: string): Locator {
+		return this.page.getByRole("table", { name: section, exact: true });
+	}
+
+	/** The confirmation shown before leaving the page with Drafts. */
+	get leaveConfirmation(): Locator {
+		return this.page.getByRole("dialog", { name: "Leave without applying?" });
+	}
+
+	/** Its safe choice: keep the page and the Drafts. */
+	get stay(): Locator {
+		return this.leaveConfirmation.getByRole("button", { name: "Stay", exact: true });
+	}
+
+	/** Its other choice: lose the Drafts and go on. */
+	get leave(): Locator {
+		return this.leaveConfirmation.getByRole("button", { name: "Leave", exact: true });
 	}
 }
